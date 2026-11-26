@@ -123,6 +123,17 @@ bool GameLevelManager::hasDownloadedList(int id) {
     return this->hasDownloadedLevel(-id);
 }
 
+bool GameLevelManager::isPastDailyCopy(GJGameLevel* level) {
+    auto dailyID = level->m_dailyID.value();
+    if(dailyID <= 0) return false;
+
+    return dailyID != this->getActiveDailyID( 
+        dailyID > 200000 ? GJTimedLevelType::Event :
+        dailyID > 100000 ? GJTimedLevelType::Weekly :
+        GJTimedLevelType::Daily
+    );
+}
+
 void GameLevelManager::onGetNewsCompleted(std::string response, std::string tag) {}
 
 void GameLevelManager::onRateLevelAdminCompleted(std::string response, std::string tag) {}
@@ -189,6 +200,22 @@ void GameLevelManager::storeUserMessage(GJUserMessage* message) {
 #if defined(GEODE_IS_WINDOWS)
 #include <sys/types.h>
 #include <sys/timeb.h>
+#include <Geode/utils/cocos.hpp>
+GJUserScore* GameLevelManager::storedFriendForAccountID(int accountID) {
+    auto friends = this->getStoredUserList(UserListType::Friends);
+    if (!friends || accountID <= 0) {
+        return nullptr;
+    }
+
+    for (auto friendObj : geode::cocos::CCArrayExt<GJUserScore*, false>(friends)) {
+        if (friendObj->m_accountID == accountID) {
+            return friendObj;
+        }
+    }
+
+    return nullptr;
+}
+
 int GameLevelManager::accountIDForUserID(int userID) {
     return m_userIDtoAccountIDDict->valueForKey(userID)->intValue();
 }
@@ -819,17 +846,6 @@ void GameLevelManager::verifyLevelState(GJGameLevel* level) {
         level->m_bestPoints = 0;
         level->m_isCompletionLegitimate = true;
     }
-}
-
-bool GameLevelManager::isPastDailyCopy(GJGameLevel* level) {
-    auto dailyID = level->m_dailyID.value();
-    if(dailyID <= 0) return false;
-
-    return dailyID != this->getActiveDailyID( 
-        dailyID > 200000 ? GJTimedLevelType::Event :
-        dailyID > 100000 ? GJTimedLevelType::Weekly :
-        GJTimedLevelType::Daily
-    );
 }
 
 bool GameLevelManager::vaultTimedType(SearchType searchType, GJTimedLevelType& timedType) {

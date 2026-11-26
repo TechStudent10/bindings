@@ -414,10 +414,59 @@ class RecordButtonCommand {
 	int m_checkpointID; // set by 98 / 99 replay actions
 }
 
-class AccountReviewCard {}
+class AccountReviewCard {
+	std::string m_userName;
+	int m_userID;
+	int m_caseState;
+	int m_status;
+	int m_score;
+	std::string m_statusAge;
+	std::string m_reviewerName;
+	std::string m_reviewAge;
+	int m_reviewResult;
+	int m_reportedItemCount;
+	int m_reporterCount;
+	int m_anonymousReportCount;
+	int m_directReportCount;
+	int m_topReportReason;
+	int m_commentBanTime;
+	int m_uploadBanTime;
+	int m_messageBanTime;
+	int m_weeklyBlockCount;
+	int m_monthlyBlockCount;
+	int m_noteCount;
+	int m_filterCount;
+	int m_historyCount;
+	std::string m_lastAction;
+	std::string m_lastActionMode;
+	int m_lastActionDuration;
+	std::string m_lastActionModerator;
+	std::string m_lastActionAge;
+	int m_unk150;
+	std::string m_lastViewerName;
+	std::string m_lastViewedAge;
+	int m_accountCreationTimestamp;
+	int m_trendingBanState;
+	int m_nameLockState;
+	int m_queueMuteTime;
+}
 class AdminReportedMeta {}
 class AdminAbuseMeta {}
-class DropdownListStyle {}
+class DropdownListStyle {
+	std::string m_backgroundTexture;
+	cocos2d::ccColor3B m_backgroundColor;
+	uint8_t m_backgroundOpacity;
+	std::string m_font;
+	float m_fontScale;
+	cocos2d::ccColor3B m_textColor;
+	cocos2d::ccColor3B m_prefixColor;
+	float m_width;
+	float m_rowHeight;
+	float m_verticalPadding;
+	float m_maxHeight;
+	std::string m_arrowSpriteFrame;
+	int m_direction;
+}
 
 class EditorSFXBinding {
 	cocos2d::CCArray* m_sounds;
@@ -443,9 +492,9 @@ class EmoteDef {
 	float m_y;
 	cocos2d::ccColor3B m_color;
 	bool m_isAlias;
-	PAD = win 0xc, android 0xc;
+	PAD = win 0xc, android 0xc, mac 0xc, ios 0xc;
 	bool m_flipX;
-	PAD = win 0x7, android 0x7;
+	PAD = win 0x7, android 0x7, mac 0x7, ios 0x7;
 }
 
 class EmoteToken {

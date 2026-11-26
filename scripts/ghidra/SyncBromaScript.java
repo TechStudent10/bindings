@@ -745,6 +745,9 @@ public class SyncBromaScript extends GhidraScript {
                         }
                         for (var i = 0; i < paramCount; i += 1) {
                             var param = fun.getParameter(i);
+                            if (param == null) {
+                                continue tryMatchFun;
+                            }
                             var ghidraDataType = param.getDataType();
                             var ghidraPointerDataType = ghidraDataType;
                             if (ghidraDataType instanceof Pointer) {
@@ -819,6 +822,9 @@ public class SyncBromaScript extends GhidraScript {
                 int skipCount = 0;
                 for (var i = 0; i < fun.getParameterCount() && (i - skipCount) < bromaFun.params.size(); i += 1) {
                     var param = fun.getParameter(i);
+                    if (param == null) {
+                        continue;
+                    }
                     if (param.getName() != null && param.getName().matches("(this|__return)") || param.isAutoParameter()) {
                         skipCount += 1;
                         continue;
@@ -1056,14 +1062,21 @@ public class SyncBromaScript extends GhidraScript {
                         }
                     }
                     for (int i = length; i > 0; i -= 1) {
-                        classDataMembers.clearAtOffset(offset + i - 1);
+                        int target = offset + i - 1;
+                        if (target >= 0) {
+                            classDataMembers.clearAtOffset(offset + i - 1);
+                        }
                     }
-                    classDataMembers.replaceAtOffset(
-                        offset,
-                        memType instanceof FunctionDefinition ? new PointerDataType(memType) : memType, length,
-                        memName,
-                        mem.getComment().orElse(null)
-                    );
+                    if (offset >= 0) {
+                        classDataMembers.replaceAtOffset(
+                            offset,
+                            memType instanceof FunctionDefinition ? new PointerDataType(memType) : memType, length,
+                            memName,
+                            mem.getComment().orElse(null)
+                        );
+                    } else {
+                        wrapper.printfmt("skipped member {0} due to negative offset {1}", memName, offset);
+                    }
                     offset += length;
                 }
                 else {
