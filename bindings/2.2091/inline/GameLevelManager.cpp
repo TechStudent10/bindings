@@ -111,13 +111,16 @@ const char* GameLevelManager::getUserInfoKey(int id) {
     return cocos2d::CCString::createWithFormat("account_%i", id)->getCString();
 }
 
-/*#if defined(GEODE_IS_IOS)
-void GameLevelManager::handleItND(cocos2d::CCNode* node, void* data) {
+#if defined(GEODE_IS_IOS)
+const char* GameLevelManager::getLevelLeaderboardKey(int levelID, LevelLeaderboardType type, LevelLeaderboardMode mode) {
+    return cocos2d::CCString::createWithFormat("%i_%i_%i", levelID, type, mode)->getCString();
+}
+/*void GameLevelManager::handleItND(cocos2d::CCNode* node, void* data) {
     auto result = static_cast<GJHttpResult*>(data);
     this->handleIt(result->m_success, result->m_response, result->m_requestTag, result->m_httpType);
     result->release();
-}
-#endif*/
+}*/
+#endif
 
 bool GameLevelManager::hasDownloadedList(int id) {
     return this->hasDownloadedLevel(-id);
@@ -226,13 +229,10 @@ bool GameLevelManager::areGauntletsLoaded() {
 
 void GameLevelManager::banUser(int accountID) {}
 
-// TODO: 2.209
 cocos2d::CCArray* GameLevelManager::createAndGetAccountComments(std::string str, int accountID) {
-    return nullptr;
-    // return this->createAndGetCommentsFull(str, accountID, true);
+    return this->createAndGetCommentsFull(str, accountID, true, CommentKeyType::User);
 }
 
-// TODO: 2.209
 cocos2d::CCArray* GameLevelManager::createAndGetLevelComments(std::string str, int levelID, CommentKeyType type) {
     return this->createAndGetCommentsFull(str, levelID, false, type);
 }

@@ -13,6 +13,18 @@ cocos2d::CCPoint offsetForKey(int id) = win 0x19f3e0, imac 0x603db0, m1 0x548e74
 std::string serializeCheckpoint(CheckpointObject* checkpoint) = win 0x5302f0, imac 0x5f7d30, m1 0x53f178, ios 0x19ff9c;
 
 [[link(android)]]
+int scoreCompare(void const* a, void const* b) = win 0x218f50, imac 0x51b800, m1 0x476530, ios 0x90dac;
+
+[[link(android)]]
+int scoreCompareMoons(void const* a, void const* b) = win 0x218ff0, imac 0x51b890, m1 0x4765b4, ios 0x90e30;
+
+[[link(android)]]
+int scoreCompareDemons(void const* a, void const* b) = win 0x219020, imac 0x51b8c0, m1 0x4765d8, ios 0x90e54;
+
+[[link(android)]]
+int scoreCompareUserCoins(void const* a, void const* b) = win 0x219050, imac 0x51b8f0, m1 0x4765fc, ios 0x90e78;
+
+[[link(android)]]
 class AccountBanPopup : SetupTriggerPopup, CommentAdminDelegate, UploadPopupDelegate, DropdownDelegate, AdminActionConfirmDelegate {
 	virtual ~AccountBanPopup();
 
@@ -94,7 +106,7 @@ class AccountBanPopup : SetupTriggerPopup, CommentAdminDelegate, UploadPopupDele
 [[link(android)]]
 class AccountHelpLayer : GJDropDownLayer, GJAccountDelegate, FLAlertLayerProtocol {
     AccountHelpLayer() = inline;
-    ~AccountHelpLayer() = win inline, ios 0x1efd04;
+    ~AccountHelpLayer() = win inline, imac 0x9c4e0, m1 0x8c45c, ios 0x1efd04;
 
     static AccountHelpLayer* create() = win inline, imac 0x9c250, m1 0x8c270, ios 0x1efbb4;
 
@@ -139,11 +151,11 @@ class AccountLayer : GJDropDownLayer, GJAccountDelegate, GJAccountBackupDelegate
     void doSync() = win inline, imac 0x9b670, m1 0x8b71c;
     void exitLayer() = win inline, imac 0x9b6f0, m1 0x8b7a4, ios inline;
     void hideLoadingUI() = win inline, imac 0x9b880, m1 0x8b928, ios inline;
-    void onBackup(cocos2d::CCObject* sender) = win 0x936e0, imac 0x9a920, m1 0x8a9ac;
-    void onHelp(cocos2d::CCObject* sender) = win 0x93d00, imac 0x9ae30, m1 0x8ae9c;
-    void onLogin(cocos2d::CCObject* sender) = win 0x93520, imac 0x9a870, m1 0x8a8f4;
-    void onMore(cocos2d::CCObject* sender) = win 0x93e20, imac 0x9aef0, m1 0x8af74;
-    void onRegister(cocos2d::CCObject* sender) = win 0x93560, imac 0x9a900, m1 0x8a990;
+    void onBackup(cocos2d::CCObject* sender) = win 0x936e0, imac 0x9a920, m1 0x8a9ac, ios 0x1eeb58;
+    void onHelp(cocos2d::CCObject* sender) = win 0x93d00, imac 0x9ae30, m1 0x8ae9c, ios 0x1eee8c;
+    void onLogin(cocos2d::CCObject* sender) = win 0x93520, imac 0x9a870, m1 0x8a8f4, ios 0x1eeaa4;
+    void onMore(cocos2d::CCObject* sender) = win 0x93e20, imac 0x9aef0, m1 0x8af74, ios 0x1eef40;
+    void onRegister(cocos2d::CCObject* sender) = win 0x93560, imac 0x9a900, m1 0x8a990, ios 0x1eeb3c;
     void onSync(cocos2d::CCObject* sender) = win 0x93a70, imac 0x9ac50, m1 0x8aca4, ios 0x1eed40;
     void showLoadingUI() = win inline, imac 0x9b620, m1 0x8b6c8, ios inline;
     void toggleUI(bool enable) = win inline, imac 0x9c090, m1 0x8c094, ios inline;
@@ -164,9 +176,9 @@ class AccountLayer : GJDropDownLayer, GJAccountDelegate, GJAccountBackupDelegate
 
 [[link(android)]]
 class AccountLoginLayer : FLAlertLayer, GJAccountLoginDelegate, FLAlertLayerProtocol {
-    virtual ~AccountLoginLayer() = win 0x8c010, ios 0x8c660;
+    virtual ~AccountLoginLayer() = win 0x8c010, imac 0x490e00, m1 0x3f98c4, ios 0x8c660;
 
-    static AccountLoginLayer* create(std::string username) = win 0x90960;
+    static AccountLoginLayer* create(std::string username) = win 0x90960, imac 0x490e80, m1 0x3f98fc, ios 0x8c698;
 
     virtual void registerWithTouchDispatcher() = win 0x46290, imac 0x492e60, m1 0x3fb848, ios 0x8db48;
     virtual void keyBackClicked() = win 0x92060, imac 0x492d20, m1 0x3fb6f8, ios 0x8da5c;
@@ -182,7 +194,7 @@ class AccountLoginLayer : FLAlertLayer, GJAccountLoginDelegate, FLAlertLayerProt
     cocos2d::CCLabelBMFont* createTextLabel(cocos2d::CCPoint position, char const* text, cocos2d::CCSize size) = win 0x91580, imac 0x4922c0, m1 0x3fabd4;
     void disableNodes() = win inline, imac 0x492c40, m1 0x3fb600, ios inline;
     void hideLoadingUI() = win inline, imac 0x492790, m1 0x3fb0c8, ios inline;
-    bool init(std::string username) = win 0x90b00, imac 0x491100, m1 0x3f9aec;
+    bool init(std::string username) = win 0x90b00, imac 0x491100, m1 0x3f9aec, ios 0x8c7d4;
     void onClose(cocos2d::CCObject* sender) = win 0x92010, imac 0x491d40, m1 0x3fa650;
     void onForgotPassword(cocos2d::CCObject* sender) = win 0x91480, imac 0x4924a0, m1 0x3fadcc;
     void onForgotUser(cocos2d::CCObject* sender) = win 0x91450, imac 0x492480, m1 0x3fada8;
@@ -205,9 +217,9 @@ class AccountLoginLayer : FLAlertLayer, GJAccountLoginDelegate, FLAlertLayerProt
 [[link(android)]]
 class AccountRegisterLayer : FLAlertLayer, GJAccountRegisterDelegate, FLAlertLayerProtocol {
     AccountRegisterLayer() = inline;
-    ~AccountRegisterLayer() = win 0x8bef0, ios 0x8970c;
+    ~AccountRegisterLayer() = win 0x8bef0, imac 0x48c030, m1 0x3f5338, ios 0x8970c;
 
-    static AccountRegisterLayer* create() = win inline, imac 0x48c350, m1 0x3f5548;
+    static AccountRegisterLayer* create() = win inline, imac 0x48c350, m1 0x3f5548, ios 0x89744;
 
     virtual bool init() = win 0x8cd00, imac 0x48c590, m1 0x3f56d4, ios 0x897b8;
     virtual void registerWithTouchDispatcher() = win 0x46290, imac 0x4900b0, m1 0x3f8cfc, ios 0x8bc78;
@@ -257,9 +269,9 @@ class AccountRegisterLayer : FLAlertLayer, GJAccountRegisterDelegate, FLAlertLay
 [[link(android), depends(AccountReviewCard)]]
 class AccountReviewPopup : PagedListPopup, CommentAdminDelegate, CommentUploadDelegate, UploadPopupDelegate, FLAlertLayerProtocol, DropdownDelegate, AdminActionConfirmDelegate, ReviewChoiceDelegate, ThreadMessageDelegate {
     AccountReviewPopup() = ios 0x54b8d4;
-    virtual ~AccountReviewPopup() = win 0xaedc0, ios 0x540bb8;
+    virtual ~AccountReviewPopup() = win 0xaedc0, imac 0x9944f0, m1 0x86f4f8, ios 0x540bb8;
 
-    static AccountReviewPopup* create(int, std::string const&, GJUserScore*) = win 0xaf0b0, ios 0x540c38;
+    static AccountReviewPopup* create(int, std::string const&, GJUserScore*) = win 0xaf0b0, imac 0x9945b0, m1 0x86f578, ios 0x540c38;
 
     virtual void rebuildContent() = win 0xb33c0, imac 0x99bc10, m1 0x876280, ios 0x545120;
     virtual bool requestPage(int page) = win 0xb3200, imac 0x99bb00, m1 0x876198, ios 0x545038;
@@ -300,7 +312,7 @@ class AccountReviewPopup : PagedListPopup, CommentAdminDelegate, CommentUploadDe
     bool deleteEntry(int index) = win 0xbb850;
     void deleteFailedTick(float) = win 0xbbbe0;
     bool deleteFilterEntry(int) = win 0xbc520;
-    bool init(int, std::string const&, GJUserScore*) = win 0xaf480, ios 0x540cc4;
+    bool init(int, std::string const&, GJUserScore*) = win 0xaf480, imac 0x9948b0, m1 0x86f778, ios 0x540cc4;
     void jumpTo(int, int) = win 0xbc0a0;
     void onBans(cocos2d::CCObject* sender) = win 0xb96d0;
     void onCommentHistory(cocos2d::CCObject* sender) = win 0xb9af0;
@@ -370,13 +382,13 @@ class AccountReviewPopup : PagedListPopup, CommentAdminDelegate, CommentUploadDe
 [[link(android)]]
 class AchievementBar : cocos2d::CCNodeRGBA {
     AchievementBar() = inline;
-    virtual ~AchievementBar() = win 0x95c50, ios 0x3084f8;
+    virtual ~AchievementBar() = win 0x95c50, imac 0x2435c0, m1 0x60771c, ios 0x3084f8;
 
-    static AchievementBar* create(char const* title, char const* desc, char const* icon, bool quest) = win inline, imac 0x6f5630, m1 0x607734;
+    static AchievementBar* create(char const* title, char const* desc, char const* icon, bool quest) = win inline, imac 0x6f5630, m1 0x607734, ios 0x308510;
 
     virtual void setOpacity(unsigned char opacity) = win 0x975b0, imac 0x6f6f90, m1 0x609000, ios 0x309840;
 
-    bool init(char const* title, char const* desc, char const* icon, bool quest) = win 0x95ca0, imac 0x6f56f0, m1 0x607804;
+    bool init(char const* title, char const* desc, char const* icon, bool quest) = win 0x95ca0, imac 0x6f56f0, m1 0x607804, ios 0x3085cc;
     void show() = win 0x97330, imac 0x6f6d40, m1 0x608dc0, ios 0x309620;
 
     cocos2d::CCLayerColor* m_layerColor;
@@ -393,7 +405,7 @@ class AchievementBar : cocos2d::CCNodeRGBA {
 [[link(android)]]
 class AchievementCell : TableViewCell {
     AchievementCell(char const* identifier, float width, float height) = win inline, imac 0x236720, m1 0x1e288c, ios inline;
-    virtual ~AchievementCell() = win 0x89d10;
+    virtual ~AchievementCell() = win 0x89d10, imac 0x2435c0, m1 0x1edea4, ios 0x13ba14;
 
     virtual bool init() = win inline, imac 0x236790, m1 0x1e28cc, ios 0x132ae4;
     virtual void draw() = win 0x1487a0, imac 0x2367a0, m1 0x1e28d4, ios 0x132aec;
@@ -404,7 +416,7 @@ class AchievementCell : TableViewCell {
 
 [[link(android)]]
 class AchievementManager : cocos2d::CCNode {
-    virtual ~AchievementManager() = win 0x9db0, ios 0x10e300;
+    virtual ~AchievementManager() = win 0x9db0, imac 0x864140, m1 0x758e24, ios 0x10e300;
 
     static AchievementManager* sharedState() = win 0xa000, imac 0x80a730, m1 0x70a524, ios 0xdc904;
 
@@ -449,7 +461,7 @@ class AchievementManager : cocos2d::CCNode {
 
 [[link(android)]]
 class AchievementNotifier : cocos2d::CCNode {
-    virtual ~AchievementNotifier() = win 0x3d4d0, ios 0x2b3394;
+    virtual ~AchievementNotifier() = win 0x3d4d0, imac 0x8aa760, m1 0x79cf10, ios 0x2b3394;
 
     static AchievementNotifier* sharedState() = win 0x3d560, imac 0x8aa3f0, m1 0x79cbc0, ios 0x2b3068;
 
@@ -468,7 +480,7 @@ class AchievementNotifier : cocos2d::CCNode {
 [[link(android)]]
 class AchievementsLayer : GJDropDownLayer {
     AchievementsLayer() = win inline, imac 0x35cd70, m1 0x2ebe28, ios 0x4a4aa0;
-    virtual ~AchievementsLayer() = win 0x97620, ios 0x4a4294;
+    virtual ~AchievementsLayer() = win 0x97620, imac 0x35c5f0, m1 0x2eb70c, ios 0x4a4294;
 
     static AchievementsLayer* create() = win inline, imac 0x35c580, m1 0x2eb688, ios 0x4a4220;
 
@@ -499,7 +511,7 @@ class AdminAbuseEntry : cocos2d::CCObject {
     int m_category;
     std::string m_label;
     std::string m_text;
-    long long m_unk90;
+    int64_t m_unk90;
     std::string m_age;
     bool m_highlighted;
     int m_contentID;
@@ -548,7 +560,7 @@ class AdminLogEntry : cocos2d::CCObject {
     std::string m_note;
     std::string m_actionDetails;
     std::string m_actorName;
-    long long m_timestamp;
+    int64_t m_timestamp;
 }
 
 [[link(android)]]
@@ -564,10 +576,10 @@ class AdminReportedEntry : cocos2d::CCObject {
     bool m_contentExists;
     std::string m_title;
     std::string m_body;
-    long long m_contentTimestamp;
-    long long m_messageID;
+    int64_t m_contentTimestamp;
+    int64_t m_messageID;
     bool m_canOpenThread;
-    long long m_reportTimestamp;
+    int64_t m_reportTimestamp;
     int m_reporterCount;
     std::string m_reportAge;
 }
@@ -582,7 +594,7 @@ class AdminReportQueueEntry : cocos2d::CCObject {
     int m_unk64;
     int m_anonymousReporterCount;
     int m_topReason;
-    long long m_unk70;
+    int64_t m_unk70;
     std::string m_lastReportAge;
     int m_directReportCount;
     int m_lastViewedByAccountID;
@@ -593,7 +605,7 @@ class AdminReportQueueEntry : cocos2d::CCObject {
     int m_unke8;
     int m_unkec;
     int m_flagCount;
-    long long m_unkf8;
+    int64_t m_unkf8;
     int m_points;
     int m_reporterCount;
 }
@@ -865,7 +877,7 @@ class AppDelegate : cocos2d::CCApplication, cocos2d::CCSceneDelegate {
     virtual void applicationWillBecomeActive() = win 0x98560, imac 0x73b920, m1 0x649398, ios 0x3070dc;
     virtual void applicationWillResignActive() = win 0x985b0, imac 0x73b940, m1 0x6493ac, ios 0x3070f0;
     virtual void applicationWillTerminate() = win 0x985c0, imac 0x73ba20, m1 0x64947c, ios 0x30715c;
-    virtual void trySaveGame(bool force) = win 0x98ad0, imac 0x73bc70, m1 0x64969c, ios 0x3073b0;
+    virtual void trySaveGame(bool synchronous) = win 0x98ad0, imac 0x73bc70, m1 0x64969c, ios 0x3073b0;
     // virtual only on ios
     // not having this commented out breaks codegen lol
     // TODO: fix
@@ -993,7 +1005,7 @@ class AudioEffectsLayer : cocos2d::CCLayerColor {
     cocos2d::CCSprite* getBGSquare() = imac 0x4a8e60, m1 0x40f358;
     void goingDown() = win 0x9aad0, imac 0x4a8d20, m1 0x40f220;
     bool init(std::string audioString) = win 0x9a520, imac 0x4a8580, m1 0x40ea20;
-    void resetAudioVars() = win 0x9a6c0, imac 0x4a8ad0, m1 0x40efb8;
+    void resetAudioVars() = win 0x9a6c0, imac 0x4a8ad0, m1 0x40efb8, ios 0x46dec8;
     void triggerEffect(float pulse) = win inline, imac 0x4a8c00, m1 0x40f0bc;
 
     cocos2d::CCSpriteBatchNode* m_batchNode;
@@ -1009,7 +1021,8 @@ class AudioEffectsLayer : cocos2d::CCLayerColor {
 [[link(android)]]
 class AudioLineGuideGameObject : EffectGameObject {
     AudioLineGuideGameObject() = inline;
-    virtual ~AudioLineGuideGameObject() = win 0x637aa0;
+    [[unhookable(ios)]]
+    virtual ~AudioLineGuideGameObject() = win 0x637aa0, ios 0x42b2e8;
 
     static AudioLineGuideGameObject* create() = win inline, imac 0x1cbc80, m1 0x18220c;
 
@@ -1419,7 +1432,8 @@ class ButtonSprite : cocos2d::CCSprite {
 [[link(android)]]
 class CameraTriggerGameObject : EffectGameObject {
     CameraTriggerGameObject() = inline;
-    virtual ~CameraTriggerGameObject() = win 0x6385c0;
+    [[unhookable(ios)]]
+    virtual ~CameraTriggerGameObject() = win 0x6385c0, imac 0x1d6190, m1 0x18ab30, ios 0x42b2e8;
 
     static CameraTriggerGameObject* create(char const* frame) = win inline, imac 0x1bed90, m1 0x1780e4;
 
@@ -1710,11 +1724,12 @@ class CCLightStrip : cocos2d::CCNode {
 
 [[link(android), missing(win, mac)]]
 class CCMenuExtra : cocos2d::CCMenu {
+    CCMenuExtra() = inline;
 	virtual ~CCMenuExtra();
 
 	static CCMenuExtra* create();
 
-	virtual void onExit();
+	virtual void onExit() = ios 0x2affc0;
 	virtual bool ccTouchBegan(cocos2d::CCTouch* touch, cocos2d::CCEvent* event);
 	virtual void ccTouchMoved(cocos2d::CCTouch* touch, cocos2d::CCEvent* event);
 	virtual void ccTouchEnded(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) = ios 0x2afe9c;
@@ -1724,7 +1739,7 @@ class CCMenuExtra : cocos2d::CCMenu {
 	void enableRepeatPress() = ios 0x2afe18;
 	void enableRepeatPress(float delay, float interval);
 	void fireSelectedItem();
-	void repeatSelectionChanged();
+	void repeatSelectionChanged() = ios 0x2afe28;
 	void repeatTick(float dt) = ios 0x2afff4;
 	void stopRepeat();
 
@@ -2543,11 +2558,11 @@ class ClearPlatformerSavesPopup : FLAlertLayer, FLAlertLayerProtocol {
 class CollisionBlockPopup : SetupTriggerPopup {
     virtual ~CollisionBlockPopup() = win 0xa4b10, ios 0x8eb2c;
 
-    static CollisionBlockPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0xa4be0;
+    static CollisionBlockPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0xa4be0, ios 0x8eb64;
 
     virtual void valueDidChange(int, float) = win 0xa5170, ios 0x8ef14, m1 0x2193f8, imac 0x2729a0;
 
-    bool init(EffectGameObject* object, cocos2d::CCArray* objects) = win 0xa4cf0;
+    bool init(EffectGameObject* object, cocos2d::CCArray* objects) = win 0xa4cf0, ios 0x8ec3c;
 
 }
 
@@ -2569,19 +2584,19 @@ class ColorAction : cocos2d::CCObject {
     ColorAction() = inline;
     virtual ~ColorAction() = win 0x3623d0;
 
-    static ColorAction* create() = win 0x363310, imac 0x2c3f90, m1 0x263a48;
+    static ColorAction* create() = win 0x363310, imac 0x2c3f90, m1 0x263a48, ios 0xd918;
     static ColorAction* create(cocos2d::ccColor3B color, bool blending, int playerColor) = win inline, imac 0x2c4190, m1 0x263bf8, ios inline;
     static ColorAction* create(cocos2d::ccColor3B fromColor, cocos2d::ccColor3B toColor, float duration, double unused, bool blending) = win inline, imac 0x2c4280, m1 0x263cc0, ios inline;
     static ColorAction* create(cocos2d::ccColor3B fromColor, cocos2d::ccColor3B toColor, float duration, double unused, bool blending, int playerColor, float fromOpacity, float toOpacity) = win inline, imac 0x2c4070, m1 0x263b08;
 
     ColorAction* getCopy() = win inline, imac 0x2c6bc0, m1 0x2667d8, ios inline;
     bool init(cocos2d::ccColor3B fromColor, cocos2d::ccColor3B toColor, float duration, double unused, bool blending, int playerColor, float fromOpacity, float toOpacity) = win inline, imac 0x2c4380, m1 0x263da0, ios inline;
-    bool isInUse() = win inline, imac 0x2c44f0, m1 0x263edc;
-    void loadFromState(CAState& state) = win inline, imac 0x2c4600, m1 0x264000;
+    bool isInUse() = win inline, imac 0x2c44f0, m1 0x263edc, ios 0xdac4;
+    void loadFromState(CAState& state) = win inline, imac 0x2c4600, m1 0x264000, ios 0xdba8;
     void resetAction() = win inline, imac 0x2c44d0, m1 0x263ed0;
-    void saveToState(CAState& state) = win inline, imac 0x2c4560, m1 0x263f74;
-    void setupFromMap(std::map<std::string, std::string>& setup) = win 0x363da0, imac 0x2c64d0, m1 0x265e60;
-    void setupFromString(std::string setup) = win 0x363ce0, imac 0x2c6460, m1 0x265de4;
+    void saveToState(CAState& state) = win inline, imac 0x2c4560, m1 0x263f74, ios 0xdb1c;
+    void setupFromMap(std::map<std::string, std::string>& setup) = win 0x363da0, imac 0x2c64d0, m1 0x265e60, ios 0xe3b8;
+    void setupFromString(std::string setup) = win 0x363ce0, imac 0x2c6460, m1 0x265de4, ios 0xe33c;
     void step(float dt) = win 0x3633f0, imac 0x2c43c0, m1 0x263dd0;
     void updateCustomColor(cocos2d::ccColor3B color1, cocos2d::ccColor3B color2) = win inline, imac 0x2c4540, m1 0x263f4c, ios inline;
 
@@ -2749,7 +2764,7 @@ class ColorSelectLiveOverlay : FLAlertLayer {
 
 [[link(android)]]
 class ColorSelectPopup : SetupTriggerPopup, cocos2d::extension::ColorPickerDelegate, GJSpecialColorSelectDelegate {
-    ColorSelectPopup() = inline;
+    ColorSelectPopup() = inline, ios 0x4a2abc;
     ~ColorSelectPopup() = win inline, imac 0x8039e0, m1 0x703fa4, ios 0x49e35c;
 
     static std::string colorToHex(cocos2d::ccColor3B color) = win 0x12b670, imac 0x808730, m1 0x708490;
@@ -2766,9 +2781,9 @@ class ColorSelectPopup : SetupTriggerPopup, cocos2d::extension::ColorPickerDeleg
     virtual void colorSelectClosed(GJSpecialColorSelect* select, int id) = win 0x12c670, imac 0x80a1e0, m1 0x709fc4, ios 0x4a28e4;
     virtual void keyBackClicked() = win 0x12a720, imac 0x8080e0, m1 0x707f64, ios 0x4a1a10;
 
-    void closeColorSelect(cocos2d::CCObject* sender) = win 0x12a480, imac 0x806370, m1 0x706564;
+    void closeColorSelect(cocos2d::CCObject* sender) = win 0x12a480, imac 0x806370, m1 0x706564, ios 0x4a0628;
     cocos2d::ccColor3B getColorValue() = win inline, imac 0x807eb0, m1 0x707db4, ios inline;
-    bool init(EffectGameObject* object, cocos2d::CCArray* objects, ColorAction* action) = win 0x126b40, imac 0x803c80, m1 0x70418c;
+    bool init(EffectGameObject* object, cocos2d::CCArray* objects, ColorAction* action) = win 0x126b40, imac 0x803c80, m1 0x70418c, ios 0x49e474, ios 0x49e474;
     void onCopy(cocos2d::CCObject* sender) = win 0x129d50, imac 0x806980, m1 0x706acc;
     void onCopyOpacity(cocos2d::CCObject* sender) = win 0x129af0, imac 0x8070c0, m1 0x70712c;
     void onDefault(cocos2d::CCObject* sender) = win 0x129e50, imac 0x806a00, m1 0x706b4c;
@@ -2778,7 +2793,7 @@ class ColorSelectPopup : SetupTriggerPopup, cocos2d::extension::ColorPickerDeleg
     void onPlayerColor2(cocos2d::CCObject* sender) = win 0x129c70, imac 0x806e80, m1 0x706f18;
     void onSelectSpecialColor(cocos2d::CCObject* sender) = win 0x12c470, imac 0x8071f0, m1 0x707234;
     void onTintGround(cocos2d::CCObject* sender) = win 0x129910, imac 0x806f40, m1 0x706fd0;
-    void onToggleHSVMode(cocos2d::CCObject* sender) = win 0x12c4e0, imac 0x807080, m1 0x7070f0;
+    void onToggleHSVMode(cocos2d::CCObject* sender) = win 0x12c4e0, imac 0x807080, m1 0x7070f0, ios 0x4a0e78;
     void onToggleTintMode(cocos2d::CCObject* sender) = win 0x1299a0, imac 0x806fd0, m1 0x707048;
     void onUpdateCopyColor(cocos2d::CCObject* sender) = win 0x12c400, imac 0x807510, m1 0x70753c;
     void onUpdateCustomColor(cocos2d::CCObject* sender) = win 0x12bbe0, imac 0x807240, m1 0x707298;
@@ -2930,7 +2945,7 @@ class CommentCell : TableViewCell, LikeItemDelegate, FLAlertLayerProtocol {
 
 [[link(android)]]
 class CommentOptionsPopup : SetupTriggerPopup {
-    virtual ~CommentOptionsPopup() = win 0xbe650, ios 0x522220;
+    virtual ~CommentOptionsPopup() = win 0xbe650, imac 0x967740, m1 0x844854, ios 0x522220;
 
     static CommentOptionsPopup* create(GJComment*, bool) = imac 0x967a70, m1 0x844a64, ios 0x522258;
 
@@ -3007,7 +3022,7 @@ class ConfigureHSVWidget : cocos2d::CCNode, TextInputDelegate {
     FLAlertLayer* hostPopup() = win 0x130770;
     bool init(cocos2d::ccHSVValue hsv, bool noBackground, bool addInputs) = win 0x12fbb0, imac 0x41d1c0, m1 0x395198, ios 0x123ce4;
     void onClose() = win inline, imac 0x41cee0, m1 0x394f1c, ios inline;
-    void onResetHSV(cocos2d::CCObject* sender) = win 0x130de0, imac 0x41df70, m1 0x395f24;
+    void onResetHSV(cocos2d::CCObject* sender) = win 0x130de0, imac 0x41df70, m1 0x395f24, ios 0x124954;
     void onToggleSConst(cocos2d::CCObject* sender) = win 0x130ce0, imac 0x41de90, m1 0x395e3c;
     void onToggleVConst(cocos2d::CCObject* sender) = win 0x130d60, imac 0x41df00, m1 0x395eb0;
     void setBaseColor(cocos2d::ccColor3B) = win 0x131600, ios 0x123ac0;
@@ -3139,7 +3154,8 @@ class CountTriggerAction {
 [[link(android)]]
 class CountTriggerGameObject : EffectGameObject {
     CountTriggerGameObject() = inline;
-    virtual ~CountTriggerGameObject() = win 0x637aa0;
+    [[unhookable(ios)]]
+    virtual ~CountTriggerGameObject() = win 0x637aa0, imac 0x1d6190, m1 0x18ab30, ios 0x42b2e8;
 
     static CountTriggerGameObject* create(char const* frame) = win inline, imac 0x1b79c0, m1 0x1725b0;
 
@@ -3221,8 +3237,8 @@ class CreateMenuItem : CCMenuItemSpriteExtra {
 
 [[link(android)]]
 class CreateParticlePopup : FLAlertLayer, ColorSelectDelegate, SliderDelegate {
-    CreateParticlePopup() = imac 0x46c450, m1 0x3d7fa4;
-    virtual ~CreateParticlePopup() = win 0x5c1020, ios 0x36907c;
+    CreateParticlePopup() = imac 0x46c450, m1 0x3d7fa4, ios 0x370b48;
+    virtual ~CreateParticlePopup() = win 0x5c1020, imac 0x462910, m1 0x3cf1ec, ios 0x36907c;
 
     static CreateParticlePopup* create(std::string str) = win inline, imac 0x462a80, m1 0x3cf350, ios inline;
     static CreateParticlePopup* create(ParticleGameObject* object, cocos2d::CCArray* objects) = win inline, imac 0x462990, m1 0x3cf224;
@@ -3242,14 +3258,14 @@ class CreateParticlePopup : FLAlertLayer, ColorSelectDelegate, SliderDelegate {
 
     void applyTexturePage() = win 0x5c7c90, imac 0x46ab60, m1 0x3d6844;
     void centerAlignParticle(cocos2d::CCObject* sender) = win 0x5c7a00, imac 0x467a70, m1 0x3d3bd8;
-    void createParticleSlider(gjParticleValue value, int page, bool centerLabel, cocos2d::CCPoint position, cocos2d::CCArray* displayNodes) = win 0x5c5f70, imac 0x4681d0, m1 0x3d434c;
+    void createParticleSlider(gjParticleValue value, int page, bool centerLabel, cocos2d::CCPoint position, cocos2d::CCArray* displayNodes) = win 0x5c5f70, imac 0x4681d0, m1 0x3d434c, ios 0x36d4d8;
     cocos2d::CCNode* getPage(int page) = win inline, imac 0x467e50, m1 0x3d3fe0, ios inline;
     CCMenuItemSpriteExtra* getPageButton(int page) = win inline, imac 0x4691e0, m1 0x3d52dc, ios inline;
     cocos2d::CCArray* getPageContainer(int page) = win inline, imac 0x467e70, m1 0x3d3fec, ios inline;
     cocos2d::CCDictionary* getPageInputNodes(int page) = win inline, imac 0x468190, m1 0x3d433c, ios inline;
     cocos2d::CCMenu* getPageMenu(int page) = win inline, imac 0x467e40, m1 0x3d3fd8, ios inline;
     cocos2d::CCDictionary* getPageSliders(int page) = win inline, imac 0x4681b0, m1 0x3d4344, ios inline;
-    bool init(ParticleGameObject* object, cocos2d::CCArray* objects, std::string str) = win 0x5c1420, imac 0x462b00, m1 0x3cf3f0;
+    bool init(ParticleGameObject* object, cocos2d::CCArray* objects, std::string str) = win 0x5c1420, imac 0x462b00, m1 0x3cf3f0, ios 0x369218;
     float maxSliderValueForType(gjParticleValue type) = win 0x5c93f0, imac 0x46b670, m1 0x3d7288;
     float minSliderValueForType(gjParticleValue type) = win 0x5c94c0, imac 0x46b650, m1 0x3d7268;
     void onAnimateActiveOnly(cocos2d::CCObject* sender) = win 0x5c6b60, imac 0x468cd0, m1 0x3d4e30;
@@ -3258,7 +3274,7 @@ class CreateParticlePopup : FLAlertLayer, ColorSelectDelegate, SliderDelegate {
     void onClose(cocos2d::CCObject* sender) = win 0x5caa90, imac 0x467600, m1 0x3d37cc;
     void onCopySettings(cocos2d::CCObject* sender) = win 0x5c7120, imac 0x4677d0, m1 0x3d3960;
     void onDuplicateColor(cocos2d::CCObject* sender) = win 0x5c6fb0, imac 0x468060, m1 0x3d41f0;
-    void onDurationForever(cocos2d::CCObject* sender) = win 0x5c8330, imac 0x469a20, m1 0x3d5ab8;
+    void onDurationForever(cocos2d::CCObject* sender) = win 0x5c8330, imac 0x469a20, m1 0x3d5ab8, ios 0x36e914;
     void onDynamicColor(cocos2d::CCObject* sender) = win 0x5c6c80, imac 0x468df0, m1 0x3d4f20;
     void onDynamicRotation(cocos2d::CCObject* sender) = win 0x5c6a10, imac 0x468c10, m1 0x3d4d98;
     void onEmitterMode(cocos2d::CCObject* sender) = win 0x5ca710, imac 0x467e90, m1 0x3d3ff8;
@@ -3286,9 +3302,9 @@ class CreateParticlePopup : FLAlertLayer, ColorSelectDelegate, SliderDelegate {
     std::string titleForParticleValue(gjParticleValue type) = win 0x5c8490, imac 0x469640, m1 0x3d56f8;
     void toggleGravityMode(bool gravityMode) = win 0x5ca790, imac 0x469200, m1 0x3d52e8;
     void updateColorSprite(int tag) = win inline, imac 0x467f70, m1 0x3d40d0;
-    void updateInputNodeStringForType(gjParticleValue type) = win 0x5ca4e0, imac 0x469680, m1 0x3d5724;
-    void updateParticleValueForType(float value, gjParticleValue type, cocos2d::CCParticleSystemQuad* particle) = win 0x5c95e0, imac 0x469b70, m1 0x3d5be4;
-    void updateSliderForType(gjParticleValue type) = win 0x5ca250, imac 0x469950, m1 0x3d59f8;
+    void updateInputNodeStringForType(gjParticleValue type) = win 0x5ca4e0, imac 0x469680, m1 0x3d5724, ios 0x36e630;
+    void updateParticleValueForType(float value, gjParticleValue type, cocos2d::CCParticleSystemQuad* particle) = win 0x5c95e0, imac 0x469b70, m1 0x3d5be4, ios 0x36ea40;
+    void updateSliderForType(gjParticleValue type) = win 0x5ca250, imac 0x469950, m1 0x3d59f8, ios 0x36e854;
     float valueForParticleValue(gjParticleValue type) = win 0x5c8d60, imac 0x46b090, m1 0x3d6d14;
     void willClose() = win 0x5caa00, imac 0x46a810, m1 0x3d6510;
 
@@ -3546,7 +3562,7 @@ class CustomizeObjectLayer : FLAlertLayer, HSVWidgetDelegate, ColorSelectDelegat
     cocos2d::ccHSVValue getHSV() = win inline, imac 0x1db480, m1 0x18f620, ios inline;
     void highlightSelected(ButtonSprite* sprite) = win 0x144070, imac 0x1db080, m1 0x18f244, ios 0x58e28;
     bool init(GameObject* object, cocos2d::CCArray* objects) = win 0x13f420, imac 0x1d74a0, m1 0x18b9cc, ios 0x55d1c;
-    void onBreakApart(cocos2d::CCObject* sender) = win 0x143ca0, imac 0x1da4a0, m1 0x18e714;
+    void onBreakApart(cocos2d::CCObject* sender) = win 0x143ca0, imac 0x1da4a0, m1 0x18e714, ios 0x5863c;
     void onBrowse(cocos2d::CCObject* sender) = win 0x1423c0, imac 0x1da820, m1 0x18ea6c;
     void onClear(cocos2d::CCObject* sender) = win 0x143c10, imac 0x1da570, m1 0x18e7c4, ios 0x58674;
     void onClose(cocos2d::CCObject* sender) = win 0x1441a0, imac 0x1d9680, m1 0x18d950, ios 0x57b7c;
@@ -3611,7 +3627,7 @@ class CustomizeObjectLayer : FLAlertLayer, HSVWidgetDelegate, ColorSelectDelegat
 [[link(android)]]
 class CustomizeObjectSettingsPopup : SetupTriggerPopup {
     CustomizeObjectSettingsPopup() = inline;
-    virtual ~CustomizeObjectSettingsPopup() = win 0x60ac50;
+    virtual ~CustomizeObjectSettingsPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4;
 
     static CustomizeObjectSettingsPopup* create(GameObject* object, cocos2d::CCArray* objects, CustomizeObjectLayer* layer) = win inline, imac 0x1dab50, m1 0x18ed9c;
 
@@ -3989,10 +4005,10 @@ class DailyLevelPage : FLAlertLayer, FLAlertLayerProtocol, GJDailyLevelDelegate,
     std::string getDailyTimeString(int timeLeft) = win 0x171580, imac 0x215560, m1 0x1c4ac4;
     bool init(GJTimedLevelType type) = win 0x16f430, imac 0x2148d0, m1 0x1c3b34, ios 0x24ec04;
     void onClose(cocos2d::CCObject* sender) = win 0x9f060;
-    void onTheSafe(cocos2d::CCObject* sender) = win 0x172ab0, imac 0x215500, m1 0x1c4a74;
+    void onTheSafe(cocos2d::CCObject* sender) = win 0x172ab0, imac 0x215500, m1 0x1c4a74, ios 0x24f768;
     void refreshDailyPage() = win inline, imac 0x216c60, m1 0x1c6384;
     void skipDailyLevel(DailyLevelNode* node, GJGameLevel* level) = win 0x172870, imac 0x216b60, m1 0x1c6290, ios 0x2508b8;
-    void tryGetDailyStatus() = win 0x170f70, imac 0x2163f0, m1 0x1c5b28;
+    void tryGetDailyStatus() = win 0x170f70, imac 0x2163f0, m1 0x1c5b28, ios 0x2502a4;
     callback void updateTimers(float dt) = win 0x172210, imac 0x2159b0, m1 0x1c50e4, ios 0x24fab0;
 
     cocos2d::CCLabelBMFont* m_timeLabel;
@@ -4018,7 +4034,8 @@ class DailyRecallUnlockPopup : FLAlertLayer {
 [[link(android)]]
 class DashRingObject : RingObject {
     DashRingObject() = inline;
-    virtual ~DashRingObject() = win 0x637a40;
+    [[unhookable(ios)]]
+    virtual ~DashRingObject() = win 0x637a40, ios 0x3028ec;
 
     static DashRingObject* create(char const* frame) = win inline, imac 0x195690, m1 0x155b64;
 
@@ -4283,12 +4300,12 @@ class DemonFilterSelectLayer : FLAlertLayer {
     DemonFilterSelectLayer() = inline;
     ~DemonFilterSelectLayer() = win inline, ios 0x5f958;
 
-    static DemonFilterSelectLayer* create() = win inline;
+    static DemonFilterSelectLayer* create() = win inline, imac 0x708450, m1 0x6195c4, ios 0x5cdb4;
 
     virtual bool init() = win 0x440bb0, imac 0x70c140, m1 0x61cd78, ios 0x5f990;
     virtual void keyBackClicked() = win 0x441340, imac 0x70c720, m1 0x61d368, ios 0x5fef0;
 
-    void onClose(cocos2d::CCObject* sender) = win 0x4412f0, imac 0x70c6d0, m1 0x61d308;
+    void onClose(cocos2d::CCObject* sender) = win 0x4412f0, imac 0x70c6d0, m1 0x61d308, ios 0x5fe90;
     void selectRating(cocos2d::CCObject* sender) = win 0x441230, imac 0x70c610, m1 0x61d240, ios 0x5fdc8;
 
     cocos2d::CCArray* m_demons;
@@ -4335,7 +4352,7 @@ class DialogLayer : cocos2d::CCLayerColor, TextAreaDelegate {
     virtual void fadeInTextFinished(TextArea* textArea) = win 0x1757c0, imac 0x3b1810, m1 0x3387a8, ios 0x90910;
 
     void addToMainScene() = win 0x175660, imac 0x3b1530, m1 0x3384fc, ios 0x9078c;
-    void animateIn(DialogAnimationType type) = win 0x175a20, imac 0x3b1950, m1 0x3388f0;
+    void animateIn(DialogAnimationType type) = win 0x175a20, imac 0x3b1950, m1 0x3388f0, ios 0x909dc;
     void animateInDialog() = win inline, imac 0x3b1b60, m1 0x338af0, ios inline;
     void animateInRandomSide() = win 0x175830, imac 0x3b1900, m1 0x338898, ios 0x9098c;
     void displayDialogObject(DialogObject* object) = win 0x175110, imac 0x3b0d80, m1 0x337d90, ios 0x901a0;
@@ -4367,7 +4384,7 @@ class DialogLayer : cocos2d::CCLayerColor, TextAreaDelegate {
 [[link(android), depends(cocos2d::CCSprite)]]
 class DialogObject : cocos2d::CCObject {
     DialogObject() = inline;
-    virtual ~DialogObject() = win 0x1747e0, imac 0x3b1bf0, m1 0x338b94;
+    virtual ~DialogObject() = win 0x1747e0, imac 0x3b1bf0, m1 0x338b94, ios 0x90c1c;
 
     static DialogObject* create(std::string character, std::string text, int characterFrame, float textScale, bool unskippable, cocos2d::ccColor3B nameColor) = win 0x174920, imac 0x3b0130, m1 0x33727c, ios 0x8fa1c;
 
@@ -4388,15 +4405,23 @@ class DownloadMessageDelegate {
 }
 
 [[link(android)]]
-class DpadMenu : cocos2d::CCMenu {
-    virtual ~DpadMenu() = win 0x1f3370, ios 0x189760;
+class DpadMenu : win cocos2d::CCMenu, mac cocos2d::CCMenu, android CCMenuExtra, ios CCMenuExtra {
+    DpadMenu() = inline;
 
-    static DpadMenu* create(cocos2d::CCPoint, cocos2d::CCSize, cocos2d::CCSize) = ios 0x1868f8;
+    static DpadMenu* create(cocos2d::CCPoint point, cocos2d::CCSize size, cocos2d::CCSize gap) = win inline, android64 inline, imac 0x63ade0, m1 0x5774a0, ios 0x1868f8;
 
     virtual bool ccTouchBegan(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) = win 0x1f3100, imac 0x63eca0, m1 0x57af7c, ios 0x189778;
     virtual void ccTouchMoved(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) = win 0x1f31f0, imac 0x63ede0, m1 0x57b0c4, ios 0x1898c0;
 
-    CCMenuItemSpriteExtra* arrowForTouch(cocos2d::CCTouch* touch) = win 0x1f3250;
+    CCMenuItemSpriteExtra* arrowForTouch(cocos2d::CCTouch* touch) = win 0x1f3250, imac 0x63eea0, m1 0x57b198, ios 0x189968;
+
+    CCMenuItemSpriteExtra* m_leftArrow;
+    CCMenuItemSpriteExtra* m_rightArrow;
+    CCMenuItemSpriteExtra* m_upArrow;
+    CCMenuItemSpriteExtra* m_downArrow;
+    cocos2d::CCPoint m_dpadPoint;
+    cocos2d::CCSize m_dpadSize;
+    cocos2d::CCSize m_dpadGap;
 }
 
 [[link(android)]]
@@ -4422,7 +4447,7 @@ class DrawGridLayer : cocos2d::CCLayer {
     void removeFromGuides(GameObject* object) = win inline, imac 0xbd460, m1 0xa9418;
     void removeFromSpeedObjects(EffectGameObject* object) = win inline, imac 0xbd4c0, m1 0xa9464;
     void sortSpeedObjects() = win inline, imac 0xd6e80, m1 0xbd8ac, ios inline;
-    float timeForPos(cocos2d::CCPoint position, int order, int channel, bool songTriggers, bool ignoreWarp, bool ignoreRotate, int id) = win inline, imac 0xc2480, m1 0xadc68;
+    float timeForPos(cocos2d::CCPoint position, int order, int channel, bool songTriggers, bool ignoreWarp, bool ignoreRotate, int id) = win inline, imac 0xc2480, m1 0xadc68, ios 0x402398;
     void updateMusicGuideTime(float time) = win inline, imac 0xd70f0, m1 0xbda8c;
     void updateTimeMarkers() = win inline, imac 0xc23e0, m1 0xadbbc, ios 0x4022fc;
 
@@ -4578,7 +4603,7 @@ class DynamicScrollDelegate {
 
 [[link(android)]]
 class EasingSelectPopup : SetupTriggerPopup {
-    virtual ~EasingSelectPopup() = win 0x175cd0, ios 0x4c4600;
+    virtual ~EasingSelectPopup() = win 0x175cd0, imac 0x8dcc20, m1 0x7c9604, ios 0x4c4600;
 
     static EasingSelectPopup* create(SetupTriggerPopup*, int, int, int);
 
@@ -4633,7 +4658,7 @@ class EditButtonBar : cocos2d::CCNode {
 [[link(android)]]
 class EditGameObjectPopup : SetupTriggerPopup {
     EditGameObjectPopup() = inline;
-    virtual ~EditGameObjectPopup() = win 0x399750, ios 0x37aa80;
+    virtual ~EditGameObjectPopup() = win 0x399750, imac 0x297680, m1 0x23b368, ios 0x37aa80;
 
     static EditGameObjectPopup* create(EffectGameObject* object, cocos2d::CCArray* objects, bool platformer) = win inline;
 
@@ -5205,13 +5230,14 @@ class EditorSoundsLayer : TabbedPopupLayer {
 [[link(android)]]
 class EditorSoundsSettingsPopup : FLAlertLayer, FLAlertLayerProtocol {
     virtual ~EditorSoundsSettingsPopup() = win 0x5a3f0;
+    EditorSoundsSettingsPopup() = win inline;
 
-    static EditorSoundsSettingsPopup* create(EditorSoundsLayer*);
+    static EditorSoundsSettingsPopup* create(EditorSoundsLayer* layer) = win inline;
 
     virtual void keyBackClicked() = win 0x99f90, imac 0x8ffde0, m1 0x7e7314, ios 0x4d9208;
     virtual void FLAlert_Clicked(FLAlertLayer*, bool) = win 0x3d5130, imac 0x8ffd10, m1 0x7e7238, ios 0x4d9194;
 
-    bool init(EditorSoundsLayer*) = win 0x3d4970;
+    bool init(EditorSoundsLayer* layer) = win 0x3d4970;
     void onClearAll(cocos2d::CCObject* sender) = win 0x3d4ff0;
     void onClose(cocos2d::CCObject* sender) = win 0x99f60;
     void onDownloadAll(cocos2d::CCObject* sender) = win 0x3d4dc0;
@@ -5286,7 +5312,7 @@ class EditorUI : cocos2d::CCLayer, FLAlertLayerProtocol, ColorSelectDelegate, GJ
     void adjustCustomGridSize(int) = win 0x1ae6f0, imac 0xe200, m1 0xc884, ios 0x475220;
     void alignObjects(cocos2d::CCArray* objects, bool yAxis) = win 0x2017a0, imac 0x611250, m1 0x5501d4, ios 0x15f43c;
     void alignObjectsOnAxis(cocos2d::CCArray* objects, bool yAxis) = win 0x201300, imac 0x610cc0, m1 0x54fcd8, ios 0x15efe0;
-    void applyOffset(GameObject* object) = win 0x202230;
+    void applyOffset(GameObject* object) = win 0x202230, imac 0x60fec0, m1 0x54f060, ios 0x15e544;
     cocos2d::CCPoint applySpecialOffset(cocos2d::CCPoint position, GameObject* object, cocos2d::CCPoint offset) = win 0x202050, imac 0x611a20, m1 0x5508d8, ios 0x15fa14;
     bool arrayContainsClass(cocos2d::CCArray* objects, int classType) = win inline, imac 0x18ad0, m1 0x159e4;
     void assignNewGroups(bool groupY) = win 0x1b8e70, imac 0x163f0, m1 0x13e60, ios 0x47a8d4;
@@ -5317,7 +5343,7 @@ class EditorUI : cocos2d::CCLayer, FLAlertLayerProtocol, ColorSelectDelegate, GJ
     void createGradientFromSelection() = win 0x1b9a70, ios 0x47b0f4, m1 0x14948, imac 0x17070;
     void createLoop() = win 0x1b9360, imac 0x16860, m1 0x14244, ios 0x47abdc;
     void createMoveMenu() = win 0x1f1a70, imac 0x6390e0, m1 0x5759ac, ios 0x185330;
-    void createNewKeyframeAnim() = win 0x1b90b0, imac 0x165d0, m1 0x14028;
+    void createNewKeyframeAnim() = win 0x1b90b0, imac 0x165d0, m1 0x14028, ios 0x47aa1c;
     GameObject* createObject(int objectID, cocos2d::CCPoint position) = win 0x1b32a0, imac 0x11ca0, m1 0x10074, ios 0x477b08;
     cocos2d::CCArray* createOutlines(cocos2d::CCArray* objects) = win 0x1fa7a0, imac 0x6f12b0, m1 0x604058, ios 0x8114c;
     void createPrefab(GJSmartTemplate* smartTemplate, std::string key, int id) = win 0x1b7380, imac 0x147a0, m1 0x125cc;
@@ -5331,15 +5357,15 @@ class EditorUI : cocos2d::CCLayer, FLAlertLayerProtocol, ColorSelectDelegate, GJ
     void cycleCustomGridPreset(bool) = win 0x1ae5d0, ios 0x47515c, m1 0xc744, imac 0xe0c0;
     void deactivateRotationControl() = win 0x202720, m1 0x550a14, imac 0x611ba0, ios 0x15fb50;
     void deactivateScaleControl() = win 0x202dd0, imac 0x612e60, m1 0x551a78, ios 0x1600b8;
-    void deactivateTransformControl() = win 0x2034c0, imac 0x6111a0, m1 0x550124, ios 0x15f88c;
-    void deleteObject(GameObject* object, bool noUndo) = win inline, ios 0x4764b8;
+    void deactivateTransformControl() = win 0x2034c0, imac 0x611790, m1 0x550684, ios 0x15f88c;
+    void deleteObject(GameObject* object, bool noUndo) = win inline, imac 0xfef0, m1 0xe490, ios 0x4764b8;
     void deleteSmartBlocksFromObjects(cocos2d::CCArray* objects) = win 0x1b7740, imac 0x14660, m1 0x12488, ios 0x479604;
     void deleteTypeFromObjects(int id, cocos2d::CCArray* objects) = win inline, imac 0x14d00, m1 0x12a78;
     void deselectAll() = win 0x1c82b0, imac 0x5b88f0, m1 0x505698, ios 0x1a5c6c;
     void deselectObject() = win inline, ios 0x1a65b8;
     void deselectObject(GameObject* object) = win 0x1c81d0, imac 0x5b9420, m1 0x506128, ios 0x1a6608;
     void deselectObjectsColor() = win 0x1c9840, imac 0x5b9d60, m1 0x5069bc;
-    void deselectTargetPortals() = win 0x1c83a0;
+    void deselectTargetPortals() = win 0x1c83a0, ios 0x1a668c;
     void disableButton(CreateMenuItem* button) = win inline, imac 0xd6b0, m1 0xbd88, ios 0x4749c0;
     void doCopyObjects(bool withColor) = win 0x1c5ca0, imac 0x5b7d40, m1 0x504aa8, ios 0x18a978;
     void doPasteInPlace(bool withColor) = win inline, imac 0x5b81d0, m1 0x504ee0, ios inline;
@@ -5369,7 +5395,7 @@ class EditorUI : cocos2d::CCLayer, FLAlertLayerProtocol, ColorSelectDelegate, GJ
     CCMenuItemSpriteExtra* getButton(char const* text, int width, cocos2d::SEL_MenuHandler selector, cocos2d::CCMenu* menu) = win inline, imac 0xd790, m1 0xbe94, ios inline;
     CreateMenuItem* getCreateBtn(int id, int bg) = win 0x1f1390, imac 0x637ee0, m1 0x574884, ios 0x1843dc;
     CreateMenuItem* getCreateMenuItemButton(cocos2d::CCSprite* sprite, cocos2d::SEL_MenuHandler selector, cocos2d::CCMenu* menu, float scale, int background, cocos2d::CCPoint offset) = win inline, imac 0xda50, m1 0xc184, ios 0x474c4c;
-    GameObject* getCycledObject(cocos2d::CCArray* objects, bool dontSkipSelected) = win inline, imac 0xfd20, m1 0xe260;
+    GameObject* getCycledObject(cocos2d::CCArray* objects, bool dontSkipSelected) = win inline, imac 0xfd20, m1 0xe260, ios 0x47632c;
     void getEditColorTargets(ColorAction*& mainColor, ColorAction*& detailColor, EffectGameObject*& object) = win 0x1bdef0, imac 0x195f0, m1 0x16474;
     cocos2d::CCPoint getGridSnappedPos(cocos2d::CCPoint pos) = win 0x1bf900, imac 0x11b10, m1 0xfed8, ios 0x4779c4;
     cocos2d::CCPoint getGroupCenter(cocos2d::CCArray* objects, bool absolute) = win 0x2022c0, imac 0x60ff40, m1 0x54f0e0, ios 0x15e5c4;
@@ -5394,7 +5420,7 @@ class EditorUI : cocos2d::CCLayer, FLAlertLayerProtocol, ColorSelectDelegate, GJ
     bool isLiveColorSelectTrigger(GameObject* object) = win inline, imac 0x18bf0, m1 0x15b24, ios inline;
     bool liveEditColorUsable() = win inline, imac 0x18bc0, m1 0x15af4, ios inline;
     CreateMenuItem* menuItemFromObjectString(std::string str, int id) = win 0x1f1160, imac 0x638ef0, m1 0x5757a0, ios 0x185120;
-    cocos2d::CCPoint moveForCommand(EditCommand command) = win 0x201d60, imac 0x60e630, m1 0x54d87c;
+    cocos2d::CCPoint moveForCommand(EditCommand command) = win 0x201d60, imac 0x60e630, m1 0x54d87c, ios 0x15cf48;
     void moveGamelayer(cocos2d::CCPoint offset) = win 0x1ae930, imac 0xe840, m1 0xce6c, ios 0x475598;
     void moveObject(GameObject* object, cocos2d::CCPoint offset) = win 0x1fee70, imac 0x60e950, m1 0x54db00, ios 0x15d1b0;
     void moveObjectCall(EditCommand command) = win 0x1feb10, imac 0x60e410, m1 0x54d678, ios 0x15cd58;
@@ -5455,7 +5481,7 @@ class EditorUI : cocos2d::CCLayer, FLAlertLayerProtocol, ColorSelectDelegate, GJ
     void orderDownCustomItem(cocos2d::CCObject* sender) = win 0x1f6180, imac 0x63cad0, m1 0x579038;
     void orderUpCustomItem(cocos2d::CCObject* sender) = win 0x1f60f0, imac 0x63ca10, m1 0x578f78;
     cocos2d::CCArray* pasteObjects(std::string str, bool withColor, bool noUndo) = win 0x1c6100, m1 0x5039ac, imac 0x5b6630, ios 0x189ff0;
-    void playCircleAnim(cocos2d::CCPoint position, float radius, float duration) = win inline, ios inline;
+    void playCircleAnim(cocos2d::CCPoint position, float radius, float duration) = win inline, imac 0x10570, m1 0xeb0c, ios inline;
     void playerTouchBegan(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) = win inline, imac 0x60b3e0, m1 0x54b4c0, ios inline;
     void playerTouchEnded(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) = win inline, imac 0x60b4f0, m1 0x54b5b8, ios inline;
     void playSoundForCreatedObject(GameObject*) = win 0x1b26c0, imac 0x11850, m1 0xfcfc, ios 0x4777e8;
@@ -5469,11 +5495,11 @@ class EditorUI : cocos2d::CCLayer, FLAlertLayerProtocol, ColorSelectDelegate, GJ
     void redoLastAction(cocos2d::CCObject* sender) = win 0x1b3c30, imac 0x81c0, m1 0x7348, ios 0x470fb4;
     void refreshGridWindow() = imac 0xe570, m1 0xcbe4, ios 0x4753f4;
     void reloadCustomItems() = win 0x1f6770, imac 0x63c900, m1 0x578e84, ios 0x187f38;
-    void removeOffset(GameObject* object) = win 0x2021a0, imac 0x60fe40, m1 0x54efe0;
-    void replaceGroupID(GameObject* object, int oldID, int newID) = win 0x1b8ab0, imac 0x16150, m1 0x13b74;
+    void removeOffset(GameObject* object) = win 0x2021a0, imac 0x60fe40, m1 0x54efe0, ios 0x15e4c4;
+    void replaceGroupID(GameObject* object, int oldID, int newID) = win 0x1b8ab0, imac 0x16150, m1 0x13b74, ios 0x47a668;
     void repositionObjectsToCenter(cocos2d::CCArray* objects, cocos2d::CCPoint position, bool absolute) = win 0x1c73f0, imac 0x5b8100, m1 0x504e10, ios 0x18acd0;
-    void resetObjectEditorValues(cocos2d::CCArray* objects) = win 0x203800, imac 0x613880, m1 0x55233c;
-    void resetSelectedObjectsColor() = win 0x1bedd0, imac 0x19f50, m1 0x16c24;
+    void resetObjectEditorValues(cocos2d::CCArray* objects) = win 0x203800, imac 0x613880, m1 0x55233c, ios 0x160780;
+    void resetSelectedObjectsColor() = win 0x1bedd0, imac 0x19f50, m1 0x16c24, ios 0x47ccb8;
     void resetUI() = win 0x1afc20, imac 0x8c60, m1 0x7ce4, ios 0x471738;
     void rotateObjects(cocos2d::CCArray* objects, float rotation, cocos2d::CCPoint center, bool lock) = m1 0x54e5e4, win 0x2002e0, imac 0x60f4d0, ios 0x15db7c;
     float rotationforCommand(EditCommand command) = win inline, imac 0x60f060, m1 0x54e1d0, ios inline;
@@ -5493,7 +5519,7 @@ class EditorUI : cocos2d::CCLayer, FLAlertLayerProtocol, ColorSelectDelegate, GJ
     void setupDeleteMenu() = win 0x1f42a0, imac 0x63b320, m1 0x5779ec, ios 0x186dfc;
     void setupEditMenu() = win inline, imac 0x6390c0, m1 0x575988, ios 0x18530c;
     void setupViewMenu() = win 0x1f6e80, imac 0x63cd70, m1 0x5792a8, ios 0x188244;
-    bool shouldDeleteObject(GameObject* object) = win 0x1b0530, imac 0xfe30, m1 0xe390;
+    bool shouldDeleteObject(GameObject* object) = win 0x1b0530, imac 0xfe30, m1 0xe390, ios 0x4763e0;
     bool shouldSnap(GameObject* object) = win inline, imac 0x1a7c0, m1 0x173bc, ios inline;
     void showDeleteConfirmation() = win inline, imac 0x10090, m1 0xe628, ios inline;
     void showGridSizeAlert() = ios 0x4752dc, m1 0xc9b4, imac 0xe340;
@@ -5527,7 +5553,7 @@ class EditorUI : cocos2d::CCLayer, FLAlertLayerProtocol, ColorSelectDelegate, GJ
     void transformObject(GameObject* object, EditCommand command, bool noOffset) = win 0x1ff8c0, imac 0x60f850, m1 0x54e978, ios 0x15df08;
     void transformObjectCall(EditCommand command) = win 0x1ff300, imac 0x60eca0, m1 0x54de40, ios 0x15d464;
     void transformObjectCall(cocos2d::CCObject* sender) = win 0x1ff2d0, imac 0x60ec70, m1 0x54de0c, ios 0x15d430;
-    void transformObjects(cocos2d::CCArray* objs, cocos2d::CCPoint anchor, float scaleX, float scaleY, float rotateX, float rotateY, float warpX, float warpY) = win 0x200d60, imac 0x6107f0, m1 0x54f87c;
+    void transformObjects(cocos2d::CCArray* objs, cocos2d::CCPoint anchor, float scaleX, float scaleY, float rotateX, float rotateY, float warpX, float warpY) = win 0x200d60, imac 0x6107f0, m1 0x54f87c, ios 0x15eb98;
     void transformObjectsActive() = win 0x200c20, imac 0x610740, m1 0x54f7e8;
     void transformObjectsReset() = win inline, imac 0x610c20, m1 0x54fc44;
     void triggerSwipeMode() = win 0x1bf810, imac 0x1a7f0, m1 0x17408, ios 0x47d284;
@@ -5816,14 +5842,14 @@ class EditorWindowPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class EditTriggersPopup : SetupTriggerPopup {
-    virtual ~EditTriggersPopup() = win 0x398df0, ios 0x370ca0;
+    virtual ~EditTriggersPopup() = win 0x398df0, imac 0x285880, m1 0x22a938, ios 0x370ca0;
 
     static EditTriggersPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x399f00;
 
     virtual void determineStartValues() = win 0x39a380, imac 0x285cd0, m1 0x22ad3c, ios 0x371014;
     virtual void onClose(cocos2d::CCObject* sender) = win 0x39a390, imac 0x285ce0, m1 0x22ad40, ios 0x371018;
 
-    bool init(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x39a010, imac 0x285a10, m1 0x22aa58;
+    bool init(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x39a010, imac 0x285a10, m1 0x22aa58, ios 0x370db0;
 }
 
 [[link(android)]]
@@ -5857,11 +5883,11 @@ class EffectGameObject : EnhancedGameObject {
     bool init(char const* frame) = win 0x647650, imac 0x163ce0, m1 0x12eab4, ios inline;
     void playTriggerEffect() = win 0x647760, imac 0x199760, m1 0x159608, ios 0x42b3b8;
     void resetSpawnTrigger() = win inline, imac 0x19b8a0, m1 0x15ae70;
-    void setTargetID(int id) = win inline, imac 0x182b20, m1 0x146a0c;
-    void setTargetID2(int id) = win inline, imac 0x182b40, m1 0x146a24;
+    void setTargetID(int id) = win inline, imac 0x182b20, m1 0x146a0c, ios 0x42235c;
+    void setTargetID2(int id) = win inline, imac 0x182b40, m1 0x146a24, ios 0x422374;
     void triggerEffectFinished() = win 0x647ba0, imac 0x199b30, m1 0x15991c;
     void updateInteractiveHover(float offset) = win 0x64a170, imac 0x19b710, m1 0x15acec;
-    void updateSpecialColor() = win 0x64a0f0, imac 0x19b6b0, m1 0x15ac74;
+    void updateSpecialColor() = win 0x64a0f0, imac 0x19b6b0, m1 0x15ac74, ios 0x42c92c;
     void updateSpeedModType() = win 0x64dbd0, imac 0x19b9b0, m1 0x15af98;
 
     // this is probably pretty wrong :D
@@ -6218,7 +6244,7 @@ class EndLevelLayer : GJDropDownLayer {
     void onEveryplay(cocos2d::CCObject* sender) = win inline, imac 0x4bc120, m1 0x420384, ios inline;
     void onHideLayer(cocos2d::CCObject* sender) = win 0x206710, imac 0x4bb2d0, m1 0x41f5ac, ios 0x393f7c;
     void onLevelLeaderboard(cocos2d::CCObject* sender) = win 0x2059c0, imac 0x4bb220, m1 0x41f50c;
-    void onMenu(cocos2d::CCObject* sender) = win 0x2063c0, imac 0x4baf40, m1 0x41f200;
+    void onMenu(cocos2d::CCObject* sender) = win 0x2063c0, imac 0x4baf40, m1 0x41f200, ios 0x393bf4;
     void onReplay(cocos2d::CCObject* sender) = win 0x2061b0, imac 0x4bae40, m1 0x41f0ec, ios 0x393ae8;
     void onRestartCheckpoint(cocos2d::CCObject* sender) = win 0x206800, imac 0x4bb0c0, m1 0x41f398, ios 0x393d70;
     void playCoinEffect(float duration) = win 0x206f30, imac 0x4bb8b0, m1 0x41fb80, ios 0x394500;
@@ -6262,7 +6288,7 @@ class EndPortalObject : GameObject {
 
     cocos2d::CCPoint getSpawnPos() = win 0x209330, imac 0x386200, m1 0x3110c0, ios 0x47f484;
     void triggerObject(GJBaseGameLayer* layer) = win inline, imac 0x386180, m1 0x311050, ios 0x47f414;
-    void updateColors(cocos2d::ccColor3B color) = win inline, imac 0x3860c0, m1 0x310f84;
+    void updateColors(cocos2d::ccColor3B color) = win inline, imac 0x3860c0, m1 0x310f84, ios 0x47f348;
     void updateEndPos(bool updateParticle) = win 0x2095a0, imac 0x3863f0, m1 0x311280, ios 0x47f644;
 
     cocos2d::CCSprite* m_gradientBar;
@@ -6319,7 +6345,7 @@ class EnhancedGameObject : GameObject {
     virtual void updateSyncedAnimation(float totalTime, int frameIndex) = win 0x2a50b0, imac 0x245940, m1 0x1efde4, ios 0x3e60e8;
     virtual void updateAnimateOnTrigger(bool animate) = win 0x2a6e00, imac 0x247890, m1 0x1f122c, ios 0x3e7468;
 
-    void createRotateAction(float angle, int clockwiseDirection) = win 0x2a4210, imac 0x69df10, m1 0x5bb86c;
+    void createRotateAction(float angle, int clockwiseDirection) = win 0x2a4210, imac 0x69df10, m1 0x5bb86c, ios 0x3007e4;
     bool init(char const* frame) = win 0x2a1720, imac 0x69d470, m1 0x5bb064, ios 0x3000dc;
     void previewAnimateOnTrigger() = win inline, imac 0x247980, m1 0x1f1324;
     void refreshRotateAction() = win inline, imac 0x6a2cd0, m1 0x5be254;
@@ -6884,8 +6910,8 @@ class FMODAudioEngine : cocos2d::CCNode {
     void queueStartMusic(std::string audioFilename, float pitch, float unknown, float volume, bool loop, int start, int end, int fadeIn, int fadeOut, int musicID, bool, int channelID, bool noPrepare, bool dontReset) = win 0x636f0, imac 0x3d51b0, m1 0x357094, ios 0x1ba81c;
     int registerChannel(FMOD::Channel* channel, int channelID, int effectID) = win 0x606d0, imac 0x3d1fa0, m1 0x3545d0, ios 0x1b8afc;
     void releaseRemovedSounds() = win inline, imac 0x3cc560, m1 0x34fec0;
-    void resumeAllAudio() = win inline, imac 0x3cb3e0, m1 0x34f070;
-    void resumeAllMusic() = win 0x62ab0, imac 0x3d4040, m1 0x356154;
+    void resumeAllAudio() = win inline, imac 0x3cb3e0, m1 0x34f070, ios 0x1b5870;
+    void resumeAllMusic() = win 0x62ab0, imac 0x3d4040, m1 0x356154, ios 0x1b9d28;
     void resumeAudio() = win inline, ios 0x1b5564;
     void resumeEffect(unsigned int effect) = win inline, imac 0x3d3bd0, m1 0x355d80, ios inline;
     void resumeMusic(int musicChannel) = win inline, imac 0x3cecc0, m1 0x351cb4, ios 0x1b72e8;
@@ -7414,13 +7440,13 @@ class GameLevelManager : cocos2d::CCNode {
     virtual ~GameLevelManager() = win 0x21b720, imac 0x53d980, m1 0x494ba8, ios 0xa5ee0;
 
     static GameLevelManager* get() = inline;
-    static cocos2d::CCDictionary* responseToDict(std::string response, bool colon) = win 0x261840, imac 0x542920, m1 0x499334;
+    static cocos2d::CCDictionary* responseToDict(std::string response, bool colon) = win 0x261840, imac 0x542920, m1 0x499334, ios 0xa8fb4;
     static GameLevelManager* sharedState() = win 0x219280, imac 0x51bae0, m1 0x4767c4, ios 0x90fec;
 
     virtual bool init() = win 0x21b9a0, imac 0x53d9b0, m1 0x494bc0, ios 0xa5ef8;
 
     bool acceptFriendRequest(int accountID, int requestID) = win 0x255710, imac 0x56f560, m1 0x4c2128;
-    int accountIDForUserID(int userID) = win inline, imac 0x540740, m1 0x4975d8;
+    int accountIDForUserID(int userID) = win inline, imac 0x540740, m1 0x4975d8, ios 0xa78ec;
     void addDLToActive(char const* key) = win 0x221aa0, imac 0x54a780, m1 0x4a06c4;
     bool addThreadMembers(int, cocos2d::CCArray*);
     bool adminClearReportedContent(int, std::string const&) = win 0x244390;
@@ -7457,14 +7483,14 @@ class GameLevelManager : cocos2d::CCNode {
     void clearPlatformerSaveJournal();
     int clearPlatformerSaves(int mode);
     std::vector<std::pair<std::string, int>> collectPlatformerJournalKeys(bool local) = win 0x223c50;
-    cocos2d::CCArray* createAndGetAccountComments(std::string str, int accountID) = win inline, imac 0x56aa60, m1 0x4bd998;
-    cocos2d::CCArray* createAndGetCommentsFull(std::string, int, bool, CommentKeyType) = win 0x23d680;
+    cocos2d::CCArray* createAndGetAccountComments(std::string str, int accountID) = win inline, imac 0x56aa60, m1 0x4bd998, ios 0xc0510;
+    cocos2d::CCArray* createAndGetCommentsFull(std::string, int, bool, CommentKeyType) = win 0x23d680, imac 0x56aaf0, m1 0x4bda50, ios 0xc05b0;
     cocos2d::CCArray* createAndGetEditorSoundConfigs(std::string) = win 0x230750;
-    cocos2d::CCArray* createAndGetLevelComments(std::string, int, CommentKeyType) = win inline, imac 0x56a660, m1 0x4bd578;
+    cocos2d::CCArray* createAndGetLevelComments(std::string, int, CommentKeyType) = win inline, imac 0x56a660, m1 0x4bd578, ios 0xc0260;
     cocos2d::CCArray* createAndGetLevelLists(std::string str) = win 0x21e6a0, imac 0x542ee0, m1 0x499834;
     cocos2d::CCArray* createAndGetLevels(std::string str) = win 0x21e130;
     cocos2d::CCArray* createAndGetMapPacks(std::string str) = win 0x21e970, imac 0x543950, m1 0x49a294, ios 0xa9970;
-    cocos2d::CCArray* createAndGetScores(std::string str, GJScoreType type) = win 0x21ec40, imac 0x5445a0, m1 0x49ada8;
+    cocos2d::CCArray* createAndGetScores(std::string str, GJScoreType type) = win 0x21ec40, imac 0x5445a0, m1 0x49ada8, ios 0xaa0a0;
     GJGameLevel* createNewLevel() = win 0x21bff0, imac 0x53e200, m1 0x495280, ios 0xa6390;
     GJLevelList* createNewLevelList() = win 0x21cb30, imac 0x53f140, m1 0x4960b4;
     std::string createPageInfo(int total, int start, int count) = win inline, imac 0x54a5e0, m1 0x4a0500;
@@ -7531,11 +7557,11 @@ class GameLevelManager : cocos2d::CCNode {
     void getFriendRequests(bool, int, int, std::string const&, bool) = win 0x254070, imac 0x579ba0, m1 0x4cbe10;
     const char* getGauntletKey(int id) = win inline, imac 0x55e400, m1 0x4b263c, ios inline;
     void getGauntletLevels(int id) = win 0x2318f0, imac 0x55df00, m1 0x4b21e0;
-    void getGauntlets() = win 0x230cd0, imac 0x55d7c0, m1 0x4b1ab0;
+    void getGauntlets() = win 0x230cd0, imac 0x55d7c0, m1 0x4b1ab0, ios 0xb8c0c;
     std::string getGauntletSearchKey(int id) = win inline, imac 0x55d700, m1 0x4b19f0;
     bool getGJChallenges() = win 0x25e270, imac 0x580570, m1 0x4d2254;
     void getGJContentStatus() = win 0x2313d0, ios 0xb8e3c;
-    bool getGJDailyLevelState(GJTimedLevelType type) = win 0x25f690, imac 0x580a20, m1 0x4d26b4;
+    bool getGJDailyLevelState(GJTimedLevelType type) = win 0x25f690, imac 0x580a20, m1 0x4d26b4, ios 0xcd2e8;
     bool getGJRewards(int type) = win 0x25ce00, imac 0x57fe80, m1 0x4d1c68, ios 0xccc00;
     bool getGJSecretReward(std::string key) = win 0x25be60, imac 0x57fb70, m1 0x4d196c;
     void getGJUserInfo(int id) = win 0x23a610, imac 0x5673a0, m1 0x4ba528, ios 0xbe794;
@@ -7551,7 +7577,7 @@ class GameLevelManager : cocos2d::CCNode {
     const char* getLevelDownloadKey(int levelID, bool isGauntlet, int dailyID) = win inline, imac 0x55e560, m1 0x4b27a0, ios inline;
     const char* getLevelKey(int levelID) = win inline, imac 0x53e030, m1 0x4950d4, ios inline;
     void getLevelLeaderboard(GJGameLevel* level, LevelLeaderboardType type, LevelLeaderboardMode mode) = win 0x238790, imac 0x5659e0, m1 0x4b8ee4;
-    const char* getLevelLeaderboardKey(int levelID, LevelLeaderboardType type, LevelLeaderboardMode mode) = win inline, imac 0x566b40, m1 0x4b9cec;
+    const char* getLevelLeaderboardKey(int levelID, LevelLeaderboardType type, LevelLeaderboardMode mode) = win inline, imac 0x566b40, m1 0x4b9cec, ios inline;
     const char* getLevelListKey(int listID) = win inline, imac 0x53f7c0, m1 0x49669c, ios inline;
     void getLevelLists(GJSearchObject* object) = win 0x22db00, imac 0x55b030, m1 0x4af484;
     void getLevelRateInfo(int id) = win 0x2538d0;
@@ -7579,7 +7605,7 @@ class GameLevelManager : cocos2d::CCNode {
     const char* getReportKey(int levelID) = win inline, imac 0x581840, m1 0x4d34d8, ios inline;
     GJGameLevel* getSavedDailyLevel(int dailyID) = win 0x2207e0, imac 0x548fb0, m1 0x49f0a4, ios 0xace1c;
     GJGameLevel* getSavedDailyLevelFromLevelID(int id) = win inline, imac 0x5492b0, m1 0x49f3e0;
-    GJMapPack* getSavedGauntlet(int id) = win inline;
+    GJMapPack* getSavedGauntlet(int id) = win inline, imac 0x55e420, m1 0x4b2664, ios 0xb9308;
     GJGameLevel* getSavedGauntletLevel(int id) = win 0x2208c0, imac 0x5490b0, m1 0x49f1b8, ios 0xacea0;
     GJGameLevel* getSavedLevel(GJGameLevel* level) = win inline, imac 0x542e90, m1 0x4997ec, ios 0xa92cc;
     GJGameLevel* getSavedLevel(int id) = win 0x220700, imac 0x5491b0, m1 0x49f2cc, ios 0xacf24;
@@ -7589,7 +7615,7 @@ class GameLevelManager : cocos2d::CCNode {
     GJMapPack* getSavedMapPack(int id) = win inline, imac 0x559a60, m1 0x4adfd8;
     cocos2d::CCScene* getSearchScene(char const* key) = win inline, imac 0x54ad10, m1 0x4a0c70;
     void getSongUsage(int) = win 0x253d40;
-    int getSplitIntFromKey(char const* key, int index) = win 0x23dde0, imac 0x562e60, m1 0x4b6844;
+    int getSplitIntFromKey(char const* key, int index) = win 0x23dde0, imac 0x562e60, m1 0x4b6844, ios 0xbbc70;
     std::string getStarLevelsString() = win 0x21f760, imac 0x5471b0, m1 0x49d698, ios 0xabe08;
     cocos2d::CCArray* getStoredLevelComments(char const* key) = win 0x23e250, imac 0x56c130, m1 0x4bf034;
     cocos2d::CCArray* getStoredOnlineLevels(char const* key) = win 0x2217d0, imac 0x54a2c0, m1 0x4a018c, ios 0xad980;
@@ -7630,7 +7656,7 @@ class GameLevelManager : cocos2d::CCNode {
     void invalidateRequests(bool sent, bool reload) = win 0x2586c0;
     void invalidateUserList(UserListType type, bool reload) = win inline, imac 0x576120, m1 0x4c870c;
     bool isDeathDataFetched(int);
-    bool isDLActive(char const* tag) = win 0x2219d0, imac 0x54a6a0, m1 0x4a05d0;
+    bool isDLActive(char const* tag) = win 0x2219d0, imac 0x54a6a0, m1 0x4a05d0, ios 0xadbac;
     bool isFollowingUser(int id) = win 0x224320, imac 0x54e5f0, m1 0x4a41a4, ios 0xb06f4;
     bool isPastDailyCopy(GJGameLevel*) = win inline, imac 0x54b9a0, m1 0x4a17a8, ios inline;
     bool isTimeValid(char const* key, float length) = win 0x221d40, imac 0x54a3c0, m1 0x4a02a8, ios 0xada10;
@@ -7638,7 +7664,7 @@ class GameLevelManager : cocos2d::CCNode {
     int itemIDFromLikeKey(char const* key) = win inline;
     bool keyHasTimer(char const* key) = win 0x221ff0;
     std::vector<GJGameLevel*> levelControlInstances(int) = win 0x25a810;
-    int levelIDFromCommentKey(char const* key) = win 0x23def0;
+    int levelIDFromCommentKey(char const* key) = win 0x23def0, imac 0x56a560, m1 0x4bd450, ios 0xc01cc;
     int levelIDFromPostCommentKey(char const* key) = win inline;
     int likeFromLikeKey(char const* key) = win inline;
     void likeItem(LikeItemType type, int id, bool liked, int parentID) = win 0x25a9b0, imac 0x57e6f0, m1 0x4d0554, ios 0xcbe3c;
@@ -7692,22 +7718,22 @@ class GameLevelManager : cocos2d::CCNode {
     void onDownloadLevelCompleted(std::string response, std::string tag) = win inline, imac 0x524a50, m1 0x47de04;
     void onDownloadUserMessageCompleted(std::string response, std::string tag) = win 0x23b5e0, imac 0x52aef0, m1 0x483fac;
     void onFollowUserCompleted(std::string, std::string, bool) = win 0x250fb0;
-    void onGetAccountCommentsCompleted(std::string response, std::string tag) = win 0x23d100;
+    void onGetAccountCommentsCompleted(std::string response, std::string tag) = win 0x23d100, imac 0x525af0, m1 0x47eec4, ios 0x98450;
     void onGetContentStatusCompleted(std::string, std::string) = win 0x2316e0;
     void onGetDeathDataCompleted(std::string, std::string) = win 0x228910;
     void onGetEditorSoundsCompleted(std::string, std::string) = win 0x22ee40;
     void onGetFollowingCompleted(std::string, std::string) = win 0x2518e0, imac 0x53d280, m1 0x4945b4;
-    void onGetFriendRequestsCompleted(std::string response, std::string tag) = win 0x254400, imac 0x529cc0, m1 0x482ea0;
+    void onGetFriendRequestsCompleted(std::string response, std::string tag) = win 0x254400, imac 0x529cc0, m1 0x482ea0, ios 0x9ad1c;
     void onGetGauntletsCompleted(std::string response, std::string tag) = win 0x230ff0, imac 0x52e6a0, m1 0x487298, ios 0x9d9e4;
     void onGetGJChallengesCompleted(std::string response, std::string tag) = win 0x25e700;
     void onGetGJDailyLevelStateCompleted(std::string response, std::string tag) = win 0x2602d0, imac 0x52dd00, m1 0x486978;
     void onGetGJRewardsCompleted(std::string response, std::string tag) = win 0x25d450, imac 0x52c1a0, m1 0x485204;
     void onGetGJSecretRewardCompleted(std::string response, std::string tag) = win 0x25c1f0, imac 0x530cb0, m1 0x489524;
-    void onGetGJUserInfoCompleted(std::string response, std::string tag) = win 0x23a830, imac 0x5282b0, m1 0x4814e4;
-    void onGetLeaderboardScoresCompleted(std::string response, std::string tag) = win 0x2384c0, imac 0x525200, m1 0x47e644;
-    void onGetLevelCommentsCompleted(std::string response, std::string tag) = win 0x23c890;
+    void onGetGJUserInfoCompleted(std::string response, std::string tag) = win 0x23a830, imac 0x5282b0, m1 0x4814e4, ios 0x99d7c;
+    void onGetLeaderboardScoresCompleted(std::string response, std::string tag) = win 0x2384c0, imac 0x525200, m1 0x47e644, ios 0x97e44;
+    void onGetLevelCommentsCompleted(std::string response, std::string tag) = win 0x23c890, imac 0x5254f0, m1 0x47e930, ios 0x98108;
     void onGetLevelControlsCompleted(std::string, std::string) = win 0x259f50;
-    void onGetLevelLeaderboardCompleted(std::string response, std::string tag) = win 0x239480, imac 0x52e480, m1 0x487050;
+    void onGetLevelLeaderboardCompleted(std::string response, std::string tag) = win 0x239480, imac 0x52e480, m1 0x487050, ios 0x9d7d8;
     void onGetLevelListsCompleted(std::string response, std::string tag) = win 0x22dd90, imac 0x52f2c0, m1 0x487e94;
     void onGetLevelRateInfoCompleted(std::string response, std::string tag) = win 0x253c10, imac 0x530e20, m1 0x4896d4;
     void onGetLevelSaveDataCompleted(std::string response, std::string tag) = win 0x22c290, imac 0x52bcb0, m1 0x484d38;
@@ -7722,8 +7748,8 @@ class GameLevelManager : cocos2d::CCNode {
     void onGetTopArtistsCompleted(std::string response, std::string tag) = win 0x239a60, imac 0x52ec00, m1 0x487814, ios 0x9de0c;
     void onGetUserListCompleted(std::string response, std::string tag) = win 0x257480, imac 0x529410, m1 0x4826a4;
     void onGetUserMessagesCompleted(std::string response, std::string tag) = win 0x23ad00, imac 0x52a540, m1 0x483670;
-    void onGetUsersCompleted(std::string response, std::string tag) = win 0x23a170, imac 0x52b2a0, m1 0x48433c;
-    void onGetUserSearchCompleted(std::string, std::string) = win 0x253530;
+    void onGetUsersCompleted(std::string response, std::string tag) = win 0x23a170, imac 0x52b2a0, m1 0x48433c, ios 0x9ba14;
+    void onGetUserSearchCompleted(std::string, std::string) = win 0x253530, imac 0x53aec0, m1 0x4923d8, ios 0xa4640;
     void onLikeItemCompleted(std::string response, std::string tag) = win 0x25b210, imac 0x5271b0, m1 0x4803bc;
     void onMuteUserCompleted(std::string, std::string, bool) = win 0x24f920, imac 0x53d340, m1 0x494688;
     void onProcessHttpRequestCompleted(cocos2d::extension::CCHttpClient* client, cocos2d::extension::CCHttpResponse* response) = win 0x2195e0, imac 0x51bf80, m1 0x476b24, ios 0x911c8;
@@ -7761,7 +7787,7 @@ class GameLevelManager : cocos2d::CCNode {
     void onUploadUserMessageCompleted(std::string response, std::string tag) = win 0x23b760;
     int pageFromCommentKey(char const* key) = win inline;
     GJRewardItem* parseEventReward(std::string, std::string) = win 0x25fc10;
-    void parseRestoreData(std::string str) = win inline, imac 0x581310, m1 0x3f9394, ios inline;
+    void parseRestoreData(std::string str) = win inline, imac 0x581310, m1 0x4d2fc4, ios inline;
     void performNetworkTest() = win inline, imac 0x51bde0, m1 0x4769a0;
     void ProcessHttpRequest(std::string endpoint, std::string params, std::string tag, GJHttpType httpType) = win 0x2192d0, imac 0x51c140, m1 0x476d14, ios 0x912e0;
     void processOnDownloadLevelCompleted(std::string response, std::string tag, bool update) = win 0x232220;
@@ -7776,7 +7802,7 @@ class GameLevelManager : cocos2d::CCNode {
     void readFriendRequest(int id);
     void readFriendRequests(std::string const&) = win 0x255c70;
     void removeDelimiterChars(std::string str, bool colon) = win 0x261620, imac 0x556560, m1 0x4aaffc, ios 0xb4e2c;
-    void removeDLFromActive(char const* key) = win 0x221b70, imac 0x54a870, m1 0x4a07c8;
+    void removeDLFromActive(char const* key) = win 0x221b70, imac 0x54a870, m1 0x4a07c8, ios 0xadc9c;
     bool removeFriend(int accountID) = win 0x255fd0;
     void removeLevelDownloadedKeysFromDict(cocos2d::CCDictionary* dict) = imac 0x54e940, m1 0x4a4538;
     void removePlatformerSaveJournalEntry(GJGameLevel* level);
@@ -7796,7 +7822,7 @@ class GameLevelManager : cocos2d::CCNode {
     void resetGauntlets() = win inline, imac 0x55e540, m1 0x4b2798;
     void resetStoredUserInfo(int id) = win inline, imac 0x567d40, m1 0x4bae88;
     void resetStoredUserList(UserListType type) = win 0x257e70;
-    void resetTimerForKey(char const* key) = win 0x2220c0, imac 0x54ab80, m1 0x4a0b08;
+    void resetTimerForKey(char const* key) = win 0x2220c0, imac 0x54ab80, m1 0x4a0b08, ios 0xade4c;
     void restoreItems() = imac 0x581030, m1 0x4d2cdc;
     GJRewardItem* rewardItemFromResponse(std::string const&, int&) = win 0x25c620;
     std::string rewardSessionToken() = win 0x25fa30;
@@ -7813,7 +7839,7 @@ class GameLevelManager : cocos2d::CCNode {
     bool sendAdminAction(char const*, char const*, GJHttpType, int, std::string const&, std::string const&, std::vector<int> const&) = win 0x2412b0, imac 0x56e960, m1 0x4c152c;
     bool sendThreadMessage(int, int, std::string const&, std::string const&, uint64_t, std::string const&, bool, std::string const&, std::string const&) = win 0x249630, imac 0x572090, m1 0x4c4bc0;
     void setActiveSmartTemplate(GJSmartTemplate* smartTemplate) = win inline, imac 0x54ef50, m1 0x4a4b00, ios inline;
-    void setBoolForKey(bool value, char const* key) = win inline;
+    void setBoolForKey(bool value, char const* key) = win inline, imac 0x5823d0, m1 0x4d4070, ios 0xcddd4;
     void setDiffVal(int diff, bool value) = win 0x261420;
     void setFolderName(int id, std::string name, bool local) = win inline, imac 0x54ee10, m1 0x4a49c8;
     void setIntForKey(int value, char const* key) = win inline, imac 0x5821e0, m1 0x4d3e58, ios 0xcdcd8;
@@ -7823,11 +7849,11 @@ class GameLevelManager : cocos2d::CCNode {
     bool setLevelStars(int id, int stars, bool coins) = win inline, imac 0x563480, m1 0x4b6e38, ios inline;
     void setNotificationMask(int) = imac 0x575da0, m1 0x4c839c;
     int specialFromLikeKey(char const* key) = win inline, ios inline;
-    void storeCommentsResult(cocos2d::CCArray* comments, std::string pageInfo, char const* key) = win 0x23e010, imac 0x568aa0, m1 0x4bba74;
+    void storeCommentsResult(cocos2d::CCArray* comments, std::string pageInfo, char const* key) = win 0x23e010, imac 0x568aa0, m1 0x4bba74, ios 0xbf548;
     void storeDailyLevelState(int id, int remaining, GJTimedLevelType type) = win inline, imac 0x580df0, m1 0x4d2a60;
     GJUserScore* storedFriendForAccountID(int accountID) = win inline, imac 0x57ce50, m1 0x4cede0, ios 0xcb2a4;
     void storeFriendRequest(GJFriendRequest* request) = win inline, imac 0x567d10, m1 0x4bae6c, ios inline;
-    void storeSearchResult(cocos2d::CCArray* levels, std::string pageInfo, char const* searchKey) = win 0x221580, imac 0x549f00, m1 0x49fda4;
+    void storeSearchResult(cocos2d::CCArray* levels, std::string pageInfo, char const* searchKey) = win 0x221580, imac 0x549f00, m1 0x49fda4, ios 0xad7b0;
     void storeThreadManifest(int, std::string const&) = win 0x24d420, ios 0xc6234;
     void storeUserInfo(GJUserScore* score) = win inline, imac 0x567760, m1 0x4ba8d0, ios inline;
     void storeUserMessage(GJUserMessage* message) = win inline, imac 0x567d80, m1 0x4baea0, ios inline;
@@ -7904,13 +7930,13 @@ class GameLevelManager : cocos2d::CCNode {
     int m_maxLoadedMessages;
     int m_threadMessagesIntIdx5;
     int m_threadMessagesIntIdx6;
-    long long m_threadMessagesLongLongIdx4;
-    long long m_threadMessagesLongLongIdx7;
+    int64_t m_threadMessagesLongLongIdx4;
+    int64_t m_threadMessagesLongLongIdx7;
     bool m_threadBool;
-    long long m_searchThreadMessagesLongLongIdx2;
+    int64_t m_searchThreadMessagesLongLongIdx2;
     std::string m_onUpdateThreadCompletedStringMaybeThreadName;
-    long long m_threadMessagesLongLongIdx2;
-    long long m_threadMessagesLongLongIdx3;
+    int64_t m_threadMessagesLongLongIdx2;
+    int64_t m_threadMessagesLongLongIdx3;
     int m_getThreadMessagesSetsThisTo5ButServerSetsItTo3;
     int m_getThreadMessagesAlsoSetsThisTo5ButServerSetsItTo1;
     int m_getThreadMessagesSetsThisTo30ButServerSetsItTo10;
@@ -8039,7 +8065,7 @@ class GameLevelOptionsLayer : GJOptionsLayer, FLAlertLayerProtocol {
     virtual void FLAlert_Clicked(FLAlertLayer* layer, bool btn2) = win 0x3aa9b0, imac 0x2a0220, m1 0x243404, ios 0x37fcd8;
 
     bool init(GJGameLevel* level) = win inline, ios 0x37f81c;
-    TodoReturn toggleLDM();
+    TodoReturn toggleLDM() = imac 0x2a00c0, m1 0x243324;
 
     GJGameLevel* m_level;
 }
@@ -8217,17 +8243,17 @@ class GameManager : GManager {
     int keyForIcon(int id, int type) = win inline, imac 0x36a4c0, m1 0x2f78bc, ios inline;
     bool levelIsPremium(int unk1, int unk2) = win inline, imac 0x368ee0, m1 0x2f651c, ios inline;
     void likeFacebook() = win 0x27ccf0;
-    void loadBackground(int index) = win 0x27dd10, imac 0x36c6e0, m1 0x2f99b0;
+    void loadBackground(int index) = win 0x27dd10, imac 0x36c6e0, m1 0x2f99b0, ios 0x3b51a8;
     void loadBackgroundAsync(int index) = win inline, imac 0x36c790, m1 0x2f9a54;
     void loadDeathEffect(int id) = win inline, imac 0x36c550, m1 0x2f9830;
     void loadDpadFromString(UIButtonConfig& config, std::string str) = win 0x282330, imac 0x371f00, m1 0x2fe83c;
     void loadDPadLayout(int index, bool dual) = win 0x281dc0, imac 0x371ab0, m1 0x2fe424;
     void loadFont(int index) = win 0x27dc60, imac 0x36c400, m1 0x2f96ac, ios 0x3b4eac;
-    void loadGround(int index) = win 0x27e0c0, imac 0x36cbc0, m1 0x2f9ed4;
+    void loadGround(int index) = win 0x27e0c0, imac 0x36cbc0, m1 0x2f9ed4, ios 0x3b56bc;
     void loadGroundAsync(int index) = win inline, imac 0x36cce0, m1 0x2f9fe8;
     cocos2d::CCTexture2D* loadIcon(int id, int type, int requestID) = win 0x27d120, imac 0x36b290, m1 0x2f858c, ios 0x3b47b8;
     void loadIconAsync(int id, int type, int requestID, cocos2d::CCObject* delegate) = imac 0x36a4e0, m1 0x2f78d0;
-    void loadMiddleground(int index) = win 0x27de70, imac 0x36c8b0, m1 0x2f9b9c;
+    void loadMiddleground(int index) = win 0x27de70, imac 0x36c8b0, m1 0x2f9b9c, ios 0x3b5394;
     void loadMiddlegroundAsync(int index) = win inline, imac 0x36c9b0, m1 0x2f9c9c;
     void loadVideoSettings() = win inline, imac 0x372950, m1 0x2ff188, ios 0x3b8654;
     void lockColor(int id, UnlockType type) = win inline, imac 0x361a80, m1 0x2f0450;
@@ -8522,7 +8548,7 @@ class GameObject : CCSpritePlus {
     static GameObject* createWithFrame(char const* name) = win 0x28ada0, imac 0x6736c0, m1 0x5a6958, ios 0x2f1c84;
     static GameObject* createWithKey(int key) = win 0x288930, imac 0x66eb50, m1 0x5a6484, ios 0x2f13ec;
     static bool isBasicEnterEffect(int id) = win inline, imac 0x69d430, m1 0x5bb020;
-    static GameObject* objectFromVector(std::vector<std::string>& propValues, std::vector<void*>& propIsPresent, GJBaseGameLayer* gameLayer, bool lowDetail) = win 0x29a210, imac 0x691390, m1 0x5b1424;
+    static GameObject* objectFromVector(std::vector<std::string>& propValues, std::vector<void*>& propIsPresent, GJBaseGameLayer* gameLayer, bool lowDetail) = win 0x29a210, imac 0x691390, m1 0x5b1424, ios 0x2fb254;
     static void resetMID() = win inline, imac 0x66ea20, m1 0x5a639c, ios 0x2f1314;
 
     virtual void update(float dt) = win inline, imac 0x67bb80, m1 0x5a8b0c, ios 0x2f390c;
@@ -8661,7 +8687,7 @@ class GameObject : CCSpritePlus {
     bool dontCountTowardsLimit() = win inline, imac 0x687360, m1 0x5abd48, ios inline;
     void duplicateAttributes(GameObject* object) = win 0x29eb90, imac 0x69ba30, m1 0x5b9a4c;
     void duplicateColorMode(GameObject* object) = win 0x29eab0, imac 0x69b980, m1 0x5b99b4, ios 0x2ff130;
-    void duplicateValues(GameObject* object) = win 0x29ecd0, imac 0x69bb10, m1 0x5b9af0;
+    void duplicateValues(GameObject* object) = win 0x29ecd0, imac 0x69bb10, m1 0x5b9af0, ios 0x2ff24c;
     cocos2d::ccColor3B editorColorForCustomMode(int id) = win inline, imac 0x69ab20, m1 0x5b8e64;
     cocos2d::ccColor3B editorColorForMode(int id) = win 0x29df70, imac 0x69a9c0, m1 0x5b8c90;
     void fastRotateObject(float rotation) = win inline, imac 0x69b530, m1 0x5b95bc;
@@ -8686,7 +8712,7 @@ class GameObject : CCSpritePlus {
     ZLayer getObjectZLayer() = win inline, imac 0x67b7a0, m1 0x5a86fc;
     int getObjectZOrder() = win inline, imac 0x68f610, m1 0x5af82c, ios 0x2fa0b0;
     cocos2d::CCRect getOuterObjectRect() = win inline, imac 0x68d0a0, m1 0x5ad1d8, ios inline;
-    int getParentMode() = win 0x297b80, imac 0x68e870, m1 0x5ae8a4;
+    int getParentMode() = win 0x297b80, imac 0x68e870, m1 0x5ae8a4, ios 0x2f943c;
     GJSpriteColor* getRelativeSpriteColor(int type) = win 0x29e9c0, imac 0x69b7c0, m1 0x5b9864, ios 0x2ff050;
     cocos2d::CCPoint getScalePosDelta() = win 0x2995e0, imac 0x68f9d0, m1 0x5afbd8;
     GJSpriteColor* getSecondaryColor() = win inline, imac 0x69b740, m1 0x5b97f4;
@@ -8702,7 +8728,7 @@ class GameObject : CCSpritePlus {
     bool ignoreEnter() = win inline, imac 0x68cca0, m1 0x5ace44;
     bool ignoreFade() = win inline, imac 0x68cc90, m1 0x5ace3c;
     bool init(char const* frame) = win inline, imac 0x673730, m1 0x5a69e8, ios 0x2f1d08;
-    bool isBasicTrigger() = win 0x2a0590, imac 0x69d350, m1 0x5baf30;
+    bool isBasicTrigger() = win 0x2a0590, imac 0x69d350, m1 0x5baf30, ios 0x2fffa8;
     bool isColorObject() = win inline, imac 0x69b830, m1 0x5b98dc, ios 0x2ff0c0;
     bool isColorTrigger() = win inline, imac 0x69ccc0, m1 0x5ba874;
     bool isConfigurablePortal() = win inline, imac 0x69d3c0, m1 0x5bafa4;
@@ -8710,11 +8736,11 @@ class GameObject : CCSpritePlus {
     bool isFacingDown() = win 0x29e820, imac 0x69b610, m1 0x5b96ac, ios 0x2fee98;
     bool isFacingLeft() = win 0x29e8e0, imac 0x69b690, m1 0x5b973c, ios 0x2fef28;
     bool isSettingsObject() = win inline, imac 0x69d330, m1 0x5baf18;
-    bool isSpawnableTrigger() = win 0x29f650, imac 0x69c760, m1 0x5ba688;
+    bool isSpawnableTrigger() = win 0x29f650, imac 0x69c760, m1 0x5ba688, ios 0x2ff818;
     bool isSpecialObject() = win 0x29fa60, imac 0x69ce60, m1 0x5baa08;
     bool isSpeedObject() = win inline, imac 0x69cd90, m1 0x5ba954;
     bool isStoppableTrigger() = win inline, imac 0x6878e0, m1 0x5abf54;
-    bool isTrigger() = win 0x29f1e0, imac 0x687370, m1 0x5abd58;
+    bool isTrigger() = win 0x29f1e0, imac 0x687370, m1 0x5abd58, ios 0x2f6c10;
     void loadGroupsFromString(std::string groupList) = win 0x299b20, imac 0x690320, m1 0x5b04b8;
     void makeInvisible() = win inline, imac 0x68e9c0, m1 0x5ae9d0, ios 0x2f9530;
     void makeVisible() = win inline, imac 0x68e9f0, m1 0x5ae9ec, ios 0x2f954c;
@@ -8732,7 +8758,7 @@ class GameObject : CCSpritePlus {
     void removeGlow() = win inline, imac 0x676070, m1 0x5a74d8;
     void reorderColorSprite() = win inline, imac 0x68f720, m1 0x5af934, ios inline;
     void resetColorGroups() = win inline, imac 0x68feb0, m1 0x5b00e0;
-    void resetGroupDisabled() = win inline, imac 0x67b380, m1 0x5a8388;
+    void resetGroupDisabled() = win inline, imac 0x67b380, m1 0x5a8388, ios 0x2f3214;
     void resetGroups() = win inline, imac 0x68fcd0, m1 0x5afefc;
     void resetMainColorMode() = win inline, imac 0x69b8e0, m1 0x5b995c, ios inline;
     void resetMoveOffset() = win inline, imac 0x67b650, m1 0x5a85b4;
@@ -8740,7 +8766,7 @@ class GameObject : CCSpritePlus {
     void resetSecondaryColorMode() = win inline, imac 0x69b920, m1 0x5b9980, ios inline;
     void setAreaOpacity(float step, float value, int index) = win 0x295830, imac 0x68dd50, m1 0x5ade70;
     void setCustomZLayer(int zLayer) = win inline, imac 0x68fb20, m1 0x5afd30;
-    void setDefaultMainColorMode(int id) = win 0x29ea30, imac 0x686b70, m1 0x5ab9c4;
+    void setDefaultMainColorMode(int id) = win 0x29ea30, imac 0x686b70, m1 0x5ab9c4, ios 0x2f689c;
     void setDefaultSecondaryColorMode(int id) = win 0x29ea70, imac 0x67adf0, m1 0x5a7eb4;
     void setGlowOpacity(unsigned char opacity) = win inline, imac 0x68e060, m1 0x5ae118;
     void setLastPosition(cocos2d::CCPoint const& position) = win inline, imac 0x69c740, m1 0x5ba680, ios 0x2ff810;
@@ -9168,7 +9194,7 @@ class GameSettingsLayer : TabbedPopupLayer, GJDropDownLayerDelegate {
     cocos2d::CCPoint nextPosition(int page) = ios 0x1666bc;
     void onButtonRows(cocos2d::CCObject* sender) = win 0x2c6690, imac 0x6025c0, m1 0x547ba0, ios 0x1665ec;
     void onButtonsPerRow(cocos2d::CCObject* sender) = win 0x2c6600, imac 0x602540, m1 0x547b18, ios 0x166564;
-    void setupTabs() = win 0x2c2920, imac 0x5fe5c0, m1 0x543d74;
+    void setupTabs() = win 0x2c2920, imac 0x5fe5c0, m1 0x543d74, ios 0x1644ac;
     void showPracticeMusicSyncUnlockInfo() = win 0x2c8460;
     TodoReturn toggleVisibility(bool);
 
@@ -9232,10 +9258,10 @@ class GameStatsManager : cocos2d::CCNode {
     int getAwardedCurrencyForLevel(GJGameLevel* level) = win inline, imac 0x36710, m1 0x30434, ios 0x3d0628;
     int getAwardedCurrencyForLevel(GJGameLevel* level, int dailyID) = win 0x2e4160, imac 0x36730, m1 0x30444;
     int getAwardedDiamondsForLevel(GJGameLevel* level) = win 0x2e48f0, imac 0x37130, m1 0x30e1c, ios 0x3d0c58;
-    int getBaseCurrency(int stars, bool mainLevel, int levelID) = win inline, imac 0x364e0, m1 0x30190;
+    int getBaseCurrency(int stars, bool mainLevel, int levelID) = win inline, imac 0x364e0, m1 0x30190, ios 0x3d04a0;
     int getBaseCurrencyForLevel(GJGameLevel* level) = win 0x2e3e90, imac 0x36530, m1 0x301f0, ios 0x3d0500;
-    int getBaseDiamonds(int stars) = win inline, imac 0x370d0, m1 0x30dd4;
-    int getBonusDiamonds(int stars) = win inline, imac 0x370f0, m1 0x30de8;
+    int getBaseDiamonds(int stars) = win inline, imac 0x370d0, m1 0x30dd4, ios 0x3d0c10;
+    int getBonusDiamonds(int stars) = win inline, imac 0x370f0, m1 0x30de8, ios 0x3d0c24;
     GJChallengeItem* getChallenge(int id) = win 0x2e5830, imac 0x38ea0, m1 0x32cc4, ios 0x3d1d94;
     std::string getChallengeKey(GJChallengeItem* chal) = win inline, imac 0x39200, m1 0x33074;
     int getCollectedCoinsForLevel(GJGameLevel* level) = win 0x2e1470, imac 0x328b0, m1 0x2c524, ios 0x3ce6b4;
@@ -9247,7 +9273,7 @@ class GameStatsManager : cocos2d::CCNode {
     const char* getDemonLevelKey(GJGameLevel* level) = win inline, imac 0x32dc0, m1 0x2c9f8;
     std::string getEventRewardKey(int id) = win inline, imac 0x3ea30, m1 0x386c4, ios inline;
     std::string getGauntletRewardKey(int id) = win 0x2ee460, imac 0x3dc30, m1 0x37844, ios 0x3d49a4;
-    std::string getItemKey(int id, int type) = win 0x2e5360, imac 0x2bb50, m1 0x25ed0;
+    std::string getItemKey(int id, int type) = win 0x2e5360, imac 0x2bb50, m1 0x25ed0, ios 0x3c9aa8;
     int getItemUnlockState(int itemID, UnlockType unlockType) = win 0x2e9730, imac 0x3d550, m1 0x370a4, ios 0x3d4660;
     int getItemUnlockStateLite(int id, UnlockType type) = imac 0x3d610, m1 0x371a0;
     std::string getLevelKey(GJGameLevel* level) = win inline, imac 0x32a30, m1 0x2c6a4;
@@ -9264,22 +9290,22 @@ class GameStatsManager : cocos2d::CCNode {
     GJRewardItem* getRewardItem(GJRewardType type) = win inline, imac 0x37db0, m1 0x31afc;
     std::string getRewardKey(GJRewardType type, int id) = win 0x2e5360, imac 0x37df0, m1 0x31b2c;
     GJChallengeItem* getSecondaryQueuedChallenge(int id) = win 0x2e59f0, imac 0x390a0, m1 0x32eec;
-    int getSecretChestForItem(int id, UnlockType type) = win 0x2eebf0, imac 0x2ba70, m1 0x25dcc;
+    int getSecretChestForItem(int id, UnlockType type) = win 0x2eebf0, imac 0x2ba70, m1 0x25dcc, ios 0x3c99cc;
     const char* getSecretCoinKey(char const* key) = win inline, imac 0x35d00, m1 0x2f8f4, ios inline;
     std::string getSecretOnlineRewardKey(int id) = win inline, imac 0x3ec20, m1 0x38870;
-    cocos2d::CCString* getSpecialChestKeyForItem(int id, UnlockType type) = win inline, imac 0x2bae0, m1 0x25e50;
+    cocos2d::CCString* getSpecialChestKeyForItem(int id, UnlockType type) = win inline, imac 0x2bae0, m1 0x25e50, ios 0x3c9a3c;
     std::string getSpecialRewardDescription(std::string key, bool unused) = win inline, imac 0x3e070, m1 0x37c48;
     std::string getSpecialUnlockDescription(int id, UnlockType type, bool unused) = win 0x2ee5d0, imac 0x3e0d0, m1 0x37cb0, ios 0x3d4ca4;
     char const* getStarLevelKey(GJGameLevel* level) = win inline, imac 0x32e20, m1 0x2ca84, ios 0x3ce98c;
     int getStat(char const* key) = win 0x2db160, imac 0x2c310, m1 0x26634, ios 0x3c9f78;
     int getStatFromKey(StatKey key) = win inline, imac 0x31f70, m1 0x2bbb8;
     GJStoreItem* getStoreItem(int index) = win inline, imac 0x2bfd0, m1 0x26304;
-    GJStoreItem* getStoreItem(int id, int type) = win inline, imac 0x2ba00, m1 0x25d4c;
-    int getTotalCollectedCurrency() = win 0x2e7280, imac 0x3a7a0, m1 0x34614;
+    GJStoreItem* getStoreItem(int id, int type) = win inline, imac 0x2ba00, m1 0x25d4c, ios 0x3c9960;
+    int getTotalCollectedCurrency() = win 0x2e7280, imac 0x3a7a0, m1 0x34614, ios 0x3d2d68;
     int getTotalCollectedDiamonds() = win 0x2e7be0, imac 0x3b560, m1 0x3525c;
     bool hasClaimedListReward(GJLevelList* list) = win 0x2e66c0, imac 0x39660, m1 0x334f4, ios 0x3d21f0;
     bool hasCompletedChallenge(GJChallengeItem* item) = win 0x2e62a0, imac 0x392c0, m1 0x3313c;
-    bool hasCompletedDailyLevel(int dailyID) = win 0x2e68b0, imac 0x39ad0, m1 0x33950;
+    bool hasCompletedDailyLevel(int dailyID) = win 0x2e68b0, imac 0x39ad0, m1 0x33950, ios 0x3d2428;
     bool hasCompletedDailyStars(int) = win 0x2e7190, imac 0x3a0a0, m1 0x33ecc, ios 0x3d2890;
     bool hasCompletedDemonLevel(GJGameLevel* level) = win inline, imac 0x330f0, m1 0x2cde8;
     bool hasCompletedGauntletLevel(int id) = win 0x2e1990, imac 0x33070, m1 0x2cd4c, ios 0x3ceb78;
@@ -9299,11 +9325,11 @@ class GameStatsManager : cocos2d::CCNode {
     bool isDailyRecall(int) = win 0x2e7080, imac 0x36fd0, m1 0x30cac, ios 0x3d0b78;
     bool isGauntletChestUnlocked(int id) = win inline, imac 0x3d280, m1 0x36d9c;
     bool isGauntletUnlocked(int id) = win inline, imac 0x3e780, m1 0x383bc;
-    bool isItemEnabled(UnlockType type, int id) = win inline, imac 0x3d8e0, m1 0x37494;
+    bool isItemEnabled(UnlockType type, int id) = win inline, imac 0x3d8e0, m1 0x37494, ios 0x3d4738;
     bool isItemUnlocked(UnlockType type, int id) = win 0x2e9470, imac 0x30ff0, m1 0x2aaa8, ios 0x3cdb40;
     bool isPathChestUnlocked(int path) = win inline, imac 0x3e870, m1 0x384bc;
     bool isPathUnlocked(StatKey key) = win inline, imac 0x30fd0, m1 0x2aa80, ios inline;
-    bool isSecretChestUnlocked(int id) = win 0x2eec60, imac 0x3d360, m1 0x36ea0;
+    bool isSecretChestUnlocked(int id) = win 0x2eec60, imac 0x3d360, m1 0x36ea0, ios 0x3d455c;
     bool isSecretCoin(std::string key) = win inline, imac 0x35e30, m1 0x2fa2c, ios inline;
     bool isSecretCoinValid(std::string key) = win 0x2e3a60, imac 0x35e60, m1 0x2fa5c;
     bool isSpecialChestLiteUnlockable(std::string key) = win inline, imac 0x3d8b0, m1 0x37468, ios inline;
@@ -9508,7 +9534,7 @@ class GameToolbox {
     static TodoReturn stringEndsWith(std::string const&, std::string const&);
     static std::string stringFromHSV(cocos2d::ccHSVValue value, char const* separator) = win 0x6f940, imac 0x4ece30, m1 0x44b088;
     static cocos2d::CCDictionary* stringSetupToDict(std::string const& str, char const* separator) = win 0x6fd10, imac 0x4ed7a0, m1 0x44b914, ios 0x4abf4;
-    static void stringSetupToMap(std::string const& str, char const* separator, std::map<std::string, std::string>& setup) = win 0x6fac0, imac 0x4ed450, m1 0x44b574;
+    static void stringSetupToMap(std::string const& str, char const* separator, std::map<std::string, std::string>& setup) = win 0x6fac0, imac 0x4ed450, m1 0x44b574, ios 0x4a9c0;
     static void stripNonBreakingSpaces(std::string&) = win 0x70150;
     static cocos2d::ccColor3B strongColor(cocos2d::ccColor3B color) = win inline, imac 0x4edd70, m1 0x44bf44;
     static std::string timestampToDateString(time_t timestamp) = win 0x744c0;
@@ -9629,12 +9655,12 @@ class GauntletSprite : cocos2d::CCNode {
     GauntletSprite() = inline;
     virtual ~GauntletSprite() = win 0x80dc0;
 
-    static GauntletSprite* create(GauntletType type, bool locked) = win inline, imac 0x37f480, m1 0x30a9f0;
+    static GauntletSprite* create(GauntletType type, bool locked) = win inline, imac 0x37f480, m1 0x30a9f0, ios 0x2cfa20;
 
     void addLockedSprite() = win 0x2fd2d0, imac 0x37fd90, m1 0x30b400;
     void addNormalSprite() = win inline, imac 0x37fcc0, m1 0x30b304;
     cocos2d::ccColor3B colorForType(GauntletType type) = win inline, imac 0x380150, m1 0x30b804, ios inline;
-    bool init(GauntletType type, bool locked) = win inline, imac 0x37fc30, m1 0x30b270;
+    bool init(GauntletType type, bool locked) = win inline, imac 0x37fc30, m1 0x30b270, ios 0x2cff28;
     float luminanceForType(GauntletType type) = win inline, imac 0x37fff0, m1 0x30b740;
     void toggleLockedSprite(bool locked) = win 0x2fd620, imac 0x37fb60, m1 0x30b19c;
 
@@ -10303,7 +10329,7 @@ class GJBaseGameLayer : cocos2d::CCLayer, TriggerEffectDelegate {
     void visitWithColorFlash() = win 0x352590, imac 0x1444d0, m1 0x117978, ios 0x2a604c;
     float volumeForProximityEffect(SFXTriggerInstance& instance) = win 0x34c740, imac 0x13e170, m1 0x112c60, ios 0x2a2524;
 
-    PAD = win 0x8, android 0x8, mac 0x8, ios 0x8;
+    PAD = win 0x8, android32 0x8, android64 0x8, mac 0x8, ios 0x8;
     GJGameState m_gameState;
     GJGameLevel* m_level;
     void* m_unk798;
@@ -10901,7 +10927,8 @@ class GJComment : cocos2d::CCNode {
     bool m_canDelete;
     int m_commentType;
     bool m_isSelected;
-    int m_unk1d4;
+    [[renamed_from(m_unk1d4)]]
+    int m_uploadDateUnix;
     GJUserScore* m_userScore;
 }
 
@@ -11065,7 +11092,7 @@ class GJEffectManager : cocos2d::CCNode {
     void calculateInheritedColor(int id, ColorAction* action) = win 0x365b40, imac 0x2c9bf0, m1 0x268c28;
     void calculateLightBGColor(cocos2d::ccColor3B color) = win 0x36e270, imac 0x2d8820, m1 0x2746b4;
     bool checkCollision(int const& blockAID, int const& blockBID) = win inline, imac 0x2cab80, m1 0x269a1c;
-    void colorActionChanged(ColorAction* action) = win inline, imac 0x2ca0e0, m1 0x269118;
+    void colorActionChanged(ColorAction* action) = win inline, imac 0x2ca0e0, m1 0x269118, ios 0x10074;
     bool colorExists(int col) = win inline, imac 0x2ca0b0, m1 0x2690f4;
     cocos2d::ccColor3B colorForEffect(cocos2d::ccColor3B color, cocos2d::ccHSVValue hsv) = win inline, imac 0x2caaf0, m1 0x269988;
     cocos2d::ccColor3B colorForGroupID(int id, cocos2d::ccColor3B const& color, bool mainColor) = win 0x36c350, imac 0x2d3960, m1 0x270a78;
@@ -11080,16 +11107,16 @@ class GJEffectManager : cocos2d::CCNode {
     void createPlayerFollowCommand(float delay, float speed, int offset, float maxSpeed, float duration, int targetID, int uniqueID, int controlID) = win 0x366eb0, imac 0x2cb840, m1 0x26a520;
     void createRotateCommand(float offset, float duration, int targetID, int centerID, int easingType, float easingRate, bool lockRotation, bool player1, bool player2, int uniqueID, int controlID) = win 0x366c70, imac 0x2cb510, m1 0x26a254;
     void createTransformCommand(double scaleX, double scaleY, double property450, double property451, bool onlyMove, float duration, int targetID, int centerID, int easingType, float easingRate, bool, bool relativeRotation, int uniqueID, int controlID) = win inline, imac 0x2cb620, m1 0x26a348;
-    cocos2d::CCArray* getAllColorActions() = win 0x3655d0, imac 0x2c8c20, m1 0x267e3c;
+    cocos2d::CCArray* getAllColorActions() = win 0x3655d0, imac 0x2c8c20, m1 0x267e3c, ios 0xf494;
     cocos2d::CCArray* getAllColorSprites() = win inline, imac 0x2c8c80, m1 0x267e8c, ios inline;
-    ColorAction* getColorAction(int index) = win 0x365ef0, imac 0x2c8d60, m1 0x267f48;
+    ColorAction* getColorAction(int index) = win 0x365ef0, imac 0x2c8d60, m1 0x267f48, ios 0xf52c;
     ColorActionSprite* getColorSprite(int index) = win 0x365fb0, imac 0x2c8f10, m1 0x2680e8, ios 0xf5fc;
     void getLoadedMoveOffset(std::unordered_map<int, std::pair<double, double>>& offsets) = win 0x36b090, imac 0x2d2740, m1 0x26fbc8;
     CCMoveCNode* getMoveCommandNode(GroupCommandObject2* command) = win 0x3697c0, imac 0x2ccf00, m1 0x26b620;
     CCMoveCNode* getMoveCommandObject() = win 0x3696c0, imac 0x2cf180, m1 0x26d26c;
     OpacityEffectAction* getOpacityActionForGroup(int id) = win inline, imac 0x2d28b0, m1 0x26fd2c;
     void getPersistentState(std::unordered_map<int, int>& counts, std::unordered_set<int>&, std::unordered_map<int, TimerItem>& items);
-    std::string getPersistentStateString() = win 0x36d060, imac 0x2d5550, m1 0x2721ac;
+    std::string getPersistentStateString() = win 0x36d060, imac 0x2d5550, m1 0x2721ac, ios 0x163a0;
     std::string getSaveString() = win inline, imac 0x2d8c00, m1 0x274a24;
     GroupCommandObject2* getTempGroupCommand() = imac 0x2cf330, m1 0x26d3d4;
     void handleObjectCollision(bool triggerOnExit, int blockAID, int blockBID) = win 0x366820, imac 0x2cade0, m1 0x269c08;
@@ -11099,7 +11126,7 @@ class GJEffectManager : cocos2d::CCNode {
     bool isGroupEnabled(int id) = win inline, imac 0x2d4250, m1 0x271250;
     void itemWasUsed(int id) = win inline, imac 0x2d6f70, m1 0x2734b4, ios inline;
     const char* keyForGroupIDColor(int id, cocos2d::ccColor3B const& color, bool mainColor) = win inline, imac 0x2d3540, m1 0x27074c, ios inline;
-    void loadFromState(EffectManagerState& state) = win 0x36ebc0, imac 0x2d9b00, m1 0x27582c;
+    void loadFromState(EffectManagerState& state) = win 0x36ebc0, imac 0x2d9b00, m1 0x27582c, ios 0x17780;
     void loadPersistentStateString(std::string state) = imac 0x2d64a0, m1 0x272c48;
     void objectsCollided(int blockAID, int blockBID) = win inline, imac 0x2caff0, m1 0x269e00;
     float opacityForIndex(int index) = win inline, imac 0x2c8eb0, m1 0x268074, ios inline;
@@ -11139,7 +11166,7 @@ class GJEffectManager : cocos2d::CCNode {
     void runTouchTriggerCommand(int targetID, bool holdMode, TouchTriggerType touchType, TouchTriggerControl touchControl, bool dualMode, std::vector<int> const& remapKeys, int uniqueID, int controlID) = win inline, imac 0x2d4290, m1 0x27127c;
     void saveCompletedMove(int groupId, double dx, double dy) = win inline, imac 0x2d2580, m1 0x26fa18;
     void saveToState(EffectManagerState& state) = win 0x36e720, imac 0x2d9620, m1 0x27544c;
-    void setColorAction(ColorAction* action, int id) = win 0x366100, imac 0x2c9fe0, m1 0x269048;
+    void setColorAction(ColorAction* action, int id) = win 0x366100, imac 0x2c9fe0, m1 0x269048, ios 0xffa4;
     void setFollowing(int targetID, int targetPosID, bool following) = win inline, imac 0x2d8a70, m1 0x2748f0;
     void setPlatformerProgress(int);
     void setupFromString(std::string str) = win 0x36e470, imac 0x2d8f30, m1 0x274cd0;
@@ -11254,8 +11281,8 @@ class GJFriendRequest : cocos2d::CCNode {
     GJFriendRequest() = inline;
     virtual ~GJFriendRequest() = win 0x218ca0, ios 0xd50f4;
 
-    static GJFriendRequest* create() = win inline, imac 0x58cfc0, m1 0x4dd740;
-    static GJFriendRequest* create(cocos2d::CCDictionary* dict) = win 0x26e090, imac 0x567830, m1 0x4ba9a0;
+    static GJFriendRequest* create() = win inline, imac 0x58cfc0, m1 0x4dd740, ios 0xd510c;
+    static GJFriendRequest* create(cocos2d::CCDictionary* dict) = win 0x26e090, imac 0x567830, m1 0x4ba9a0, ios 0xbea6c;
 
     virtual bool init() = win 0x8b060, imac 0x58d050, m1 0x4dd7d8, ios 0xd5198;
 
@@ -12164,11 +12191,11 @@ class GJMapObject : cocos2d::CCNode {
 
 [[link(android)]]
 class GJMapPack : cocos2d::CCNode {
-    GJMapPack() = inline;
+    GJMapPack() = ios 0xd8bec, inline;
     ~GJMapPack() = win inline, ios 0xd4a4c;
 
-    static GJMapPack* create() = win inline, imac 0x58c470, m1 0x4dcd10;
-    static GJMapPack* create(cocos2d::CCDictionary* dict) = win 0x26af70, imac 0x543bd0, m1 0x49a4f4;
+    static GJMapPack* create() = win inline, imac 0x58c470, m1 0x4dcd10, ios 0xd4a64;
+    static GJMapPack* create(cocos2d::CCDictionary* dict) = win 0x26af70, imac 0x543bd0, m1 0x49a4f4, ios 0xa9ad0;
 
     virtual bool init() = win 0x26bb90, imac 0x58c8e0, m1 0x4dd12c, ios 0xd4cf0;
 
@@ -12277,9 +12304,9 @@ class GJMessageThread : cocos2d::CCObject {
     bool m_isLocked;
     bool m_isIgnored;
     bool m_isPinned;
-    long long m_unk150;
+    int64_t m_unk150;
     int m_modBadge;
-    long long m_unk160;
+    int64_t m_unk160;
     bool m_isSelected;
     bool m_hasIcon;
     int m_iconID;
@@ -12462,7 +12489,7 @@ class GJOptionsLayer : SetupTriggerPopup {
     GJOptionsLayer() = win 0x1800b0, ios 0x1f8b64, inline;
     ~GJOptionsLayer() = win 0x39ab40, imac 0x286680, m1 0x22b5b8, ios 0x371788;
 
-    static GJOptionsLayer* create(int background) = win inline, ios inline;
+    static GJOptionsLayer* create(int background) = win inline, m1 0x22b5f0, imac 0x286700, ios inline;
 
     virtual void setupOptions() = win inline, imac 0x287050, m1 0x22be24, ios 0x371d34;
     virtual void didToggleGV(std::string variable) = win 0x98e10, inline;
@@ -12470,20 +12497,20 @@ class GJOptionsLayer : SetupTriggerPopup {
 
     void addGVToggle(char const* title, char const* variable, char const* description) = win 0x39b040, imac 0x2871c0, m1 0x22bf08, ios 0x371d38;
     void addToggle(char const* title, int id, bool initial, char const* description) = win inline, imac 0x287820, m1 0x22c4f8, ios 0x372180;
-    void addToggleInternal(char const* title, int id, bool initial, char const* description) = win 0x39b1a0, ios 0x371e04;
-    int countForPage(int page) = win 0x39b760;
-    CCMenuItemToggler* getToggleButton(int id) = win 0x39af90, ios inline;
+    void addToggleInternal(char const* title, int id, bool initial, char const* description) = win 0x39b1a0, imac 0x287300, m1 0x22c040, ios 0x371e04;
+    int countForPage(int page) = win 0x39b760, imac 0x288170, m1 0x22ce50, ios 0x37272c;
+    CCMenuItemToggler* getToggleButton(int id) = win 0x39af90, imac inline, m1 inline, ios inline;
     void goToPage(int page) = win 0x39bd20, imac 0x286bb0, m1 0x22b9f0, ios 0x371ab8;
-    void incrementCountForPage(int page) = win 0x39b850, ios 0x372488;
-    const char* infoKey(int index) = win inline, ios inline;
+    void incrementCountForPage(int page) = win 0x39b850, imac 0x287c80, m1 0x22c958, ios 0x372488;
+    const char* infoKey(int index) = win inline, imac 0x287f80, m1 0x22cc4c, ios inline;
     bool init(int, float) = win 0x39ac30, imac 0x286850, m1 0x22b708, ios 0x3717c0;
-    cocos2d::CCLayer* layerForPage(int page) = win 0x39bb30;
+    cocos2d::CCLayer* layerForPage(int page) = win 0x39bb30, ios 0x372284;
     const char* layerKey(int page) = win inline, imac 0x2882b0, m1 0x22cfb8, ios inline;
-    cocos2d::CCPoint nextPosition(int page) = win 0x39b640, imac 0x287830, m1 0x22c4fc;
+    cocos2d::CCPoint nextPosition(int page) = win 0x39b640, imac 0x287830, m1 0x22c4fc, ios 0x372184;
     const char* objectKey(int page) = win inline, imac 0x288290, m1 0x22cf90, ios inline;
-    cocos2d::CCArray* objectsForPage(int page) = win 0x39b970, ios 0x372534;
+    cocos2d::CCArray* objectsForPage(int page) = win 0x39b970, imac 0x287da0, m1 0x22ca88, ios 0x372534;
     void offsetToNextPage() = win inline, imac 0x287020, m1 0x22be00, ios inline;
-    void onInfo(cocos2d::CCObject* sender) = win 0x39c280, ios 0x372628;
+    void onInfo(cocos2d::CCObject* sender) = win 0x39c280, imac 0x287fa0, m1 0x22cc74, ios 0x372628;
     void onNextPage(cocos2d::CCObject* sender) = win 0x39bd00, imac 0x286b90, m1 0x22b9e4, ios 0x371aac;
     void onPrevPage(cocos2d::CCObject* sender) = win 0x39bd10, imac 0x286b70, m1 0x22b9d8, ios 0x371aa0;
     void onToggle(cocos2d::CCObject* sender) = win 0x39c170, imac 0x287b30, m1 0x22c7d4, ios 0x37238c;
@@ -12814,7 +12841,7 @@ class GJRobotSprite : CCAnimatedSprite {
 [[link(android), depends(ControlMenuTouch)]]
 class GJRotationControl : cocos2d::CCLayer {
     GJRotationControl() = inline;
-    virtual ~GJRotationControl() = win 0x1a1ea0, ios 0x15c4d0;
+    virtual ~GJRotationControl() = win 0x1a1ea0, imac 0x647990, m1 0x5830ac, ios 0x15c4d0;
 
     static GJRotationControl* create() = win inline, imac 0x640750, m1 0x57c918;
 
@@ -12870,19 +12897,19 @@ class GJScaleControl : cocos2d::CCLayer {
     virtual void ccTouchCancelled(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) = win 0x1a44d0, imac 0x643670, m1 0x57f514, ios 0x1593b4;
 
     bool applyFocusedInput() = win 0x1a4d20;
-    CCTextInputNode* createScaleInput(cocos2d::CCPoint, int, CCMenuItemSpriteExtra**) = win 0x1a46d0;
+    CCTextInputNode* createScaleInput(cocos2d::CCPoint, int, CCMenuItemSpriteExtra**) = win 0x1a46d0, imac 0x642070, m1 0x57e0c8;
     void finishTouch() = win 0x1a3680, ios inline;
     TodoReturn hasActiveInput();
     void loadValues(GameObject* object, cocos2d::CCArray* objects, std::unordered_map<int, GameObjectEditorState>& editorStates) = win 0x1a36f0, imac 0x642360, m1 0x57e40c, ios 0x158620;
-    void onApplyScale(cocos2d::CCObject* sender) = win 0x1a4990;
+    void onApplyScale(cocos2d::CCObject* sender) = win 0x1a4990, imac 0x643710, m1 0x57f5ac;
     void onToggleLockScale(cocos2d::CCObject* sender) = win 0x1a35f0, imac 0x642000, m1 0x57e050;
     void releaseInputFocus() = win 0x1a4cc0;
     float scaleFromValue(float value) = win inline, imac 0x642c60, m1 0x57ec40, ios inline;
     float skewFromValue(float value) = win inline, imac 0x642ca0, m1 0x57ec7c, ios inline;
     void sliderChanged(cocos2d::CCObject* sender) = win 0x1a3c80, imac 0x642060, m1 0x57e0c0, ios 0x1582f8;
     void updateLabelX(float value) = win 0x1a4520, imac 0x642930, m1 0x57e8f8, ios 0x158a98;
-    void updateLabelXY(float value) = win 0x1a4640, imac 0x642a40, m1 0x57ea10, ios 0x158b24;
-    void updateLabelY(float value) = win 0x1a45b0, imac 0x642b50, m1 0x57eb28, ios 0x158bb0;
+    void updateLabelXY(float value) = win 0x1a4640, imac 0x642b50, m1 0x57eb28, ios 0x158b24;
+    void updateLabelY(float value) = win 0x1a45b0, imac 0x642a40, m1 0x57ea10, ios 0x158bb0;
     float valueFromScale(float scale) = win inline, imac 0x642cf0, m1 0x57ec94, ios inline;
     float valueFromSkew(float value) = win inline, imac 0x6428f0, m1 0x57e8d0, ios inline;
 
@@ -13462,10 +13489,10 @@ class GJThreadCell : TableViewCell {
 class GJThreadMessage : cocos2d::CCObject {
     virtual ~GJThreadMessage() = win 0xd2af0;
 
-    long long m_messageID;
+    int64_t m_messageID;
     int m_accountID;
     std::string m_body;
-    long long m_timestamp;
+    int64_t m_timestamp;
     bool m_deleted;
 }
 
@@ -13485,7 +13512,7 @@ class GJTransformControl : cocos2d::CCLayer {
     void applyFreeRotation(float) = win 0x1a8090, imac 0x647550, m1 0x582ce8;
     void applyRotation(float rotation) = win 0x1a8020;
     void calculateRotationOffset() = win inline, imac 0x645730, m1 0x581228, ios inline;
-    void finishTouch() = win inline, ios 0x15ac60;
+    void finishTouch() = win inline, imac 0x645530, m1 0x581040, ios 0x15ac60;
     TodoReturn getOppositeHandleTag(int);
     void loadFromState(GJTransformState& state) = win inline, imac 0x6453d0, m1 0x580f04;
     void loadValues(GameObject* object, cocos2d::CCArray* objects, std::unordered_map<int, GameObjectEditorState>& states) = win 0x1a5ef0, imac 0x6455a0, m1 0x5810b0;
@@ -13498,7 +13525,7 @@ class GJTransformControl : cocos2d::CCLayer {
     void saveToState(GJTransformState& state) = win inline, imac 0x645490, m1 0x580fb0;
     void scaleButtons(float scale) = win 0x1a5df0, imac 0x644590, m1 0x5802ec;
     TodoReturn snapAngleTo45(float);
-    cocos2d::CCPoint snapToGrid(cocos2d::CCPoint, bool) = win 0x1a8780;
+    cocos2d::CCPoint snapToGrid(cocos2d::CCPoint, bool) = win 0x1a8780, imac 0x646fd0, m1 0x582848;
     cocos2d::CCPoint snapToNearestVertex(cocos2d::CCPoint) = win 0x1a8440;
     cocos2d::CCSprite* spriteByTag(int tag) = win inline, imac 0x6447c0, m1 0x580518, ios inline;
     void updateAnchorSprite(cocos2d::CCPoint position) = win inline, imac 0x6478c0, m1 0x582fd8;
@@ -13875,7 +13902,8 @@ class GooglePlayManager : cocos2d::CCNode {
 [[link(android)]]
 class GradientTriggerObject : EffectGameObject {
     GradientTriggerObject() = inline;
-    virtual ~GradientTriggerObject() = win 0x637b60;
+    [[unhookable(ios)]]
+    virtual ~GradientTriggerObject() = win 0x637b60, ios 0x42b2e8;
 
     static GradientTriggerObject* create() = win inline, imac 0x17b060, m1 0x140ab8;
 
@@ -14064,11 +14092,11 @@ class HardStreak : cocos2d::CCDrawNode {
     virtual bool init() = win 0x3bfa70, imac 0x64080, m1 0x5d0a8, ios 0x65fa0;
 
     void addPoint(cocos2d::CCPoint point) = win 0x3c0710, imac 0x64dd0, m1 0x5dbbc, ios 0x66810;
-    void appendQuad(cocos2d::CCPoint const* vertices, cocos2d::ccColor4F const& color) = win 0x3c0560;
+    void appendQuad(cocos2d::CCPoint const* vertices, cocos2d::ccColor4F const& color) = win 0x3c0560, ios 0x669dc, m1 0x5dc68, imac 0x64e90;
     void clearAboveXPos(float x) = win inline, imac 0x651b0, m1 0x5df34, ios 0x66c64;
     void clearBehindXPos(float x) = win inline, imac 0x65110, m1 0x5de9c, ios 0x66bcc;
     HardStreak* createDuplicate() = win inline, imac 0x65360, m1 0x5e118;
-    TodoReturn ensureQuadCapacity(unsigned int);
+    void ensureQuadCapacity(unsigned int capacity) = ios 0x66acc;
     void firstSetup() = win inline, ios 0x65fe0;
     double normalizeAngle(double angle) = win inline, imac 0x65330, m1 0x5e0e4, ios inline;
     cocos2d::CCPoint quadCornerOffset(cocos2d::CCPoint start, cocos2d::CCPoint end, float width) = win inline, imac 0x65250, m1 0x5dfcc;
@@ -14127,7 +14155,7 @@ class HSVWidgetDelegate {
 
 [[link(android)]]
 class HSVWidgetPopup : FLAlertLayer {
-    virtual ~HSVWidgetPopup() = win 0x12f3f0, ios 0x123500;
+    virtual ~HSVWidgetPopup() = win 0x12f3f0, imac 0x41c4f0, m1 0x394668, ios 0x123500;
 
     static HSVWidgetPopup* create(cocos2d::ccHSVValue, cocos2d::ccColor3B, HSVWidgetDelegate*, std::string) = win 0x12f510, imac 0x41c570, m1 0x3946a0, ios 0x123538;
 
@@ -14211,18 +14239,18 @@ class IDNameInput : cocos2d::CCNode, TextInputDelegate, IDNameBrowserDelegate, D
     virtual void dropdownListPopupClosed(DropdownListPopup*) = win 0x3cb140, imac 0x916470, m1 0x7fb854, ios 0x4e8ce4;
 
     void collectMatches(std::string const&, std::vector<DropdownListRow>&) = win 0x3c9f00;
-    void commitID(int) = win 0x3c96d0;
+    void commitID(int) = win 0x3c96d0, ios 0x4e7e8c;
     bool commitTypedName() = win 0x3ca930;
     TodoReturn dismissAutocomplete();
     TodoReturn idNameTypeForItemValueType(int);
-    bool initCore(FLAlertLayer* parent, TextInputDelegate* delegate, int idType, int property, std::string const& label, cocos2d::CCPoint position, float scale, int maxDigits, int group, int page, bool horizontal) = win 0x3c7ab0, imac 0x913570, m1 0x7f8cac;
+    bool initCore(FLAlertLayer* parent, TextInputDelegate* delegate, int idType, int property, std::string const& label, cocos2d::CCPoint position, float scale, int maxDigits, int group, int page, bool horizontal) = win 0x3c7ab0, imac 0x913570, m1 0x7f8cac, ios 0x4e6d68;
     static bool nameLess(std::string const&, int, std::string const&, int) = win 0x3c7400;
-    void onArrowLeft(cocos2d::CCObject* sender) = win 0x3c8ad0;
-    void onArrowRight(cocos2d::CCObject* sender) = win 0x3c8ae0;
+    void onArrowLeft(cocos2d::CCObject* sender) = win 0x3c8ad0, ios 0x4e7840;
+    void onArrowRight(cocos2d::CCObject* sender) = win 0x3c8ae0, ios 0x4e7848;
     void onAutocompleteRow(cocos2d::CCObject* sender) = win 0x3cb060;
     void onBrowser(cocos2d::CCObject* sender) = win 0x3c8af0;
-    void onNextFree(cocos2d::CCObject* sender) = win 0x3c8dd0;
-    void refreshLabel() = win 0x3c9770;
+    void onNextFree(cocos2d::CCObject* sender) = win 0x3c8dd0, ios 0x4e7850;
+    void refreshLabel() = win 0x3c9770, imac 0x9147b0, m1 0x7f9d48, ios 0x4e7bb0;
     TodoReturn revertToLastID();
     void setType(int) = win 0x3c8900;
     void stepArrow(int) = win 0x3c8980;
@@ -14301,7 +14329,7 @@ class InfoLayer : FLAlertLayer, LevelCommentDelegate, CommentUploadDelegate, FLA
     bool canToggleModRoom() = win 0x3d2b70, imac 0x8940a0, m1 0x787ccc, ios 0x3f0194;
     void clearBulkSelection() = win 0x3d3870;
     void confirmBulkDelete(std::string const&, std::vector<int> const&) = win 0x3d3e60;
-    void confirmReport(cocos2d::CCObject* sender) = win 0x3d04a0, imac 0x893f60, m1 0x787bc8;
+    void confirmReport(cocos2d::CCObject* sender) = win 0x3d04a0, imac 0x893f60, m1 0x787bc8, ios 0x3f00a8;
     int getAccountID() = win inline, imac 0x895900, m1 0x789364, ios inline;
     int getID() = win 0x3cff60, imac 0x8945e0, m1 0x7881d4, ios inline;
     int getRealID() = win inline, imac 0x8958a0, m1 0x789314, ios inline;
@@ -14309,31 +14337,31 @@ class InfoLayer : FLAlertLayer, LevelCommentDelegate, CommentUploadDelegate, FLA
     bool init(GJGameLevel*, GJUserScore*, GJLevelList*, GJEditorSoundConfig*) = win 0x3cdd50, imac 0x891550, m1 0x785518, ios 0x3ede98;
     bool isCorrect(char const* key) = win 0x3d1420;
     void loadPage(int page, bool noSetup) = win 0x3d1560, imac 0x894640, m1 0x788228, ios 0x3f05b0;
-    void onBulkDelete(cocos2d::CCObject* sender) = win 0x3d3bd0;
-    void onBulkSelectAll(cocos2d::CCObject* sender) = win 0x3d3970;
-    void onClose(cocos2d::CCObject* sender) = win 0x3d1380;
-    void onComment(cocos2d::CCObject* sender) = win 0x3d0780, imac 0x893a60, m1 0x7876cc;
-    void onCommentCellToggled(cocos2d::CCObject* sender) = win 0x3d2f80;
-    void onCopyLevelID(cocos2d::CCObject* sender) = win 0x3d0520, imac 0x895950, m1 0x7893a4;
-    void onGetComments(cocos2d::CCObject* sender) = win 0x3d0cf0;
+    void onBulkDelete(cocos2d::CCObject* sender) = win 0x3d3bd0, imac 0x897ba0, m1 0x78b434, ios 0x3f24c0;
+    void onBulkSelectAll(cocos2d::CCObject* sender) = win 0x3d3970, imac 0x8977c0, m1 0x78b074, ios 0x3f236c;
+    void onClose(cocos2d::CCObject* sender) = win 0x3d1380, imac 0x893fd0, m1 0x787c34, ios 0x3f00fc;
+    void onComment(cocos2d::CCObject* sender) = win 0x3d0780, imac 0x893a60, m1 0x7876cc, ios 0x3efd70;
+    void onCommentCellToggled(cocos2d::CCObject* sender) = win 0x3d2f80, imac 0x8970c0, m1 0x78aa78, ios 0x3f20ac;
+    void onCopyLevelID(cocos2d::CCObject* sender) = win 0x3d0520, imac 0x895950, m1 0x7893a4, ios 0x3f13c4;
+    void onGetComments(cocos2d::CCObject* sender) = win 0x3d0cf0, imac 0x8945d0, m1 0x7881c8, ios 0x3f0550;
     void onLevelInfo(cocos2d::CCObject* sender) = win 0x3d0d00, imac 0x894ef0, m1 0x7889a8, ios 0x3f0b5c;
     void onMore(cocos2d::CCObject* sender) = win 0x3d0650, imac 0x893680, m1 0x787318, ios 0x3efa44;
-    void onNextPage(cocos2d::CCObject* sender) = win 0x3d2320, imac 0x894080, m1 0x787cbc;
-    void onOriginal(cocos2d::CCObject* sender) = win 0x3d06c0, imac 0x893910, m1 0x787598;
-    void onPrevPage(cocos2d::CCObject* sender) = win 0x3d2330, imac 0x894060, m1 0x787cac;
-    void onRefreshComments(cocos2d::CCObject* sender) = win 0x3d0330, imac 0x895480, m1 0x788f08;
+    void onNextPage(cocos2d::CCObject* sender) = win 0x3d2320, imac 0x894080, m1 0x787cbc, ios 0x3f0184;
+    void onOriginal(cocos2d::CCObject* sender) = win 0x3d06c0, imac 0x893910, m1 0x787598, ios 0x3efcb0;
+    void onPrevPage(cocos2d::CCObject* sender) = win 0x3d2330, imac 0x894060, m1 0x787cac, ios 0x3f0174;
+    void onRefreshComments(cocos2d::CCObject* sender) = win 0x3d0330, imac 0x895480, m1 0x788f08, ios 0x3f0ff0;
     void onSimilar(cocos2d::CCObject* sender) = win inline, imac 0x895bd0, m1 0x789638, ios inline;
     bool parentalCommentsDisabled() = win 0x3cfe30, imac 0x893520, m1 0x7871c0, ios 0x3ef8f8;
     void refreshBulkUI() = win 0x3d36e0, imac 0x895fa0, m1 0x7899a0, ios 0x3f15f0;
     TodoReturn refreshUserTitle() = win 0x3d2c40;
     void reloadWindow() = win 0x3d2740;
-    void setupBulkUI() = win 0x3d33b0, m1 0x788ff4, imac 0x895580;
+    void setupBulkUI() = win 0x3d33b0, m1 0x788ff4, imac 0x895580, ios 0x3f10b4;
     void setupCommentsBrowser(cocos2d::CCArray* comments) = win 0x3d1af0, imac 0x894ad0, m1 0x788630, ios 0x3f0894;
-    void setupLevelInfo() = win 0x3d0110, imac 0x8936f0, m1 0x787388;
-    void toggleCommentMode(cocos2d::CCObject* sender) = win 0x3d29b0, imac 0x8941e0, m1 0x787e18;
-    void toggleExtendedMode(cocos2d::CCObject* sender) = win 0x3d2550, imac 0x8942c0, m1 0x787ef8;
-    TodoReturn toggleModRoom(cocos2d::CCObject*) = win 0x3d2d30;
-    void toggleSmallCommentMode(cocos2d::CCObject* sender) = win 0x3d25b0, imac 0x8942f0, m1 0x787f28;
+    void setupLevelInfo() = win 0x3d0110, imac 0x8936f0, m1 0x787388, ios 0x3efaa4;
+    void toggleCommentMode(cocos2d::CCObject* sender) = win 0x3d29b0, imac 0x8941e0, m1 0x787e18, ios 0x3f02d8;
+    void toggleExtendedMode(cocos2d::CCObject* sender) = win 0x3d2550, imac 0x8942c0, m1 0x787ef8, ios 0x3f0334;
+    TodoReturn toggleModRoom(cocos2d::CCObject*) = win 0x3d2d30, imac 0x894470, m1 0x788080, ios 0x3f0408;
+    void toggleSmallCommentMode(cocos2d::CCObject* sender) = win 0x3d25b0, imac 0x8942f0, m1 0x787f28, ios 0x3f0364;
     void updateCommentModeButtons() = win 0x3d2a70, imac 0x894520, m1 0x788124;
     void updateLevelsLabel() = win inline, imac 0x8967d0, m1 0x78a294;
 
@@ -14455,7 +14483,8 @@ class ItemInfoPopup : FLAlertLayer {
 [[link(android)]]
 class ItemTriggerGameObject : EffectGameObject {
     ItemTriggerGameObject() = inline;
-    virtual ~ItemTriggerGameObject() = win 0x6382e0;
+    [[unhookable(ios)]]
+    virtual ~ItemTriggerGameObject() = win 0x6382e0, ios 0x42b2e8;
 
     static ItemTriggerGameObject* create(char const* frame) = win inline, imac 0x1c63b0, m1 0x17dcf8;
 
@@ -14553,7 +14582,7 @@ class KeybindingsLayer : TabbedPopupLayer {
     static KeybindingsLayer* create(GameSettingsLayer* settings) = win 0x3d5650, imac 0x6e1530, m1 0x5f6028, ios 0x235d8;
     // returns `count` {actionId, tabIndex} pairs
     static int const* getActionTable(int& count) = win inline;
-    static void tintGlyph(cocos2d::CCSprite* sprite, cocos2d::ccColor3B color) = win inline, imac 0x6e24c0, m1 0x5f6e10;
+    static void tintGlyph(cocos2d::CCSprite* sprite, cocos2d::ccColor3B color) = win inline, imac 0x6e24c0, m1 0x5f6e10, ios 0x241dc;
 
     virtual bool ccTouchBegan(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) = win 0x3d8630, imac 0x6e4930, m1 0x5f8cec, ios 0x25ac8;
     virtual void ccTouchMoved(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) = win 0x3d8760, imac 0x6e4a50, m1 0x5f8dd4, ios 0x25bb0;
@@ -14573,9 +14602,9 @@ class KeybindingsLayer : TabbedPopupLayer {
 
     void buildContentForTab(int tab) = win 0x3d6750, imac 0x6e2550, m1 0x5f6ea0, ios 0x2426c;
     bool init(GameSettingsLayer* settings) = win 0x3d57f0, imac 0x6e16a0, m1 0x5f614c, ios 0x23658;
-    void onAddBinding(cocos2d::CCObject* sender) = win 0x3d7d50, imac 0x6e3a30, m1 0x5f7fa8;
+    void onAddBinding(cocos2d::CCObject* sender) = win 0x3d7d50, imac 0x6e3a30, m1 0x5f7fa8, ios 0x2505c;
     void onClearSearch(cocos2d::CCObject* sender) = win 0x3d8440, imac 0x6e1e80, m1 0x5f689c;
-    void onEditBinding(cocos2d::CCObject* sender) = win 0x3d7cb0, imac 0x6e3a80, m1 0x5f8004;
+    void onEditBinding(cocos2d::CCObject* sender) = win 0x3d7cb0, imac 0x6e3a80, m1 0x5f8004, ios 0x250b8;
     void onSettings(cocos2d::CCObject* sender) = win 0x3d8230, imac 0x6e1ee0, m1 0x5f6910;
 
     GameSettingsLayer* m_settingsLayer;
@@ -14648,7 +14677,8 @@ class KeybindSource {
 [[link(android)]]
 class KeyframeAnimTriggerObject : EffectGameObject {
     KeyframeAnimTriggerObject() = inline;
-    virtual ~KeyframeAnimTriggerObject() = win 0x637a40;
+    [[unhookable(ios)]]
+    virtual ~KeyframeAnimTriggerObject() = win 0x637a40, ios 0x42b2e8;
 
     static KeyframeAnimTriggerObject* create() = win inline, imac 0x19bcd0, m1 0x15b3a4;
 
@@ -14783,7 +14813,7 @@ class LabelGameObject : EffectGameObject {
     virtual void updateTextKerning(int kerning) = win 0x654cc0, imac 0x1a1c20, m1 0x160244, ios 0x42f360;
     virtual int getTextKerning() = win 0x638040, imac 0x1d61e0, m1 0x18ab58, ios 0x440b48;
 
-    void createLabel(std::string text) = win 0x6549b0, imac 0x1a1890, m1 0x15fee4;
+    void createLabel(std::string text) = win 0x6549b0, imac 0x1a1890, m1 0x15fee4, ios 0x42f0cc;
     void queueUpdateLabel(std::string text) = win inline, imac 0x1a1b70, m1 0x16018c;
     void removeLabel() = win 0x654ba0, imac 0x1a19b0, m1 0x15fff4;
     void unlockLabelColor() = win inline, imac 0x1a34c0, m1 0x1616cc, ios inline;
@@ -14791,7 +14821,7 @@ class LabelGameObject : EffectGameObject {
     void updateLabel(std::string text) = win 0x654e90, imac 0x1a20e0, m1 0x1605fc;
     void updateLabelAlign(int alignment) = imac 0x1a1af0, m1 0x16011c;
     void updateLabelIfDirty() = win inline, imac 0x1a21d0, m1 0x160704;
-    void updatePreviewLabel() = win 0x654ce0, imac 0x1a1c40, m1 0x160258;
+    void updatePreviewLabel() = win 0x654ce0, imac 0x1a1c40, m1 0x160258, ios 0x42f374;
 
     cocos2d::CCLabelBMFont* m_label;
     bool m_labelDirty;
@@ -14922,17 +14952,17 @@ class LevelAreaLayer : cocos2d::CCLayer, DialogDelegate {
 class LevelBadgePopup : FLAlertLayer, LevelManagerDelegate {
     virtual ~LevelBadgePopup() = win 0xd3380, ios 0x502500;
 
-    static LevelBadgePopup* create(int, bool) = win 0xe5d70;
+    static LevelBadgePopup* create(int id, bool isList) = win 0xe5d70;
 
     virtual bool ccTouchBegan(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) = win 0xe6890, imac 0x93c200, m1 0x81d24c, ios 0x502ce4;
     virtual void keyBackClicked() = win 0x99f90, imac 0x93c380, m1 0x81d414, ios 0x502e00;
     virtual void show() = win 0xe6930, imac 0x93c300, m1 0x81d390, ios 0x502d84;
-    virtual void loadLevelsFinished(cocos2d::CCArray*, char const*, int) = win 0xe6120, imac 0x93bb70, m1 0x81cb88, ios 0x5026f4;
-    virtual void loadLevelsFailed(char const*, int) = win 0xe6350, imac 0x93c020, m1 0x81d058, ios 0x502b38;
+    virtual void loadLevelsFinished(cocos2d::CCArray* levels, char const* key, int type) = win 0xe6120, imac 0x93bb70, m1 0x81cb88, ios 0x5026f4;
+    virtual void loadLevelsFailed(char const* key, int type) = win 0xe6350, imac 0x93c020, m1 0x81d058, ios 0x502b38;
 
     // GJLevelList or GJGameLevel
     void buildCell(cocos2d::CCObject* levelContainer) = win 0xe6510, ios 0x502914;
-    bool init(int, bool) = win 0xe5ed0;
+    bool init(int id, bool isList) = win 0xe5ed0;
     void onClose(cocos2d::CCObject* sender);
 
     int m_id;
@@ -15025,8 +15055,8 @@ class LevelBrowserLayer : cocos2d::CCLayerColor, LevelManagerDelegate, FLAlertLa
     void onLocalMode(cocos2d::CCObject* sender) = win 0x3e8220, imac 0x483330, m1 0x3ed094, ios 0x497630;
     void onMyOnlineLevels(cocos2d::CCObject* sender) = win 0x3e8420, imac 0x483010, m1 0x3ecd78, ios 0x497434;
     void onNew(cocos2d::CCObject* sender) = win 0x3e7d60, imac 0x482f20, m1 0x3ecc7c, ios 0x49740c;
-    void onNextPage(cocos2d::CCObject* sender) = win 0x3e6b50, ios 0x496e84;
-    void onPrevPage(cocos2d::CCObject* sender) = win 0x3e6bd0, ios 0x496e48;
+    void onNextPage(cocos2d::CCObject* sender) = win 0x3e6b50, imac 0x482800, m1 0x3ec5a4, ios 0x496e84;
+    void onPrevPage(cocos2d::CCObject* sender) = win 0x3e6bd0, imac 0x4827b0, m1 0x3ec568, ios 0x496e48;
     void onProcessSelected(cocos2d::CCObject* sender) = win 0x3e9560, imac 0x482c70, m1 0x3ec9fc, ios 0x497250;
     void onRefresh(cocos2d::CCObject* sender) = win 0x3e8c50, imac 0x483920, m1 0x3ed6cc, ios 0x497b30;
     void onRemoveAllFavorites(cocos2d::CCObject* sender) = win 0x3e8950, imac 0x483400, m1 0x3ed16c, ios 0x4976d8;
@@ -15049,10 +15079,9 @@ class LevelBrowserLayer : cocos2d::CCLayerColor, LevelManagerDelegate, FLAlertLa
     void updateBackgroundColor() = win 0x3eb1e0, ios 0x496dac;
     void updateLevelsLabel() = win inline, imac 0x486fe0, m1 0x3f0930, ios 0x49a210;
     void updatePageLabel() = win 0x3e6a20, imac 0x482850, m1 0x3ec5e0, ios 0x496ec0;
-    TodoReturn updateSelectUI() = ios 0x4973ac;
+    void updateSelectUI() = ios 0x4973ac;
 
     bool m_unk;
-    bool m_allSelected;
     TextArea* m_noInternet;
     GJListLayer* m_list;
     CCMenuItemSpriteExtra* m_rightArrow;
@@ -15104,14 +15133,14 @@ class LevelCell : TableViewCell {
     void loadFromLevel(GJGameLevel* level) = win 0x148a80, imac 0x22a390, m1 0x1d6cf0, ios 0x127dd0;
     void loadLocalLevelCell() = win 0x14c7f0, imac 0x236b10, m1 0x1e2b70, ios 0x132d0c;
     void onClick(cocos2d::CCObject* sender) = win 0x14d200, imac 0x23ac60, m1 0x1e6998, ios 0x136734;
-    void onToggle(cocos2d::CCObject* sender) = win 0x148c70, imac 0x23a800, m1 0x1e6508;
+    void onToggle(cocos2d::CCObject* sender) = win 0x148c70, imac 0x23a800, m1 0x1e6508, ios 0x13632c;
     void onViewProfile(cocos2d::CCObject* sender) = win 0x14d520, imac 0x23aeb0, m1 0x1e6c10, ios 0x136938;
     void playRecallUnlock() = win 0x148d30, imac 0x23a990, m1 0x1e6678;
     bool recallChestReady() = win inline, imac 0x23a920, m1 0x1e6608, ios 0x136418;
     GJGameLevel* recallLevel() = win 0x148cc0, imac 0x23a8b0, m1 0x1e65ac, ios 0x1363bc;
     GJGameLevel* recallSavedLevel() = win inline, imac 0x23a850, m1 0x1e6554, ios 0x136364;
     void updateBGColor(int index) = win inline, imac 0x22a580, m1 0x1d6ec8, ios 0x127f7c;
-    void updateCellMode(int mode) = win 0x14d050, imac 0x2364a0, m1 0x1e25d4;
+    void updateCellMode(int mode) = win 0x14d050, imac 0x2364a0, m1 0x1e25d4, ios 0x132978;
     void updateToggle() = win inline, imac 0x236470, m1 0x1e25b8, ios inline;
 
     CCMenuItemSpriteExtra* m_button;
@@ -15229,10 +15258,10 @@ class LevelEditorLayer : GJBaseGameLayer, LevelSettingsDelegate {
     bool activateTriggerEffect(EffectGameObject* object, float currentTime, float playTime, float boundTime, bool active) = win 0x3fb900, imac 0xc2ac0, m1 0xae18c;
     void addDelayedSpawn(EffectGameObject* object, float delay) = win 0x3fc210, ios inline;
     void addExclusionList(const std::unordered_set<int>& excludes, std::unordered_set<int>& groups) = win inline, imac 0xbef50, m1 0xaaf18, ios inline;
-    GameObject* addObjectFromVector(std::vector<std::string>& values, std::vector<void*>& exists) = win inline, imac 0xaea80, m1 0x9ceb8;
+    GameObject* addObjectFromVector(std::vector<std::string>& values, std::vector<void*>& exists) = win inline, imac 0xaea80, m1 0x9ceb8, ios 0x3f955c;
     void addObjectsAtPosition(cocos2d::CCPoint position, cocos2d::CCArray* objects, cocos2d::CCArray* result) = win inline, imac 0xb14c0, m1 0x9f6a0, ios inline;
     void addObjectsInRect(cocos2d::CCRect rect, bool ignoreGroups, cocos2d::CCArray* objects, cocos2d::CCArray* result) = win inline, imac 0xb16c0, m1 0x9f850, ios inline;
-    void addObjectToGroup(GameObject* object, int group) = win inline, imac 0xc4380, m1 0xaf5b8;
+    void addObjectToGroup(GameObject* object, int group) = win inline, imac 0xc4380, m1 0xaf5b8, ios 0x40360c;
     void addPlayer2Point(cocos2d::CCPoint point, bool newGroup) = win inline, imac 0xc76d0, m1 0xb2498;
     void addPlayerCollisionBlock() = win inline, imac 0xc5370, m1 0xb04dc, ios inline;
     void addPlayerPoint(cocos2d::CCPoint point) = win inline, imac 0xc7670, m1 0xb2434, ios inline;
@@ -15244,18 +15273,18 @@ class LevelEditorLayer : GJBaseGameLayer, LevelSettingsDelegate {
     void addTriggersWithTargetGroupID(std::unordered_set<int>& sourceIDs, std::unordered_set<int>& targetIDs, cocos2d::CCArray* triggers, std::unordered_map<int, int>& remap, int objectID) = imac 0xc1490, m1 0xad078;
     void applyAttributeState(GameObject* dest, GameObject* src) = win inline, imac 0xc7cb0, m1 0xb2a60, ios inline;
     void applyGroupState(GameObject* dest, GameObject* src) = win 0x400db0, imac 0xc7ab0, m1 0xb2838;
-    void breakApartTextObject(TextGameObject* object) = win 0x3fdf10, imac 0xc4e10, m1 0xaff48;
+    void breakApartTextObject(TextGameObject* object) = win 0x3fdf10, imac 0xc4e10, m1 0xaff48, ios 0x403e28;
     bool canAutoSave() = win 0x4089f0, imac 0xd50a0, m1 0xbc04c, ios 0x40b340;
     bool canPasteState() = win inline, imac 0xc7890, m1 0xb2624;
     void checkAutoSave(float dt) = win 0x408b10, ios 0x3ffc3c;
     void clearPlayerPoints() = win inline, imac 0xc61c0, m1 0xb1174, ios inline;
     void clearTouchPoints() = win inline, imac 0xc6220, m1 0xb11dc, ios inline;
-    void copyObjectState(GameObject* object) = win 0x400c10, imac 0xc78b0, m1 0xb2634;
+    void copyObjectState(GameObject* object) = win 0x400c10, imac 0xc78b0, m1 0xb2634, ios 0x405a90;
     void copyParticleState(ParticleGameObject* object) = win inline, imac 0xc7e80, m1 0xb2c24;
     GameObject* createObject(int key, cocos2d::CCPoint position, bool noUndo) = win 0x3f0820, imac 0xafac0, m1 0x9ddfc, ios 0x3f9fd4;
     void createObjectsFromSetup(std::string& setup) = win 0x3ef940, imac 0xabbb0, m1 0x9a7e8, ios 0x3f79e8;
     cocos2d::CCArray* createObjectsFromString(std::string const& str, bool noUndo, bool noLimit) = win 0x3f0150, imac 0xaeb00, m1 0x9cf6c, ios 0x3f95fc;
-    void dirtifyTriggers() = win inline, imac 0xc55f0, m1 0xb06f0;
+    void dirtifyTriggers() = win inline, imac 0xc55f0, m1 0xb06f0, ios 0x404378;
     void doAutoBackup() = win 0x409620, ios 0x40b7c0;
     void doAutoSave() = win 0x4091d0, ios 0x40b414;
     cocos2d::CCArray* duplicateKeyframeAnimation(int keyframeGroup) = imac 0xc8430, m1 0xb3178, ios 0x40634c;
@@ -15273,18 +15302,18 @@ class LevelEditorLayer : GJBaseGameLayer, LevelSettingsDelegate {
     std::string getLevelString() = win 0x3f30a0, imac 0xb3030, m1 0xa0f94, ios 0x3fc654;
     std::string getLockedLayers() = win inline, imac 0xbade0, m1 0xa74a8;
     int getNextColorChannel() = win 0x3f98e0, imac 0xc0e00, ios 0x401c8c, m1 0xacae8;
-    int getNextFreeAreaEffectID(const std::unordered_set<int>& exclude) = win 0x3f8f50, imac 0xc0400, m1 0xac1d0;
-    int getNextFreeBlockID(const std::unordered_set<int>& exclude) = win 0x3f81d0, imac 0xbf440, m1 0xab344;
-    int getNextFreeControlID(std::unordered_set<int> const&) = win 0x3f8630, imac 0xbf9a0, m1 0xab82c;
+    int getNextFreeAreaEffectID(const std::unordered_set<int>& exclude) = win 0x3f8f50, imac 0xc0400, m1 0xac1d0, ios 0x401804;
+    int getNextFreeBlockID(const std::unordered_set<int>& exclude) = win 0x3f81d0, imac 0xbf440, m1 0xab344, ios 0x401088;
+    int getNextFreeControlID(std::unordered_set<int> const&) = win 0x3f8630, imac 0xbf9a0, m1 0xab82c, ios 0x401318;
     int getNextFreeEditorLayer(const std::unordered_set<int>& exclude) = win 0x3f8ac0, imac 0xbfed0, m1 0xabcf8;
-    int getNextFreeEnterChannel(const std::unordered_set<int>& exclude) = win 0x3f8d20, imac 0xc0140, m1 0xabf38;
-    int getNextFreeGradientID(const std::unordered_set<int>& exclude) = win 0x3f96c0, imac 0xc0b60, m1 0xac884;
-    int getNextFreeGroupID(const std::unordered_set<int>& exclude) = win 0x3f7d10, imac 0xbebb0, m1 0xaabc0;
-    int getNextFreeItemID(const std::unordered_set<int>& exclude) = win 0x3f7f90, imac 0xbf160, m1 0xab098;
+    int getNextFreeEnterChannel(const std::unordered_set<int>& exclude) = win 0x3f8d20, imac 0xc0140, m1 0xabf38, ios 0x4016a8;
+    int getNextFreeGradientID(const std::unordered_set<int>& exclude) = win 0x3f96c0, imac 0xc0b60, m1 0xac884, ios 0x401b54;
+    int getNextFreeGroupID(const std::unordered_set<int>& exclude) = win 0x3f7d10, imac 0xbebb0, m1 0xaabc0, ios 0x400cc4;
+    int getNextFreeItemID(const std::unordered_set<int>& exclude) = win 0x3f7f90, imac 0xbf160, m1 0xab098, ios 0x400f18;
     int getNextFreeOrderChannel(const std::unordered_set<int>& exclude) = win 0x3f8850, imac 0xbfc40, m1 0xaba98;
     int getNextFreeSFXGroupID(const std::unordered_set<int>& exclude) = win 0x3f9450, imac 0xc0910, m1 0xac65c;
     int getNextFreeSFXID(const std::unordered_set<int>& exclude) = win 0x3f91e0, imac 0xc06a0, m1 0xac434;
-    int getNextFreeTimerID(std::unordered_set<int> const&) = win 0x3f8400, imac 0xbf6f0, m1 0xab5b4;
+    int getNextFreeTimerID(std::unordered_set<int> const&) = win 0x3f8400, imac 0xbf6f0, m1 0xab5b4, ios 0x4011cc;
     cocos2d::CCRect getObjectRect(GameObject* object, bool forceSize, bool dontCalculate) = win 0x3f1960, imac 0xb0d30, m1 0x9efa8;
     cocos2d::CCPoint getRelativeOffset(GameObject* object) = win inline, imac 0xb1680, m1 0x9f80c, ios inline;
     cocos2d::CCPoint getSavedEditorPosition(int index) = win inline, imac 0xbbef0, m1 0xa8324;
@@ -15319,9 +15348,9 @@ class LevelEditorLayer : GJBaseGameLayer, LevelSettingsDelegate {
     void processLoadedMoveActions() = imac 0xc4070, m1 0xaf2cc;
     void quickUpdateAllPositions() = win 0x3fe590, imac 0xc56d0, m1 0xb07b8;
     void rebuildDeathOverlay() = win 0x3f5a70, imac 0xaddb0, m1 0x9c3a0;
-    void recreateGroups() = win 0x3fd660, imac 0xc4500, m1 0xaf768;
+    void recreateGroups() = win 0x3fd660, imac 0xc4500, m1 0xaf768, ios 0x403764;
     void redoLastAction() = win 0x3f2fa0, imac 0xb2f90, m1 0xa0ee4, ios 0x3fc5a4;
-    void refreshSpecial(GameObject* object) = win inline, imac 0xbd3d0, m1 0xa9390;
+    void refreshSpecial(GameObject* object) = win inline, imac 0xbd3d0, m1 0xa9390, ios 0x3ff8e0;
     void removeAllObjects() = win inline, imac 0xb1f40, m1 0x9ffec;
     void removeAllObjectsOfType(int objectID) = win 0x3f22f0, imac 0xb2060, m1 0xa00ec, ios 0x3fb9f0;
     void removeObject(GameObject* object, bool noUndo) = win 0x3f21b0, imac 0xb1980, m1 0x9fa9c, ios 0x3fb46c;
@@ -15360,7 +15389,7 @@ class LevelEditorLayer : GJBaseGameLayer, LevelSettingsDelegate {
     void triggerFollowCommand(EffectGameObject* object) = win inline, imac 0xc5450, m1 0xb059c, ios inline;
     void triggerPlayerFollowCommand(EffectGameObject* object) = win inline, imac 0xc54a0, m1 0xb05c8, ios inline;
     void triggerRotateCommand(EffectGameObject* object) = win inline, imac 0xc53c0, m1 0xb0530, ios inline;
-    bool tryUpdateSpeedObject(EffectGameObject* object, bool noPreview) = win 0x3f5820, imac 0xbcd40, m1 0xa8fb4;
+    bool tryUpdateSpeedObject(EffectGameObject* object, bool noPreview) = win 0x3f5820, imac 0xbcd40, m1 0xa8fb4, ios 0x3ff5d8;
     bool typeExistsAtPosition(int objectID, cocos2d::CCPoint position, bool flipX, bool flipY, float rotation) = win 0x3f0bf0, imac 0xafdc0, m1 0x9e0e8, ios 0x3fa218;
     void undoLastAction() = win 0x3f3020, imac 0xb2fe0, m1 0xa0f3c, ios 0x3fc5fc;
     void unlockAllLayers() = win inline, imac 0xbc440, m1 0xa875c, ios 0x3fee78;
@@ -15579,7 +15608,7 @@ class LevelInfoLayer : cocos2d::CCLayer, LevelDownloadDelegate, LevelUpdateDeleg
     void onLevelInfo(cocos2d::CCObject* sender) = win 0x424690, imac 0x2aef60, m1 0x2502dc, ios 0x2c380;
     void onLevelLeaderboard(cocos2d::CCObject* sender) = win 0x41eb50, imac 0x2ae570, m1 0x24f8d8;
     void onLevelOptions(cocos2d::CCObject* sender) = win 0x424530, imac 0x2af220, m1 0x250590;
-    void onLike(cocos2d::CCObject* sender) = win 0x423f90, imac 0x2ae5e0, m1 0x24f93c;
+    void onLike(cocos2d::CCObject* sender) = win 0x423f90, imac 0x2ae5e0, m1 0x24f93c, ios 0x2badc;
     void onOwnerDelete(cocos2d::CCObject* sender) = win inline, ios 0x2e2e0;
     void onPlay(cocos2d::CCObject* sender) = win 0x421450, imac 0x2ac4a0, m1 0x24d880, ios 0x29cd4;
     void onPlayReplay(cocos2d::CCObject* sender) = win inline, ios inline;
@@ -15665,14 +15694,14 @@ class LevelLeaderboard : FLAlertLayer, LeaderboardManagerDelegate, FLAlertLayerP
     CCMenuItemSpriteExtra* getSpriteButton(std::string frame, cocos2d::SEL_MenuHandler selector, cocos2d::CCMenu* menu, float scale, cocos2d::CCPoint position, int button) = win 0x429620, imac 0x3c80f0, m1 0x34c33c;
     bool init(GJGameLevel* level, LevelLeaderboardType type, LevelLeaderboardMode mode) = win 0x428450, imac 0x3c7070, m1 0x34b424, ios 0x2ec588;
     bool isCorrect(char const* key) = win 0x42a580, imac 0x3c8eb0, m1 0x34d124;
-    void loadScores() = win 0x429d00, imac 0x3c8550, m1 0x34c7bc;
+    void loadScores() = win 0x429d00, imac 0x3c8550, m1 0x34c7bc, ios 0x2ed778;
     void onChangeMode(cocos2d::CCObject* sender) = win 0x42a290, imac 0x3c82c0, m1 0x34c514;
     void onChangeType(cocos2d::CCObject* sender) = win 0x42a110, imac 0x3c84f0, m1 0x34c748;
     void onClose(cocos2d::CCObject* sender) = win 0x99f60, imac 0x3c83e0, m1 0x34c63c;
     void onDeleteLocalScores(cocos2d::CCObject* sender) = win 0x429870, imac 0x3c8310, m1 0x34c564;
     void onUpdate(cocos2d::CCObject* sender) = win 0x42a400, imac 0x3c8410, m1 0x34c678;
     void reloadLeaderboard(LevelLeaderboardType type, LevelLeaderboardMode mode) = win 0x42a010, imac 0x3c8d20, m1 0x34cf94;
-    void setupLeaderboard(cocos2d::CCArray* scores) = win 0x42a960, imac 0x3c8750, m1 0x34c9c4;
+    void setupLeaderboard(cocos2d::CCArray* scores) = win 0x42a960, imac 0x3c8750, m1 0x34c9c4, ios 0x2ed8e8;
 
     GJGameLevel* m_level;
     LevelLeaderboardType m_type;
@@ -15951,12 +15980,12 @@ class LevelSearchLayer : cocos2d::CCLayer, TextInputDelegate, FLAlertLayerProtoc
     virtual void demonFilterSelectClosed(int filter) = win 0x436860, imac 0x708650, m1 0x619738, ios 0x5ce78;
 
     bool checkDiff(int diff) = win 0x43aaf0, imac 0x7094b0, m1 0x61a514, ios 0x5d8a8;
-    bool checkTime(int time) = win 0x43b120, imac 0x7095b0, m1 0x61a62c;
+    bool checkTime(int time) = win 0x43b120, imac 0x7095b0, m1 0x61a62c, ios 0x5d930;
     void clearFilters() = win 0x436d90, imac 0x708960, m1 0x6199a0, ios 0x5d020;
     void confirmClearFilters(cocos2d::CCObject* sender) = win 0x436c70, imac 0x706bf0, m1 0x617d34, ios 0x5b908;
     char const* getDiffKey(int diff) = win inline, imac 0x708430, m1 0x61959c, ios inline;
-    std::string getLevelLenKey() = win inline, imac 0x709380, m1 0x61a3ec;
-    std::string getSearchDiffKey() = win inline, imac 0x709290, m1 0x61a2f4;
+    std::string getLevelLenKey() = win inline, imac 0x709380, m1 0x61a3ec, ios 0x5d7ec;
+    std::string getSearchDiffKey() = win inline, imac 0x709290, m1 0x61a2f4, ios 0x5d6f4;
     GJSearchObject* getSearchObject(SearchType type, std::string query) = win 0x438540, imac 0x708ed0, m1 0x619fa0, ios 0x5d458;
     char const* getTimeKey(int time) = win inline, imac 0x7096b0, m1 0x61a744, ios inline;
     bool init(int type) = win 0x434450, imac 0x704400, m1 0x6154b8, ios 0x59c24;
@@ -15979,11 +16008,11 @@ class LevelSearchLayer : cocos2d::CCLayer, TextInputDelegate, FLAlertLayerProtoc
     void onStarAward(cocos2d::CCObject* sender) = imac 0x707800, m1 0x618928;
     void onTrending(cocos2d::CCObject* sender) = win 0x439980, ios 0x5c1c4;
     void toggleDifficulty(cocos2d::CCObject* sender) = win 0x43abe0, imac 0x707870, m1 0x618994, ios 0x5c59c;
-    void toggleDifficultyNum(int diff, bool enabled) = win 0x43af60, imac 0x708120, m1 0x619288;
-    void toggleNoStar(cocos2d::CCObject* sender) = win 0x43a740;
-    void toggleStar(cocos2d::CCObject* sender) = win 0x43a380, imac 0x707f20, m1 0x619064;
-    void toggleTime(cocos2d::CCObject* sender) = win 0x43b210, imac 0x707d90, m1 0x618ec0;
-    void toggleTimeNum(int time, bool enabled) = win 0x43b3e0, imac 0x7082a0, m1 0x61940c;
+    void toggleDifficultyNum(int diff, bool enabled) = win 0x43af60, imac 0x708120, m1 0x619288, ios 0x5cba8;
+    void toggleNoStar(cocos2d::CCObject* sender) = win 0x43a740, imac 0x708000, m1 0x619150, ios 0x5ca70;
+    void toggleStar(cocos2d::CCObject* sender) = win 0x43a380, imac 0x707f20, m1 0x619064, ios 0x5c984;
+    void toggleTime(cocos2d::CCObject* sender) = win 0x43b210, imac 0x707d90, m1 0x618ec0, ios 0x5c864;
+    void toggleTimeNum(int time, bool enabled) = win 0x43b3e0, imac 0x7082a0, m1 0x61940c, ios 0x5cca8;
     void updateSearchLabel(char const* label) = win 0x438180, imac 0x706d40, m1 0x617e74;
 
     int m_type;
@@ -16118,10 +16147,10 @@ class LevelSettingsObject : cocos2d::CCNode {
 
     int findIDByName(std::string const& name, int type) const = win 0x40dd30;
     std::string getCustomSFXPathRaw(int, int) = win 0x40d2d0, imac 0xd9100, m1 0xbf3c4;
-    std::string getIDName(int id, int type) const = win 0x40d8a0;
+    std::string getIDName(int id, int type) const = win 0x40d8a0, imac 0xd91b0, m1 0xbf46c;
     std::unordered_map<int, std::string> const& getIDNames(int type) const = win 0x40dba0;
     std::vector<int> const& getIDUseOrder(int type) const;
-    std::string getSaveString() = win 0x40ed20, imac 0xb3430, m1 0xa1620;
+    std::string getSaveString() = win 0x40ed20, imac 0xb3430, m1 0xa1620, ios 0x3fc928;
     void removeFromIDUseOrder(int id, int type) = win 0x40e910;
     void setIDName(int id, std::string const& name, int type) = win 0x40da20;
     void setupColorsFromLegacyMode(cocos2d::CCDictionary* dict) = win 0x412c60, imac 0xddeb0, m1 0xc387c;
@@ -16302,7 +16331,7 @@ class LevelTools {
     static std::string nameForArtist(int id) = win 0x464040, imac 0x4fd850, m1 0x459ff8;
     static std::string ngURLForArtist(int id) = win 0x4655c0, imac 0x4fe4d0, m1 0x45a8a4;
     static float offsetBPMForTrack(int id) = win inline, imac 0x4ff540, m1 0x45b8f0, ios inline;
-    static cocos2d::CCPoint posForTime(float time, cocos2d::CCArray* objects, int speed, bool platformer, int& rotateChannel) = win inline, imac 0x4fff10, m1 0x45c31c;
+    static cocos2d::CCPoint posForTime(float time, cocos2d::CCArray* objects, int speed, bool platformer, int& rotateChannel) = win inline, imac 0x4fff10, m1 0x45c31c, ios 0x23d9d0;
     static cocos2d::CCPoint posForTimeInternal(float time, cocos2d::CCArray* objects, int speed, bool platformer, bool ignoreMinorAxis, bool ignoreWarp, int& rotateChannel, int unused) = win 0x4676d0, imac 0x4fff40, m1 0x45c32c, ios 0x23d9e0;
     static void sortChannelOrderObjects(cocos2d::CCArray* objects, cocos2d::CCDictionary* objectsDict, bool moveObjects) = win 0x468200, imac 0x5010f0, m1 0x45d1cc;
     static void sortSpeedObjects(cocos2d::CCArray* objects, GJBaseGameLayer* layer) = win 0x468480, imac 0x5013d0, m1 0x45d494;
@@ -16469,7 +16498,7 @@ class LoadingLayer : cocos2d::CCLayer {
 
 [[link(android)]]
 class LocalLevelManager : GManager, PlatformFileDelegate {
-    virtual ~LocalLevelManager() = win 0x46ab30, ios 0x25e2f0;
+    virtual ~LocalLevelManager() = win 0x46ab30, imac 0x6c9690, m1 0x5e1678, ios 0x25e218;
 
     static LocalLevelManager* get() = inline;
     static LocalLevelManager* sharedState() = win 0x46ac00, ios 0x25e134, m1 0x5e1588, imac 0x6c9560;
@@ -16644,7 +16673,7 @@ class MenuGameLayer : cocos2d::CCLayer {
     MenuGameLayer() = inline;
     virtual ~MenuGameLayer() = win 0x46f960, imac 0x4f8700, m1 0x4556a4, ios 0x441aa8;
 
-    static MenuGameLayer* create() = win inline, imac 0x4f8780, m1 0x4556dc;
+    static MenuGameLayer* create() = win inline, imac 0x4f8780, m1 0x4556dc, ios 0x441ae0;
 
     virtual void update(float dt) = win 0x470860, imac 0x4f9a60, m1 0x456798, ios 0x44297c;
     virtual bool init() = win 0x46f9f0, imac 0x4f8890, m1 0x4557c4, ios 0x441b54;
@@ -17338,12 +17367,12 @@ class MusicDownloadManager : cocos2d::CCNode, PlatformDownloadDelegate {
     void deleteSong(int id) = win inline, imac 0x64e9c0, m1 0x5894b4, ios 0x1d4af4;
     void downloadCustomSong(int id) = win 0x48c430, imac 0x64f120, m1 0x589bf4, ios 0x1d5068;
     void downloadMusicLibrary() = win 0x48ca90, imac 0x65a1d0, m1 0x594228, ios 0x1db96c;
-    void downloadNewsFeed() = win 0x491b40, imac 0x661330, m1 0x59a748;
+    void downloadNewsFeed() = win 0x491b40, imac 0x661330, m1 0x59a748, ios 0x1e01ac;
     void downloadNewsImage(std::string imageKey) = win 0x493650, imac 0x663810, m1 0x59c6a0;
     void downloadSFX(int id) = win 0x48f030, imac 0x65ec30, m1 0x598410, ios 0x1de644;
     void downloadSFXFailed(int id, GJSongError errorCode) = win 0x493fb0, imac 0x65f170, m1 0x598920;
     void downloadSFXFinished(int id) = win inline, imac 0x65f1e0, m1 0x598994, ios 0x1dac00;
-    void downloadSFXLibrary() = win 0x48f820, imac 0x65f590, m1 0x598d50;
+    void downloadSFXLibrary() = win 0x48f820, imac 0x65f590, m1 0x598d50, ios 0x1ded8c;
     void downloadSong(int id) = win 0x483ce0, imac 0x64ed20, m1 0x589850, ios 0x1d4da4;
     void downloadSongFailed(int id, GJSongError errorCode) = win 0x493f30, imac 0x64f800, m1 0x58a298, ios 0x1d54d4;
     void downloadSongFinished(int id) = win inline, imac 0x64f870, m1 0x58a30c, ios 0x1d5548;
@@ -17400,7 +17429,7 @@ class MusicDownloadManager : cocos2d::CCNode, PlatformDownloadDelegate {
     bool isDLActive(char const* tag) = win inline, imac 0x64b6c0, m1 0x58657c, ios inline;
     bool isMusicFavorite(int);
     bool isMusicLibraryLoaded() = win inline, imac 0x65cb50, m1 0x596454, ios inline;
-    bool isNewsFeedLoaded();
+    bool isNewsFeedLoaded() = win inline, imac inline, m1 inline, ios inline;
     bool isNewsImageDownloaded(std::string imageKey) = win 0x493510;
     bool isResourceSFX(int id) = win inline, imac 0x650010, m1 0x58a9a8, ios inline;
     bool isResourceSong(int id) = win inline, imac 0x64f9c0, m1 0x58a474, ios inline;
@@ -17422,21 +17451,21 @@ class MusicDownloadManager : cocos2d::CCNode, PlatformDownloadDelegate {
     void noteSFXUsed(int, int) = win 0x484d90;
     void noteSongUsed(int songID);
     void onDownloadMusicLibraryCompleted(cocos2d::extension::CCHttpClient* client, cocos2d::extension::CCHttpResponse* response) = win 0x48cd40, imac 0x65a3c0, m1 0x594428, ios 0x1dbb48;
-    void onDownloadNewsFeedCompleted(cocos2d::extension::CCHttpClient* client, cocos2d::extension::CCHttpResponse* response) = win 0x491d80, imac 0x6614d0, m1 0x59a90c;
+    void onDownloadNewsFeedCompleted(cocos2d::extension::CCHttpClient* client, cocos2d::extension::CCHttpResponse* response) = win 0x491d80, imac 0x6614d0, m1 0x59a90c, ios 0x1e0334;
     void onDownloadNewsImageCompleted(cocos2d::extension::CCHttpClient* client, cocos2d::extension::CCHttpResponse* response) = win 0x4938e0, imac 0x663b10, m1 0x59c98c;
     void onDownloadSFXCompleted(cocos2d::extension::CCHttpClient* client, cocos2d::extension::CCHttpResponse* response) = win 0x48f2b0, imac 0x65ef20, m1 0x5986e8, ios 0x1de8b4;
-    void onDownloadSFXLibraryCompleted(cocos2d::extension::CCHttpClient* client, cocos2d::extension::CCHttpResponse* response) = win 0x48fa90, imac 0x65f740, m1 0x598f2c;
+    void onDownloadSFXLibraryCompleted(cocos2d::extension::CCHttpClient* client, cocos2d::extension::CCHttpResponse* response) = win 0x48fa90, imac 0x65f740, m1 0x598f2c, ios 0x1def68;
     void onDownloadSongCompleted(cocos2d::extension::CCHttpClient* client, cocos2d::extension::CCHttpResponse* response) = win 0x484030, imac 0x64f460, m1 0x589f20, ios 0x1d52e4;
     void onGetAudioFilesizeCompleted(std::string response, std::string tag) = win 0x48c1c0, imac 0x64aca0, m1 0x585cb0, ios 0x1d2868;
     void onGetCustomContentURLCompleted(std::string response, std::string tag) = win 0x48b8c0, imac 0x64ab50, m1 0x585b6c, ios 0x1d27a8;
     void onGetSongInfoCompleted(std::string response, std::string tag) = win 0x482c30, imac 0x64a8b0, m1 0x5858dc;
     void onProcessHttpRequestCompleted(cocos2d::extension::CCHttpClient* client, cocos2d::extension::CCHttpResponse* response) = win 0x482110, imac 0x64a050, m1 0x58507c, ios 0x1d217c;
     void onTryUpdateMusicLibraryCompleted(cocos2d::extension::CCHttpClient* client, cocos2d::extension::CCHttpResponse* response) = win 0x48c950, imac 0x65a080, m1 0x5940d8, ios 0x1db894;
-    void onTryUpdateNewsFeedCompleted(cocos2d::extension::CCHttpClient* client, cocos2d::extension::CCHttpResponse* response) = win 0x491a00, imac 0x6611e0, m1 0x59a5f8;
-    void onTryUpdateSFXLibraryCompleted(cocos2d::extension::CCHttpClient* client, cocos2d::extension::CCHttpResponse* response) = win 0x48f6d0, imac 0x65f440, m1 0x598c00;
+    void onTryUpdateNewsFeedCompleted(cocos2d::extension::CCHttpClient* client, cocos2d::extension::CCHttpResponse* response) = win 0x491a00, imac 0x6611e0, m1 0x59a5f8, ios 0x1e00d4;
+    void onTryUpdateSFXLibraryCompleted(cocos2d::extension::CCHttpClient* client, cocos2d::extension::CCHttpResponse* response) = win 0x48f6d0, imac 0x65f440, m1 0x598c00, ios 0x1decb4;
     void parseMusicLibrary() = win 0x48cf00, imac 0x65a610, m1 0x594654, ios 0x1dbc84;
-    void parseNewsFeed() = win 0x492170, imac 0x661c20, m1 0x59b008;
-    void parseSFXLibrary() = win 0x48fc30, imac 0x65f910, m1 0x5990fc;
+    void parseNewsFeed() = win 0x492170, imac 0x661c20, m1 0x59b008, ios 0x1e0638;
+    void parseSFXLibrary() = win 0x48fc30, imac 0x65f910, m1 0x5990fc, ios 0x1df084;
     std::string pathForNewsFolder() = win 0x4933b0, imac 0x663510, m1 0x59c370;
     std::string pathForNewsImage(std::string imageKey) = win 0x493430, m1 inline;
     std::string pathForSFX(int id) = win 0x484b70, imac 0x650150, m1 0x58aa8c, ios 0x1d586c;
@@ -17446,7 +17475,7 @@ class MusicDownloadManager : cocos2d::CCNode, PlatformDownloadDelegate {
     cocos2d::extension::CCHttpRequest* ProcessHttpGetRequest(std::string url, std::string tag, cocos2d::extension::SEL_HttpResponse selector, int connectTimeout, int readTimeout) = win 0x481ff0, imac 0x64a210, m1 0x58526c, ios 0x1d2294;
     callback void ProcessHttpRequest(std::string url, std::string params, std::string tag, GJHttpType type) = win 0x481eb0, imac 0x649ec0, m1 0x584f3c, ios 0x1d203c;
     void rebuildCustomSFXMappings(std::vector<std::pair<int, int>> const&, std::map<std::pair<int, int>, std::string>&, std::set<int> const*) = win 0x4872c0;
-    void removeDLFromActive(char const* tag) = win 0x4843c0, imac 0x64b850, m1 0x586748;
+    void removeDLFromActive(char const* tag) = win 0x4843c0, imac 0x64b850, m1 0x586748, ios 0x1d2ee4;
     void removeMusicDownloadDelegate(MusicDownloadDelegate* delegate) = win 0x4827e0, imac 0x64b5c0, m1 0x586474, ios 0x1d2d20;
     void renameCustomSFXObject(int sfxID, std::string name);
     SFXInfoObject* resolveSFXPlacement(int, int, std::string const&) = win 0x486700;
@@ -17461,11 +17490,11 @@ class MusicDownloadManager : cocos2d::CCNode, PlatformDownloadDelegate {
     void toggleCustomSFXFavorite(int sfxID);
     void toggleMusicFavorite(int songID);
     void toggleSFXFavorite(int sfxID);
-    void tryLoadLibraries() = win inline, imac 0x660c80, m1 0x59a0e4;
-    void tryLoadNewsFeed() = imac 0x6611b0, m1 0x59a5d0;
+    void tryLoadLibraries() = win inline, imac 0x660c80, m1 0x59a0e4, ios 0x1dfc6c;
+    void tryLoadNewsFeed() = win inline, imac 0x6611b0, m1 0x59a5d0, ios 0x1e0638;
     void tryUpdateMusicLibrary() = win 0x48c6b0, imac 0x659e90, m1 0x593ed8, ios 0x1db6b8;
     void tryUpdateNewsFeed() = win 0x491720, imac 0x658ea0, m1 0x5930d0, ios 0x1dac6c;
-    void tryUpdateSFXLibrary() = win 0x48f410, imac 0x65f250, m1 0x598a00;
+    void tryUpdateSFXLibrary() = win 0x48f410, imac 0x65f250, m1 0x598a00, ios 0x1dead8;
 
     cocos2d::CCDictionary* m_activeDownloads;
     cocos2d::CCArray* m_musicDownloadDelegates;
@@ -17652,7 +17681,7 @@ class NewsPopup : FLAlertLayer, FLAlertLayerProtocol, MusicDownloadDelegate {
     void onPrevPage(cocos2d::CCObject* sender) = win 0x49fc30, imac 0x958f20, m1 0x837748;
     bool pageReferencesImage(int, std::string) = win 0x49fb10;
     void prefetchPageImages(int) = win 0x49f920;
-    void rebuildPage(int) = win 0x49e6c0, imac 0x959040, m1 0x837844;
+    void rebuildPage(int) = win 0x49e6c0, imac 0x959040, m1 0x837844, ios 0x518264;
     void refreshFromManager() = win 0x49e4c0, imac 0x958f80, m1 0x837794;
 
     std::vector<NewsItem> m_items;
@@ -18211,7 +18240,7 @@ class ParticleGameObject : EnhancedGameObject {
     void createAndAddCustomParticle() = win inline, imac 0x191f90, m1 0x152a3c;
     void createParticlePreviewArt() = win 0x6426f0, imac 0x192af0, m1 0x153584;
     void setParticleString(std::string str) = win 0x6424c0, imac 0x1928e0, m1 0x153374;
-    void updateParticle() = win 0x642550, imac 0x192970, m1 0x153408;
+    void updateParticle() = win 0x642550, imac 0x192970, m1 0x153408, ios 0x4278b8;
     void updateParticleAngle(float angle, cocos2d::CCParticleSystemQuad* particle) = win 0x642bf0, imac 0x192610, m1 0x153098;
     void updateParticlePreviewArtOpacity(float opacity) = win 0x642880, imac 0x192c50, m1 0x153708;
     void updateParticleScale(float scale) = win inline, imac 0x192aa0, m1 0x153530;
@@ -18234,7 +18263,7 @@ class ParticleGameObject : EnhancedGameObject {
 [[link(android)]]
 class ParticlePreviewLayer : cocos2d::CCLayerColor {
     ParticlePreviewLayer() = inline;
-    virtual ~ParticlePreviewLayer() = win 0x5c11b0, ios 0x221d60;
+    virtual ~ParticlePreviewLayer() = win 0x5c11b0, imac 0x144eb0, m1 0x1181ec, ios 0x221d60;
 
     static ParticlePreviewLayer* create(cocos2d::CCParticleSystemQuad* particleSystem) = win inline, imac 0x4674d0, m1 0x3d36c0;
 
@@ -18818,7 +18847,7 @@ class PlayerObject : GameObject, AnimatedSpriteDelegate {
     void placeStreakPoint(cocos2d::CCPoint) = win 0x4fec10, ios 0x2bca7c;
     void playBumpEffect(int objectType, GameObject* player) = win 0x4fde90, imac 0x407a90, m1 0x381f30, ios 0x2c9904;
     void playBurstEffect() = win inline, imac 0x3f1090, m1 0x36e13c;
-    void playCompleteEffect(bool noEffects, bool instant) = win 0x4e2420, imac 0x1f7550, m1 0x1a90c8;
+    void playCompleteEffect(bool noEffects, bool instant) = win 0x4e2420, imac 0x1f7550, m1 0x1a90c8, ios 0x65528;
     void playDeathEffect() = win 0x4dd160, imac 0x1ef740, m1 0x1a176c, ios 0x6016c;
     void playDynamicSpiderRun() = win 0x4ffb10, imac 0x3ef390, m1 0x36c51c;
     void playerDestroyed(bool noEffects) = win 0x4f5ff0, imac 0x400b40, m1 0x37b6d8, ios 0x2c47d4;
@@ -19385,10 +19414,10 @@ class PlayLayer : GJBaseGameLayer, CCCircleWaveDelegate, CurrencyRewardDelegate,
     bool isJumpHeldForPlayer(bool) = win 0x516700;
     void levelComplete() = win 0x5061b0, imac 0x80b10, m1 0x77624, ios 0x142810;
     void loadActiveSaveObjects(std::vector<SavedActiveObjectState>& activeObjects, std::vector<SavedSpecialObjectState>& specialObjects) = win inline, imac 0x8b760, m1 0x80e00;
-    void loadDefaultColors() = win 0x5106a0, imac 0x7f140, m1 0x75f30;
+    void loadDefaultColors() = win 0x5106a0, imac 0x7f140, m1 0x75f30, ios 0x14136c;
     void loadDynamicSaveObjects(std::vector<SavedObjectStateRef>& dynamicObjects) = win inline, imac 0x8b610, m1 0x80cc0;
     void loadFromCheckpoint(CheckpointObject* object) = win 0x516820, imac 0x8ae80, m1 0x80570, ios 0x14a278;
-    CheckpointObject* loadLastCheckpoint() = win inline, imac 0x8ae30, m1 0x80518;
+    CheckpointObject* loadLastCheckpoint() = win inline, imac 0x8ae30, m1 0x80518, ios 0x14a22c;
     void loadPersistentCheckpoint(std::string& save) = win 0x5182b0, imac 0x8be10, m1 0x81400, ios 0x14adbc;
     CheckpointObject* markCheckpoint() = win 0x516630, imac 0x88a00, m1 0x7e9e0, ios 0x14889c;
     void onQuit() = win 0x51b0b0, imac 0x80440, m1 0x76f2c, ios 0x1421b8;
@@ -19441,7 +19470,7 @@ class PlayLayer : GJBaseGameLayer, CCCircleWaveDelegate, CurrencyRewardDelegate,
     void toggleBGEffectVisibility(bool enabled) = win inline, imac 0x8d790, m1 0x82ca8;
     void toggleDebugDraw() = win 0x505e40;
     void toggleGhostEffect(int type) = win inline, imac 0x8d750, m1 0x82c60;
-    void toggleIgnoreDamage(bool value) = win inline;
+    void toggleIgnoreDamage(bool value) = win inline, ios 0x13ecdc;
     void togglePracticeMode(bool practiceMode) = win 0x519ff0, imac 0x8c560, m1 0x81b64, ios 0x14b418;
     bool tracksPercent() = win inline, imac 0x81980, m1 0x782a0, ios 0x14328c;
     float tryShowDeathMarkers(cocos2d::CCPoint const& position, int percent, bool newBest) = win 0x51f770, imac 0x961430, m1 0x83ec4c, ios 0x51dee0;
@@ -20060,7 +20089,7 @@ class ReportPopupConfig {
     int m_special;
     std::string m_targetName;
     std::string m_preview;
-    long long m_messageID;
+    int64_t m_messageID;
     std::string m_previewTitle;
     std::vector<int> m_reasonIndices;
 }
@@ -20244,7 +20273,8 @@ class RingObject : EffectGameObject {
 [[link(android)]]
 class RotateGameplayGameObject : EffectGameObject {
     RotateGameplayGameObject() = inline;
-    virtual ~RotateGameplayGameObject() = win 0x6385c0;
+    [[unhookable(ios)]]
+    virtual ~RotateGameplayGameObject() = win 0x6385c0, ios 0x42b2e8;
 
     static RotateGameplayGameObject* create() = win inline, imac 0x1d4010, m1 0x188f88;
 
@@ -20908,7 +20938,7 @@ class SelectFontLayer : FLAlertLayer {
 
 [[link(android)]]
 class SelectFontLayer2 : FLAlertLayer, TableViewCellDelegate {
-    virtual ~SelectFontLayer2() = win 0x58d8c0, ios 0x315f08;
+    virtual ~SelectFontLayer2() = win 0x58d8c0, imac 0x96fe50, m1 0x84bf30, ios 0x315f08;
 
     static SelectFontLayer2* create(LevelEditorLayer*) = imac 0x970160, m1 0x84c158;
 
@@ -20983,8 +21013,8 @@ class SelectSettingLayer : FLAlertLayer {
     virtual ~SelectSettingLayer() = win 0x457830, ios 0x20e608;
 
     static SelectSettingLayer* create(SelectSettingType type, int value) = win 0x45c2e0;
-    static std::string frameForItem(SelectSettingType type, int index) = win 0x45cb30, imac 0x25aff0, m1 0x203254;
-    static std::string frameForValue(SelectSettingType type, int value) = win inline, imac 0x2585b0, m1 0x200d84;
+    static std::string frameForItem(SelectSettingType type, int index) = win 0x45cb30, imac 0x25aff0, m1 0x203254, ios 0x20eb5c;
+    static std::string frameForValue(SelectSettingType type, int value) = win inline, imac 0x2585b0, m1 0x200d84, ios 0x20d0c4;
     static int idxToValue(SelectSettingType type, int idx) = win inline, imac 0x25b300, m1 0x2035b8, ios inline;
     static int valueToIdx(SelectSettingType type, int value) = win inline, imac 0x25afc0, m1 0x203228, ios inline;
 
@@ -21118,7 +21148,7 @@ class SetGroupIDLayer : FLAlertLayer, ConfigureValuePopupDelegate {
     bool init(GameObject* obj, cocos2d::CCArray* objs) = win 0x58e630, imac 0x2fcf00, m1 0x2914d4, ios 0x3e894;
     void onAddGroup(cocos2d::CCObject* sender) = win 0x593190, imac 0x2ffbc0, m1 0x293f88;
     void onAddGroupParent(cocos2d::CCObject* sender) = win 0x593310, imac 0x2ffbd0, m1 0x293f90;
-    void onAnim(cocos2d::CCObject* sender) = win 0x591ca0, imac 0x301330, m1 0x29552c;
+    void onAnim(cocos2d::CCObject* sender) = win 0x591ca0, imac 0x301330, m1 0x29552c, ios 0x41e30;
     void onArrow(int tag, int increment) = win 0x591290, imac 0x301480, m1 0x29567c, ios 0x41f80;
     void onArrowLeft(cocos2d::CCObject* sender) = win 0x591230, imac 0x301420, m1 0x29560c, ios 0x41f10;
     void onArrowRight(cocos2d::CCObject* sender) = win 0x591260, imac 0x301450, m1 0x295644, ios 0x41f48;
@@ -21211,7 +21241,7 @@ class SetIDPopup : FLAlertLayer {
     void onClose(cocos2d::CCObject* sender) = win 0x3a62a0, imac 0x298960, m1 0x23c464;
     void onItemIDArrow(cocos2d::CCObject* sender) = win 0x3a5ef0, imac 0x298a10, m1 0x23c508;
     void onResetValue(cocos2d::CCObject* sender) = win 0x3a5f50, imac 0x2989f0, m1 0x23c4fc;
-    void updateTextInputLabel() = win 0x3a60b0, imac 0x298b00, m1 0x23c604;
+    void updateTextInputLabel() = win 0x3a60b0, imac 0x298b00, m1 0x23c604, ios 0x37b99c;
 
     CCTextInputNode* m_inputNode;
     int m_value;
@@ -21326,7 +21356,7 @@ class SetupAdvFollowEditPhysicsPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupAdvFollowPopup : SetupTriggerPopup, SelectPremadeDelegate {
-    virtual ~SetupAdvFollowPopup() = win 0x60ac50;
+    virtual ~SetupAdvFollowPopup() = win 0x60ac50, imac 0x2191e0, m1 0x1c8a08;
 
     static SetupAdvFollowPopup* create(AdvancedFollowTriggerObject* object, cocos2d::CCArray* objects) = win 0x5993e0, imac 0x2eff50, m1 0x285b2c;
 
@@ -21364,7 +21394,7 @@ class SetupAnimationPopup : SetupTriggerPopup {
     virtual void onClose(cocos2d::CCObject* sender) = win 0x5a1740, imac 0x3bf0a0, m1 0x34420c, ios 0x46d990;
     virtual void textChanged(CCTextInputNode* node) = win 0x5a13a0, imac 0x3bee10, m1 0x343ffc, ios 0x46d830;
 
-    bool init(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5a0510;
+    bool init(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5a0510, imac 0x3bdec0, m1 0x343150, ios 0x46cbbc;
     void onAnimationIDArrow(cocos2d::CCObject* sender) = win 0x5a1360, imac 0x3be9a0, m1 0x343bf8;
     void updateAnimationID() = win 0x5a16a0, imac 0x3bed70, m1 0x343f7c;
     void updateAnimationTextInputLabel() = win 0x5a1620;
@@ -21509,14 +21539,13 @@ class SetupArtSwitchPopup : SetupTriggerPopup, SelectArtDelegate {
 [[link(android)]]
 class SetupAudioLineGuidePopup : SetupTriggerPopup, SelectSettingDelegate {
     SetupAudioLineGuidePopup() = inline;
-    virtual ~SetupAudioLineGuidePopup() = win 0x60ac50;
 
-    static SetupAudioLineGuidePopup* create(AudioLineGuideGameObject* object, cocos2d::CCArray* objects) = win inline;
+    static SetupAudioLineGuidePopup* create(AudioLineGuideGameObject* object, cocos2d::CCArray* objects) = win inline, imac 0x5b0020, m1 0x4fdd94, ios 0x4903d0;
 
     virtual void selectSettingClosed(SelectSettingLayer* layer) = win 0x6070e0, imac 0x5b08c0, m1 0x4fe530, ios 0x490aac;
 
-    bool init(AudioLineGuideGameObject* object, cocos2d::CCArray* objects) = win 0x606940, imac 0x5b0140, m1 0x4fde88;
-    void onSpeed(cocos2d::CCObject* sender) = win 0x607080, imac 0x5b0870, m1 0x4fe4e8;
+    bool init(AudioLineGuideGameObject* object, cocos2d::CCArray* objects) = win 0x606940, imac 0x5b0140, m1 0x4fde88, ios 0x4904b4;
+    void onSpeed(cocos2d::CCObject* sender) = win 0x607080, imac 0x5b0870, m1 0x4fe4e8, ios 0x490a64;
 
     cocos2d::CCSprite* m_speedSprite;
 }
@@ -21549,13 +21578,13 @@ class SetupBGSpeedTrigger : SetupTriggerPopup {
 class SetupCameraEdgePopup : SetupTriggerPopup {
     virtual ~SetupCameraEdgePopup() = win 0x5aa1e0, ios 0x2d6ff4;
 
-    static SetupCameraEdgePopup* create(CameraTriggerGameObject* object, cocos2d::CCArray* objects) = win 0x5aa2d0;
+    static SetupCameraEdgePopup* create(CameraTriggerGameObject* object, cocos2d::CCArray* objects) = win 0x5aa2d0, imac 0x648410, m1 0x5837d0, ios 0x2d702c;
 
     virtual void determineStartValues() = win 0x5aae40, imac 0x649170, m1 0x5843b8, ios 0x2d7a78;
     virtual void onClose(cocos2d::CCObject* sender) = win 0x5ab300, imac 0x649410, m1 0x5845f0, ios 0x2d7c50;
     virtual void textChanged(CCTextInputNode* node) = win 0x5ab0a0, imac 0x649300, m1 0x584518, ios 0x2d7bd0;
 
-    bool init(CameraTriggerGameObject* object, cocos2d::CCArray* objects) = win 0x5aa400;
+    bool init(CameraTriggerGameObject* object, cocos2d::CCArray* objects) = win 0x5aa400, imac 0x648530, m1 0x5838c4, ios 0x2d7110;
     void onCameraEdge(cocos2d::CCObject* sender) = win 0x5aaf40, imac 0x648fa0, m1 0x58424c;
     void onUnlockEdge(cocos2d::CCObject* sender) = win 0x5ab070, imac 0x6490d0, m1 0x58433c;
     void updateTargetID() = win 0x5ab230, imac 0x649260, m1 0x584494;
@@ -21619,7 +21648,7 @@ class SetupCameraOffsetTrigger : SetupTriggerPopup {
     virtual void textChanged(CCTextInputNode* node) = win 0x5aea20, imac 0x743080, m1 0x650510, ios 0x223dc8;
     virtual void valuePopupClosed(ConfigureValuePopup* popup, float value) = win 0x5adf40, imac 0x742c50, m1 0x650154, ios 0x223a98;
 
-    bool init(CameraTriggerGameObject* object, cocos2d::CCArray* objects) = win 0x5ac890, imac 0x740aa0, m1 0x64e150;
+    bool init(CameraTriggerGameObject* object, cocos2d::CCArray* objects) = win 0x5ac890, imac 0x740aa0, m1 0x64e150, ios 0x221f74;
     void onEasing(cocos2d::CCObject* sender) = win 0x5ae320;
     void onEasingRate(cocos2d::CCObject* sender) = win 0x5ade70;
     void onTargetMode(cocos2d::CCObject* sender) = win 0x5ae940, imac 0x7423d0, m1 0x64f918;
@@ -21754,11 +21783,11 @@ class SetupCollisionTriggerPopup : SetupTriggerPopup {
 class SetupCountTriggerPopup : SetupTriggerPopup {
     virtual ~SetupCountTriggerPopup() = win 0x5b1500, ios 0x119120;
 
-    static SetupCountTriggerPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5b15d0;
+    static SetupCountTriggerPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5b15d0, imac 0x2a92e0, m1 0x24ab6c, ios 0x119158;
 
     virtual void valueDidChange(int, float) = win 0x5b1d30, imac 0x2a9970, m1 0x24b154, ios 0x11967c;
 
-    bool init(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5b16e0, imac 0x2a93f0, m1 0x24ac54;
+    bool init(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5b16e0, imac 0x2a93f0, m1 0x24ac54, ios 0x119230;
 }
 
 [[link(android)]]
@@ -21885,16 +21914,16 @@ class SetupGameplayOffsetPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupGradientPopup : SetupTriggerPopup {
-    SetupGradientPopup() = inline;
+    SetupGradientPopup() = inline, ios 0x3e2030;
     ~SetupGradientPopup() = win inline, ios 0x3e0dd4;
 
-    static SetupGradientPopup* create(GradientTriggerObject* object, cocos2d::CCArray* objects) = win inline;
+    static SetupGradientPopup* create(GradientTriggerObject* object, cocos2d::CCArray* objects) = win inline, ios 0x3e0e0c;
 
     virtual void determineStartValues() = win 0x5b7120, imac 0x6c5eb0, m1 0x5de418, ios 0x3e1e28;
     virtual void updateToggleItem(int value, bool toggled) = win 0x5b7230, imac 0x6c5fd0, m1 0x5de544, ios 0x3e1f38;
     virtual void valueDidChange(int tag, float value) = win 0x5b7650, imac 0x6c6190, m1 0x5de6f4, ios 0x3e1ff0;
 
-    bool init(GradientTriggerObject* object, cocos2d::CCArray* objects) = win 0x5b5f80;
+    bool init(GradientTriggerObject* object, cocos2d::CCArray* objects) = win 0x5b5f80, ios 0x3e0e90;
     void onBlending(cocos2d::CCObject* sender) = win 0x5b7500, imac 0x6c5be0, m1 0x5de16c;
     void onZLayer(cocos2d::CCObject* sender) = win 0x5b73e0, imac 0x6c5d00, m1 0x5de29c;
     void sliderChanged(cocos2d::CCObject* sender) = win inline, imac 0x6c60f0, m1 0x5de654, ios inline;
@@ -21979,7 +22008,7 @@ class SetupInstantCountPopup : SetupTriggerPopup {
     virtual void onClose(cocos2d::CCObject* sender) = win 0x5b8d70, imac 0x6bd6a0, m1 0x5d6434, ios 0x252bbc;
     virtual void textChanged(CCTextInputNode* node) = win 0x5b87e0, imac 0x6bd290, m1 0x5d60e8, ios 0x25297c;
 
-    bool init(CountTriggerGameObject* object, cocos2d::CCArray* objects) = win 0x5b78a0, imac 0x6bc030, m1 0x5d5008;
+    bool init(CountTriggerGameObject* object, cocos2d::CCArray* objects) = win 0x5b78a0, imac 0x6bc030, m1 0x5d5008, ios 0x251b2c;
     void onCountType(cocos2d::CCObject* sender) = win 0x5b8ca0, imac 0x6bcfd0, m1 0x5d5e88;
     void onEnableGroup(cocos2d::CCObject* sender) = win 0x5b8710, imac 0x6bcf40, m1 0x5d5e10;
     void onTargetCountArrow(cocos2d::CCObject* sender) = win 0x5b87a0, imac 0x6bcb60, m1 0x5d5a74;
@@ -22236,12 +22265,12 @@ class SetupObjectOptionsPopup : FLAlertLayer {
 class SetupObjectTogglePopup : SetupTriggerPopup {
     virtual ~SetupObjectTogglePopup() = win 0x5beea0, ios 0x2379a8;
 
-    static SetupObjectTogglePopup* create(EffectGameObject* object, cocos2d::CCArray* objects, bool platformer) = win 0x5bef70;
+    static SetupObjectTogglePopup* create(EffectGameObject* object, cocos2d::CCArray* objects, bool platformer) = win 0x5bef70, imac 0x35efa0, m1 0x2ede28, ios 0x2379e0;
 
     virtual void onClose(cocos2d::CCObject* sender) = win 0x5b9920, imac 0x35fbb0, m1 0x2ee8c4, ios 0x2382c4;
     virtual void valueDidChange(int tag, float value) = win 0x5bfa60, imac 0x35fb30, m1 0x2ee84c, ios 0x238254;
 
-    bool init(EffectGameObject* object, cocos2d::CCArray* objects, bool platformer) = win 0x5bf090, imac 0x35f0b0, m1 0x2edf18;
+    bool init(EffectGameObject* object, cocos2d::CCArray* objects, bool platformer) = win 0x5bf090, imac 0x35f0b0, m1 0x2edf18, ios 0x237ac0;
 }
 
 [[link(android)]]
@@ -22392,17 +22421,17 @@ class SetupPulsePopup : SetupTriggerPopup, cocos2d::extension::ColorPickerDelega
     virtual void colorSelectClosed(GJSpecialColorSelect* select, int id) = win 0x5d1150, imac 0x398460, m1 0x3216a8, ios 0x45dcb4;
 
     cocos2d::ccColor3B getColorValue() = win inline, imac 0x398890, m1 0x321a48, ios inline;
-    bool init(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5ccf20, imac 0x3939d0, m1 0x31d450;
+    bool init(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5ccf20, imac 0x3939d0, m1 0x31d450, ios 0x45a37c;
     void onCopy(cocos2d::CCObject* sender) = win 0x129d50, imac 0x397780, m1 0x320b14;
     void onExclusive(cocos2d::CCObject* sender) = win 0x5d0db0, imac 0x397400, m1 0x32085c;
     void onGroupMainOnly(cocos2d::CCObject* sender) = win 0x5d0e40;
     void onGroupSecondaryOnly(cocos2d::CCObject* sender) = win 0x5d0f30;
     void onHSVLegacyMode(cocos2d::CCObject* sender) = win 0x5d0f90, imac 0x3976f0, m1 0x320a9c;
     void onPaste(cocos2d::CCObject* sender) = win 0x129dd0, imac 0x3977c0, m1 0x320b48;
-    void onSelectPulseMode(cocos2d::CCObject* sender) = win 0x5d04a0, imac 0x3971e0, m1 0x320678;
+    void onSelectPulseMode(cocos2d::CCObject* sender) = win 0x5d04a0, imac 0x3971e0, m1 0x320678, ios 0x45d094;
     void onSelectSpecialColor(cocos2d::CCObject* sender) = win 0x5d10b0, imac 0x397900, m1 0x320c7c;
     void onSelectSpecialTargetID(cocos2d::CCObject* sender) = win 0x5d1100, imac 0x3971a0, m1 0x32062c;
-    void onSelectTargetMode(cocos2d::CCObject* sender) = win 0x5d06d0, imac 0x396ef0, m1 0x3203cc;
+    void onSelectTargetMode(cocos2d::CCObject* sender) = win 0x5d06d0, imac 0x396ef0, m1 0x3203cc, ios 0x45ce68;
     void onUpdateCopyColor(cocos2d::CCObject* sender) = win 0x5d1a40, imac 0x397830, m1 0x320bcc;
     void selectColor(cocos2d::ccColor3B color) = win inline, imac 0x397800, m1 0x320b94, ios inline;
     void sliderChanged(cocos2d::CCObject* sender) = win 0x5d12f0, imac 0x3968d0, m1 0x31fdd8;
@@ -22475,7 +22504,7 @@ class SetupPulsePopup : SetupTriggerPopup, cocos2d::extension::ColorPickerDelega
 
 [[link(android)]]
 class SetupRandAdvTriggerPopup : SetupTriggerPopup {
-    virtual ~SetupRandAdvTriggerPopup() = win 0x5d2820, ios 0x31d74;
+    virtual ~SetupRandAdvTriggerPopup() = win 0x5d2820, imac 0x3782e0, m1 0x304318, ios 0x31d74;
 
     static SetupRandAdvTriggerPopup* create(RandTriggerGameObject* object, cocos2d::CCArray* objects) = win 0x5d2920, imac 0x378610, m1 0x304528;
 
@@ -22509,13 +22538,13 @@ class SetupRandAdvTriggerPopup : SetupTriggerPopup {
 class SetupRandTriggerPopup : SetupTriggerPopup {
     virtual ~SetupRandTriggerPopup() = win 0x5d4cc0, ios 0x261cb0;
 
-    static SetupRandTriggerPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5d4d90;
+    static SetupRandTriggerPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5d4d90, imac 0x6b8ce0, m1 0x5d2234, ios 0x261ce8;
 
     virtual void determineStartValues() = win 0x5d59c0, imac 0x6b9c80, m1 0x5d30e4, ios 0x2628b0;
     virtual void onClose(cocos2d::CCObject* sender) = win 0x5d63e0, imac 0x6ba260, m1 0x5d35e0, ios 0x262cac;
     virtual void textChanged(CCTextInputNode* node) = win 0x5d5c20, imac 0x6b9e30, m1 0x5d3264, ios 0x262a20;
 
-    bool init(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5d4ed0, imac 0x6b8e10, m1 0x5d2338;
+    bool init(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5d4ed0, imac 0x6b8e10, m1 0x5d2338, ios 0x261ddc;
     void sliderChanged(cocos2d::CCObject* sender) = win 0x5d5b10, imac 0x6b9a70, m1 0x5d2ee8;
     void updateChance() = win 0x5aefe0, imac 0x6b9db0, m1 0x5d31f4;
     void updateChanceLabel(bool decimals) = win 0x5d5b50;
@@ -22591,19 +22620,19 @@ class SetupRotateGameplayPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupRotatePopup : SetupTriggerPopup {
-    virtual ~SetupRotatePopup() = win 0x60ac50;
+    virtual ~SetupRotatePopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4;
 
     static SetupRotatePopup* create(EnhancedGameObject* object, cocos2d::CCArray* objects) = win 0x5d7ab0;
 
     virtual void onClose(cocos2d::CCObject* sender) = win 0x5d8120, imac 0x66e890, m1 0x5a6200, ios 0x305f30;
     virtual void onCustomToggleTriggerValue(cocos2d::CCObject* sender) = win 0x5d81c0, imac 0x66e910, m1 0x5a627c, ios 0x305fac;
 
-    bool init(EnhancedGameObject* object, cocos2d::CCArray* objects) = win 0x5d7bc0, imac 0x66e300, m1 0x5a5d10;
+    bool init(EnhancedGameObject* object, cocos2d::CCArray* objects) = win 0x5d7bc0, imac 0x66e300, m1 0x5a5d10, ios 0x305afc;
 }
 
 [[link(android)]]
 class SetupSequenceTriggerPopup : SetupTriggerPopup {
-    virtual ~SetupSequenceTriggerPopup() = win 0x5d8370, ios 0x26a460;
+    virtual ~SetupSequenceTriggerPopup() = win 0x5d8370, imac 0x4d84a0, m1 0x4391f8, ios 0x26a460;
 
     static SetupSequenceTriggerPopup* create(SequenceTriggerGameObject* object) = win 0x5d8460, imac 0x4d87d0, m1 0x439408;
 
@@ -22664,7 +22693,7 @@ class SetupSFXPopup : SetupAudioTriggerPopup, CustomSFXDelegate, SFXBrowserDeleg
 [[link(android)]]
 class SetupShaderEffectPopup : SetupTriggerPopup {
     SetupShaderEffectPopup() = inline;
-    ~SetupShaderEffectPopup() = win 0x5df8e0, ios 0x214c54;
+    ~SetupShaderEffectPopup() = win 0x5df8e0, imac 0x2b2980, m1 0x253be0, ios 0x214c54;
 
     static SetupShaderEffectPopup* create(EffectGameObject* object, cocos2d::CCArray* objects, int id) = win inline, imac 0x2b2cb0, m1 0x253df0;
 
@@ -22714,7 +22743,7 @@ class SetupShakePopup : SetupTriggerPopup {
     virtual void onClose(cocos2d::CCObject* sender) = win 0x5ebdb0, imac 0x744c80, m1 0x651e6c, ios 0x451168;
     virtual void textChanged(CCTextInputNode* node) = win 0x5eb9d0, imac 0x7448f0, m1 0x651b60, ios 0x450f30;
 
-    bool init(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5ea5d0, imac 0x743650, m1 0x65097c;
+    bool init(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5ea5d0, imac 0x743650, m1 0x65097c, ios 0x4500bc;
     void sliderChanged(cocos2d::CCObject* sender) = win 0x5eb510, imac 0x743f30, m1 0x651228;
     void updateDuration() = win 0x5aefe0;
     void updateDurLabel(bool decimals) = win 0x5ae670;
@@ -22774,9 +22803,9 @@ class SetupSmartBlockLayer : FLAlertLayer, SelectArtDelegate {
 
 [[link(android)]]
 class SetupSmartTemplateLayer : FLAlertLayer, FLAlertLayerProtocol {
-    virtual ~SetupSmartTemplateLayer() = win 0x5ebf40, ios 0x78c90;
+    virtual ~SetupSmartTemplateLayer() = win 0x5ebf40, imac 0x4e2020, m1 0x4411e4, ios 0x78c90;
 
-    static SetupSmartTemplateLayer* create(GJSmartTemplate* smartTemplate) = win 0x5ee410;
+    static SetupSmartTemplateLayer* create(GJSmartTemplate* smartTemplate) = win 0x5ee410, imac 0x4e2310, m1 0x4413dc, ios 0x78cc8;
 
     virtual void keyBackClicked() = win 0x5ef740, imac 0x4e3530, m1 0x44252c, ios 0x79b18;
     virtual void FLAlert_Clicked(FLAlertLayer* layer, bool btn2) = win 0x5ef160, imac 0x4e3230, m1 0x4421d0, ios 0x79838;
@@ -22784,10 +22813,10 @@ class SetupSmartTemplateLayer : FLAlertLayer, FLAlertLayerProtocol {
     virtual void textInputClosed(CCTextInputNode* node) = win 0x5ef240, imac 0x4e3310, m1 0x4422b4, ios 0x7989c;
     virtual void textChanged(CCTextInputNode* node) = win 0x164f00, imac 0x4e3510, m1 0x44250c, ios 0x79af8;
 
-    bool init(GJSmartTemplate* smartTemplate) = win 0x5ee530, imac 0x4e2520, m1 0x441558;
-    void onBack(cocos2d::CCObject* sender) = win 0x5ef640, imac 0x4e2e00, m1 0x441e30;
-    void onClick(cocos2d::CCObject* sender) = win 0x5eef90, imac 0x4e2e30, m1 0x441e58;
-    void onClose(cocos2d::CCObject* sender) = win 0x5ef670, imac 0x4e3160, m1 0x442100;
+    bool init(GJSmartTemplate* smartTemplate) = win 0x5ee530, imac 0x4e2520, m1 0x441558, ios 0x78d94;
+    void onBack(cocos2d::CCObject* sender) = win 0x5ef640, imac 0x4e2e00, m1 0x441e30, ios 0x79570;
+    void onClick(cocos2d::CCObject* sender) = win 0x5eef90, imac 0x4e2e30, m1 0x441e58, ios 0x79598;
+    void onClose(cocos2d::CCObject* sender) = win 0x5ef670, imac 0x4e3160, m1 0x442100, ios 0x79768;
 
     GJSmartTemplate* m_smartTemplate;
     CCTextInputNode* m_nameInput;
@@ -22827,13 +22856,13 @@ class SetupSpawnParticlePopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupSpawnPopup : SetupTriggerPopup {
-    virtual ~SetupSpawnPopup() = win 0x5f3c90, ios 0x11c44c;
+    virtual ~SetupSpawnPopup() = win 0x5f3c90, imac 0x27a550, m1 0x2201b8, ios 0x11c44c;
 
     static SetupSpawnPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5f3d70, imac 0x27a880, m1 0x2203d4;
 
     virtual void onClose(cocos2d::CCObject* sender) = win 0x5b9920, imac 0x27c0f0, m1 0x221a3c, ios 0x11d6d0;
 
-    void addRemap(int oldID, int newID) = win 0x5f4d40, imac 0x27beb0, m1 0x221808;
+    void addRemap(int oldID, int newID) = win 0x5f4d40, imac 0x27beb0, m1 0x221808, ios 0x11d520;
     bool init(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5f3eb0, imac 0x27a9a0, m1 0x2204cc, ios 0x11c56c;
     void onAddRemap(cocos2d::CCObject* sender) = win 0x5f4ce0, imac 0x27b590, m1 0x220f7c;
     void onDeleteRemap(cocos2d::CCObject* sender) = win 0x5f4e50, imac 0x27b5e0, m1 0x220fd8;
@@ -22942,15 +22971,15 @@ class SetupTimeWarpPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupTouchTogglePopup : SetupTriggerPopup {
-    virtual ~SetupTouchTogglePopup() = win 0x5f9cc0, ios 0x2e84e4;
+    virtual ~SetupTouchTogglePopup() = win 0x5f9cc0, imac 0x2a6a20, m1 0x248df0, ios 0x2e84e4;
 
-    static SetupTouchTogglePopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5f9d90, imac 0x2a6aa0, m1 0x248e28;
+    static SetupTouchTogglePopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5f9d90, imac 0x2a6aa0, m1 0x248e28, ios 0x2e851c;
 
     virtual void determineStartValues() = win 0x5fa8a0, imac 0x2a7810, m1 0x249a54, ios 0x2e8f98;
     virtual void onClose(cocos2d::CCObject* sender) = win 0x5fae70, imac 0x2a7b50, m1 0x249d10, ios 0x2e91d8;
     virtual void textChanged(CCTextInputNode* node) = win 0x5facb0, imac 0x2a7990, m1 0x249b98, ios 0x2e90b8;
 
-    bool init(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5f9ee0, imac 0x2a6bd0, m1 0x248f2c;
+    bool init(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5f9ee0, imac 0x2a6bd0, m1 0x248f2c, ios 0x2e85a0;
     void onControlMode(cocos2d::CCObject* sender) = win 0x5fabf0, imac 0x2a7740, m1 0x2499a8;
     void onDualTouchMode(cocos2d::CCObject* sender) = win 0x5faa90, imac 0x2a76b0, m1 0x249930;
     void onHoldMode(cocos2d::CCObject* sender) = win 0x5faa00, imac 0x2a7550, m1 0x249800;
@@ -23015,7 +23044,7 @@ class SetupTriggerPopup : FLAlertLayer, ConfigureValuePopupDelegate, SliderDeleg
     virtual void valuePopupClosed(ConfigureValuePopup* popup, float value) = win 0x614d30, imac 0x224630, m1 0x1d1c20, ios 0x1b25e4;
     virtual void keyDown(cocos2d::enumKeyCodes key, double timestamp) = win 0x597690, imac 0x21dd80, m1 0x1cbf34, ios 0x1ae74c;
 
-    void addCloseButton(std::string text) = win 0x60bd40, imac 0x21a7f0, m1 0x1c9e48;
+    void addCloseButton(std::string text) = win 0x60bd40, imac 0x21a7f0, m1 0x1c9e48, ios 0x1a9ad4;
     void addCustomButton(int tag, ButtonSprite* sprite, cocos2d::CCPoint position, int page, int group) = imac 0x220b00, m1 0x1cebc8;
     void addEasePreviewButton(cocos2d::CCLabelBMFont*, float, int, int, int, int) = win 0x614a00;
     void addHelpButton(std::string title, std::string desc, float scale) = win 0x60be50, imac 0x21a870, m1 0x1c9ec8;
@@ -23071,20 +23100,20 @@ class SetupTriggerPopup : FLAlertLayer, ConfigureValuePopupDelegate, SliderDeleg
     void postSetup() = win inline, imac 0x220c70, m1 0x1ced38, ios 0x1b06b0;
     void preSetup() = win 0x60eed0, imac 0x220c50, m1 0x1ced24, ios 0x1b069c;
     void refreshGroupVisibility() = win 0x60bae0, imac 0x21a0d0, m1 0x1c9794;
-    TodoReturn registerIDNameInput(int, IDNameInput*);
+    void registerIDNameInput(int property, IDNameInput* input) = win inline, imac 0x223580, m1 0x1d0b30, ios 0x1b17c0;
     void removeObjectFromGroup(cocos2d::CCObject* object, int group) = win inline, imac 0x21a6a0, m1 0x1c9d04, ios inline;
     void removeObjectFromPage(cocos2d::CCObject* object, int page) = win inline, imac 0x21a520, m1 0x1c9bb0;
     void resetDisabledValues() = win inline, imac 0x21fc40, m1 0x1cdcac;
-    void setCustomBGColor(cocos2d::ccColor3B const&) = imac 0x219a00, m1 0x1c90b8;
+    void setCustomBGColor(cocos2d::ccColor3B const&) = imac 0x219a00, m1 0x1c90b8, ios 0x1ac098;
     void setMaxSliderValue(float value, int property) = win inline, imac 0x21fae0, m1 0x1cdb2c;
     void setMinSliderValue(float value, int property) = win inline, imac 0x21fa60, m1 0x1cdaac, ios inline;
-    TodoReturn shouldLimitArrowValue(int);
+    bool shouldLimitArrowValue(int property) = inline;
     bool shouldLimitValue(int property) = win inline, imac 0x21e5f0, m1 0x1cc714, ios inline;
     void toggleBG(bool visible) = win inline, imac 0x219a50, m1 0x1c9104;
     void toggleCustomEaseRateVisibility(int property, int tag) = win 0x615aa0, imac 0x2253c0, m1 0x1d2a60;
     void toggleDisableButtons(bool visible) = win 0x60e340, imac 0x21fd00, m1 0x1cdd90;
     void toggleEaseRateVisibility() = win 0x6147a0;
-    TodoReturn toggleLimitArrowValue(int, bool);
+    void toggleLimitArrowValue(int property, bool limit) = win inline, imac 0x2235b0, m1 0x1d0b50, ios 0x1b17e0;
     void toggleLimitValue(int property, bool limit) = win inline, imac 0x21e6b0, m1 0x1cc7d4;
     void togglePageArrows(bool visible) = win inline, imac 0x219dd0, m1 0x1c94ac;
     void triggerArrowChanged(int property, bool isRight) = win 0x60d490, imac 0x21e290, m1 0x1cc3e4, ios 0x1aea48;
@@ -23150,7 +23179,8 @@ class SetupTriggerPopup : FLAlertLayer, ConfigureValuePopupDelegate, SliderDeleg
     CCMenuItemSpriteExtra* m_prevButton;
     CCMenuItemSpriteExtra* m_nextButton;
     bool m_hideAll;
-    cocos2d::CCDictionary* m_unk3d8;
+    [[renamed_from(m_unk3d8)]]
+    cocos2d::CCDictionary* m_idNameInputs;
     int m_unk3e0;
 }
 
@@ -23158,12 +23188,12 @@ class SetupTriggerPopup : FLAlertLayer, ConfigureValuePopupDelegate, SliderDeleg
 class SetupZoomTriggerPopup : SetupTriggerPopup {
     virtual ~SetupZoomTriggerPopup() = win 0x615c40, ios 0x24df8c;
 
-    static SetupZoomTriggerPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x615d10;
+    static SetupZoomTriggerPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x615d10, imac 0x30c480, m1 0x29f5e4, ios 0x24dfc4;
 
     virtual void determineStartValues() = win 0x39a380, imac 0x30c9c0, m1 0x29fa68, ios 0x24e3b4;
     virtual void onClose(cocos2d::CCObject* sender) = win 0x39a390, imac 0x30c9d0, m1 0x29fa6c, ios 0x24e3b8;
 
-    bool init(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x615e20, imac 0x30c590, m1 0x29f6cc;
+    bool init(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x615e20, imac 0x30c590, m1 0x29f6cc, ios 0x24e09c;
 }
 
 [[link(android)]]
@@ -23227,10 +23257,10 @@ class SFXBrowser : FLAlertLayer, MusicDownloadDelegate, TableViewCellDelegate, S
     void refreshLevelIDList(SFXSearchResult*) = win 0x61b8a0, imac 0x4304e0, m1 0x3a7308;
     void restoreListScroll(float) = win 0x61b7d0;
     TodoReturn searchSettingsChanged();
-    void setupList(SFXSearchResult* result) = win 0x619900, imac 0x4307a0, m1 0x3a7598;
-    void setupSFXBrowser() = win 0x618a20, imac 0x42fcc0, m1 0x3a6bc4;
+    void setupList(SFXSearchResult* result) = win 0x619900, imac 0x4307a0, m1 0x3a7598, ios 0x1f50bc;
+    void setupSFXBrowser() = win 0x618a20, imac 0x42fcc0, m1 0x3a6bc4, ios 0x1f489c;
     void switchToView(AudioViewType) = win 0x61b3d0;
-    void trySetupSFXBrowser() = win 0x6189a0, imac 0x42fc50, m1 0x3a6b60;
+    void trySetupSFXBrowser() = win 0x6189a0, imac 0x42fc50, m1 0x3a6b60, ios 0x1f4840;
     void updatePageLabel() = win 0x6203b0, imac 0x432480, m1 0x3a8e98;
     void updateSelectionUI() = win 0x61a4b0;
     void updateShareItem() = win 0x61de90;
@@ -23543,7 +23573,8 @@ class SFXTriggerGameObject : EffectGameObject {
 [[link(android)]]
 class ShaderGameObject : EffectGameObject {
     ShaderGameObject() = inline;
-    virtual ~ShaderGameObject() = win 0x637bc0;
+    [[unhookable(ios)]]
+    virtual ~ShaderGameObject() = win 0x637bc0, ios 0x42b2e8;
 
     static ShaderGameObject* create(char const* frame) = win inline, imac 0x17ce20, m1 0x1422a8;
 
@@ -24253,7 +24284,7 @@ class SongInfoLayer : FLAlertLayer {
     void onMenuMusic(cocos2d::CCObject* sender) = win 0x636230, imac 0x6d9500, m1 0x5ef9e0;
     void onPracticeMusic(cocos2d::CCObject* sender) = win 0x636300, imac 0x6d9590, m1 0x5efa88;
     void onSongUsage(cocos2d::CCObject* sender) = win 0x636800;
-    void showCustomMusicUnlockInfo() = win 0x635c60, imac 0x6d9710, m1 0x5efc40;
+    void showCustomMusicUnlockInfo() = win 0x635c60, imac 0x6d9710, m1 0x5efc40, ios 0x44f9c4;
 
     std::string m_songName;
     std::string m_artistName;
@@ -24437,9 +24468,9 @@ class SongUsageDelegate {
 
 [[link(android)]]
 class SongUsagePopup : FLAlertLayer, SongUsageDelegate {
-    virtual ~SongUsagePopup() = win 0x101c00, ios 0x52a020;
+    virtual ~SongUsagePopup() = win 0x101c00, imac 0x9753b0, m1 0x84ff94, ios 0x52a020;
 
-    static SongUsagePopup* create(int, std::string const&, std::string const&) = win 0x101d30;
+    static SongUsagePopup* create(int, std::string const&, std::string const&) = win 0x101d30, imac 0x9756a0, m1 0x850190, ios 0x52a058;
 
     virtual void keyBackClicked() = win 0x99f90, imac 0x977400, m1 0x851cac, ios 0x52b494;
     virtual void songUsageFinished(int, std::string) = win 0x102570, imac 0x975d70, m1 0x850824, ios 0x52a670;
@@ -24447,7 +24478,7 @@ class SongUsagePopup : FLAlertLayer, SongUsageDelegate {
 
     void buildStatRow(std::string const*, std::string const*, int, float) = win 0x1033d0;
     TodoReturn buildUsageGrid(std::vector<SongUsageEntry> const&) = win 0x103030;
-    bool init(int, std::string const&, std::string const&) = win 0x101e80;
+    bool init(int, std::string const&, std::string const&) = win 0x101e80, imac 0x975720, m1 0x85022c, ios 0x52a0e4;
     void layoutPopup(float) = win 0x102320;
     void onClose(cocos2d::CCObject* sender) = win 0x99f60;
     void showStatus(char const*) = win 0x103740;
@@ -24499,7 +24530,8 @@ class SoundPackDescPopup : SetupTriggerPopup, EmotePickerDelegate {
 [[link(android)]]
 class SpawnParticleGameObject : EffectGameObject {
     SpawnParticleGameObject() = inline;
-    virtual ~SpawnParticleGameObject() = win 0x637b60;
+    [[unhookable(ios)]]
+    virtual ~SpawnParticleGameObject() = win 0x637b60, ios 0x42b2e8;
 
     static SpawnParticleGameObject* create() = win inline, imac 0x1d1fb0, m1 0x187504;
 
@@ -24825,10 +24857,10 @@ class TabbedPopupLayer : SetupTriggerPopup {
     virtual void showTab(int tab) = win 0x66cc10, imac 0x63fc00, m1 0x57be84, ios 0x1aa59c;
 
     void addCloseButton() = win 0x66c2a0, imac 0x63f020, m1 0x57b320;
-    int addTab(std::string const& name, char const* icon) = win 0x66c3a0, imac 0x63f120, m1 0x57b41c;
+    int addTab(std::string const& name, char const* icon) = win 0x66c3a0, imac 0x63f120, m1 0x57b41c, ios 0x1a9bc8;
     void beginTab(int tab) = win inline, imac 0x63f3e0, m1 0x57b68c;
-    void createTabButtons() = win 0x66c5b0, imac 0x63f670, m1 0x57b904;
-    void createTabButtons(float, float, float, float, float, float) = win 0x66c650;
+    void createTabButtons() = win 0x66c5b0, imac 0x63f670, m1 0x57b904, ios 0x1aa02c;
+    void createTabButtons(float, float, float, float, float, float) = win 0x66c650, ios 0x1aa0a0;
     int ensurePopupPage(int tab, int page) = win inline;
     int getPopupPage(int tab, int page) const = win inline, imac 0x63f600, m1 0x57b888;
     void offsetToNextPage(int perPage) = win inline;
@@ -24945,11 +24977,11 @@ class TableViewCell : cocos2d::CCLayer {
 class TableViewCellDelegate {
     virtual bool cellPerformedAction(TableViewCell* cell, int listType, CellAction action, cocos2d::CCNode* parent) = inline;
     virtual int getSelectedCellIdx() = inline;
-    virtual int getSelectedCellCustomIdx() = win 0x98e00, ios inline;
-    virtual bool allowsCustomSFXActions() = win 0x5a3a0, ios inline;
-    virtual bool isCustomIDSelected(int) = win 0x5a3a0, ios inline;
-    virtual bool inCustomSFXTree() = win 0x5a3a0, ios inline;
-    virtual bool showsSFXInfoButton() = win 0x5a3a0, ios inline;
+    virtual int getSelectedCellCustomIdx() = inline;
+    virtual bool allowsCustomSFXActions() = inline;
+    virtual bool isCustomIDSelected(int) = inline;
+    virtual bool inCustomSFXTree() = inline;
+    virtual bool showsSFXInfoButton() = inline;
     virtual bool shouldSnapToSelected() = inline;
     virtual int getCellDelegateType() = inline;
 }
@@ -25110,7 +25142,7 @@ class TextAreaDelegate {
 [[link(android)]]
 class TextGameObject : GameObject {
     TextGameObject() = inline;
-    virtual ~TextGameObject() = win 0x2887c0, ios 0x302914;
+    virtual ~TextGameObject() = win 0x2887c0, imac 0x6a3d50, m1 0x5bf0ec, ios 0x302914;
 
     static TextGameObject* create(cocos2d::CCTexture2D* texture) = win 0x2a4440, imac 0x6734f0, m1 0x5a67a0, ios 0x2f1b68;
 
@@ -25431,14 +25463,14 @@ class ThreadViewPopup : FLAlertLayer, VirtualRowSource, ThreadMessageDelegate, L
     float m_unk2e0;
     GJMessageThread* m_thread;
     cocos2d::CCArray* m_messages;
-    long long m_unk2f8;
-    long long m_newestMessageID;
+    int64_t m_unk2f8;
+    int64_t m_newestMessageID;
     int m_unk308;
     bool m_unk30c;
     bool m_unk30d;
     bool m_sendPending;
     bool m_isModView;
-    long long m_modViewMessageID;
+    int64_t m_modViewMessageID;
     cocos2d::CCLabelBMFont* m_lockNoticeLabel;
     InfoAlertButton* m_lockInfoButton;
     bool m_refetchQueued;
@@ -25462,8 +25494,8 @@ class ThreadViewPopup : FLAlertLayer, VirtualRowSource, ThreadMessageDelegate, L
     float m_unk3a8;
     float m_unk3ac;
     float m_unk3b0;
-    long long m_unreadLineMessageID;
-    long long m_unk3c0;
+    int64_t m_unreadLineMessageID;
+    int64_t m_unk3c0;
     std::string m_unk3c8;
     bool m_unk3e8;
     bool m_unk3e9;
@@ -25478,17 +25510,17 @@ class ThreadViewPopup : FLAlertLayer, VirtualRowSource, ThreadMessageDelegate, L
     float m_composeWidth;
     float m_messagesTopY;
     PAD = win 0x18, android32 0xc, android64 0x18, mac 0x18, ios 0x18;
-    long long m_pendingDeleteMessageID;
+    int64_t m_pendingDeleteMessageID;
     bool m_searchActive;
     std::string m_searchQuery;
     cocos2d::CCArray* m_savedMessages;
-    long long m_savedOldestMessageID;
-    long long m_savedNewestMessageID;
+    int64_t m_savedOldestMessageID;
+    int64_t m_savedNewestMessageID;
     bool m_savedHasEarlierMessages;
     float m_savedScrollY;
     bool m_viewingPastMessages;
-    long long m_jumpTargetMessageID;
-    long long m_highlightMessageID;
+    int64_t m_jumpTargetMessageID;
+    int64_t m_highlightMessageID;
     bool m_highlightShown;
     cocos2d::CCLabelBMFont* m_searchResultsLabel;
     CCMenuItemSpriteExtra* m_clearSearchButton;
@@ -25515,7 +25547,8 @@ class TimerTriggerAction {
 [[link(android)]]
 class TimerTriggerGameObject : EffectGameObject {
     TimerTriggerGameObject() = inline;
-    virtual ~TimerTriggerGameObject() = win 0x6385c0;
+    [[unhookable(ios)]]
+    virtual ~TimerTriggerGameObject() = win 0x6385c0, ios 0x42b2e8;
 
     static TimerTriggerGameObject* create(char const* frame) = win inline, imac 0x1c3e80, m1 0x17beb8;
 
@@ -25706,7 +25739,8 @@ class TouchToggleAction {
 [[link(android)]]
 class TransformTriggerGameObject : EffectGameObject {
     TransformTriggerGameObject() = inline;
-    virtual ~TransformTriggerGameObject() = win 0x637a40;
+    [[unhookable(ios)]]
+    virtual ~TransformTriggerGameObject() = win 0x637a40, ios 0x42b2e8;
 
     static TransformTriggerGameObject* create(char const* frame) = win inline, imac 0x1ba470, m1 0x17465c;
 
@@ -25748,7 +25782,7 @@ class TriggerControlGameObject : EffectGameObject {
     virtual std::string getSaveString(GJBaseGameLayer* layer) = win 0x664000, imac 0x1d1400, m1 0x186afc, ios 0x43f12c;
 
     bool init(char const* frame) = win inline, imac 0x1d13a0, m1 0x186aa0;
-    void updateTriggerControlFrame() = win 0x664340, imac 0x1d1e20, m1 0x187378;
+    void updateTriggerControlFrame() = win 0x664340, imac 0x1d1e20, m1 0x187378, ios 0x43f454;
 
     std::string m_triggerControlFrame;
     // property 580 (The type of a stop trigger for example)
