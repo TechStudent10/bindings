@@ -18,9 +18,38 @@
 #include <Geode/mapping/CCDelayTime.hpp>
 #include <Geode/mapping/CCCallFuncND.hpp>
 
-#ifndef GEODE_IS_WINDOWS
-std::string MusicDownloadManager::pathForNewsImage(std::string imageKey) {
-    return pathForNewsFolder().append(imageKey);
+#ifdef GEODE_IS_MAC
+MusicDownloadManager::MusicDownloadManager() {
+    m_activeDownloads = nullptr;
+    m_musicDownloadDelegates = nullptr;
+    m_songObjects = nullptr;
+    m_MDLM003 = nullptr;
+    m_songPriority = 0;
+    m_customContentURL = "";
+    m_lastAudioFilesize = 0; // check
+    m_lastAudioUploadLimit = 0;
+    m_sfxObjects = nullptr;
+    m_sfxArtists = nullptr;
+    m_sfxChangelogEntries = nullptr;
+    m_sfxLibraryVersion = 0;
+    m_sfxObjectCount = 0;
+    m_requestedSfxLibraryDownloaded = false;
+    m_musicObjects = nullptr;
+    m_musicArtists = nullptr;
+    m_musicChangelogEntries = nullptr;
+    m_musicLibraryVersion = 0;
+    m_musicObjectCount = 0;
+    m_ncsSongCount = 0;
+    m_downloadingMusicLibrary = false;
+    m_triedToLoadLibraries = false;
+    m_unkBool = false;
+    m_customSFXObjects = nullptr;
+    m_nextCustomSFXID = 2;
+    m_newsFeedVersion = 0;
+    m_latestNewsID = 0;
+    m_updatingNewsFeed = false;
+    m_triedToLoadNewsFeed = false;
+    m_requestedNewsFeedUpdate = false;
 }
 #endif
 
@@ -273,6 +302,10 @@ void MusicDownloadManager::limitDownloadedSongs() {
 std::string MusicDownloadManager::nameForTagID(int id) {
     return m_musicTags.count(id) ? m_musicTags[id] : "";
 }
+
+/*std::string MusicDownloadManager::pathForNewsImage(std::string imageKey) {
+    return pathForNewsFolder().append(imageKey);
+}*/
 
 void MusicDownloadManager::stopDownload(int id) {
     auto key = this->getSongDownloadKey(id);

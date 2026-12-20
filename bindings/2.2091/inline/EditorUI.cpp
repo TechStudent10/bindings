@@ -79,10 +79,10 @@ CCMenuItemSpriteExtra* EditorUI::getSpriteButton(char const* spriteFrameName, co
 }
 
 #if defined(GEODE_IS_IOS)
-GJTransformState& EditorUI::getTransformState() {
+/*GJTransformState& EditorUI::getTransformState() {
     m_transformControl->saveToState(m_transformState);
     return m_transformState;
-}
+}*/
 #endif
 
 bool EditorUI::isLiveColorSelectTrigger(GameObject* object) {
@@ -92,15 +92,6 @@ bool EditorUI::isLiveColorSelectTrigger(GameObject* object) {
 bool EditorUI::liveEditColorUsable() {
     return m_selectedObject || m_selectedObjects->count() != 0;
 }
-
-#if defined(GEODE_IS_IOS)
-void EditorUI::onDeleteAll(cocos2d::CCObject* sender) {
-    this->deselectAll();
-    m_editorLayer->m_buildStats.m_objectsDeleted += m_editorLayer->m_objectCount.value();
-    m_editorLayer->m_buildStats.noteAction();
-    m_editorLayer->removeAllObjects();
-}
-#endif
 
 void EditorUI::onPasteInPlace(cocos2d::CCObject* sender) {
     EditorSFXManager::sharedState()->playAction(111);
@@ -181,11 +172,6 @@ void EditorUI::showDeleteConfirmation() {
     m_gridSize = size;
     m_editorLayer->m_drawGridLayer->m_gridSize = size;
 }*/
-
-void EditorUI::updateGroupIDBtn2() {
-    m_goToBaseBtn->setVisible(m_editorLayer->m_currentLayer >= 0);
-    m_layerPlusBtn->setVisible(!(m_editorLayer->m_currentLayer >= 0));
-}
 #endif
 
 #if defined(GEODE_IS_WINDOWS)
@@ -444,10 +430,10 @@ GameObject* EditorUI::getCycledObject(cocos2d::CCArray* objects, bool dontSkipSe
     GameObject* cycledObject = nullptr;
     for (int i = 0; i < objects->count(); i++) {
         auto obj = static_cast<GameObject*>(objects->objectAtIndex(i));
-        if ((!dontSkipSelected && obj->m_isSelected) || (cycledObject && cycledObject->m_unk460 >= obj->m_unk460)) continue;
+        if ((!dontSkipSelected && obj->m_isSelected) || (cycledObject && cycledObject->m_cycleIndex >= obj->m_cycleIndex)) continue;
         if (this->canSelectObject(obj)) cycledObject = obj;
     }
-    if (cycledObject) cycledObject->m_unk460 = m_cycledObjectIndex;
+    if (cycledObject) cycledObject->m_cycleIndex = m_cycledObjectIndex;
     return cycledObject;
 }
 
@@ -640,6 +626,13 @@ void EditorUI::setupEditMenu() {
 
 #if defined(GEODE_IS_IOS) || defined(GEODE_IS_MACOS) || defined(GEODE_IS_ANDROID)
 EditorUI* EditorUI::getUI() { return this; }
+#endif
+
+#if defined(GEODE_IS_IOS) || defined(GEODE_IS_MACOS) || defined(GEODE_IS_WINDOWS)
+void EditorUI::updateGroupIDBtn2() {
+    m_goToBaseBtn->setVisible(m_editorLayer->m_currentLayer >= 0);
+    m_layerPlusBtn->setVisible(!(m_editorLayer->m_currentLayer >= 0));
+}
 #endif
 
 #if defined(GEODE_IS_IOS)

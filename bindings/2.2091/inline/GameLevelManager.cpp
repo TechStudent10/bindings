@@ -15,6 +15,7 @@
 #include <Geode/binding/GJLevelList.hpp>
 #include <Geode/binding/GJMultiplayerManager.hpp>
 #include <Geode/binding/GameStatsManager.hpp>
+#include <Geode/binding/EditorSoundUploadDelegate.hpp>
 #include <Geode/binding/LevelBrowserLayer.hpp>
 #include <Geode/binding/LevelListDeleteDelegate.hpp>
 #include <Geode/binding/ListUploadDelegate.hpp>
@@ -23,6 +24,7 @@
 #include <Geode/binding/GJSmartTemplate.hpp>
 #include <Geode/binding/GJMapPack.hpp>
 #include <Geode/binding/GJSearchObject.hpp>
+#include <Geode/binding/SongUsageDelegate.hpp>
 
 GameLevelManager* GameLevelManager::get() {
     return GameLevelManager::sharedState();
@@ -139,7 +141,11 @@ bool GameLevelManager::isPastDailyCopy(GJGameLevel* level) {
 
 void GameLevelManager::onGetNewsCompleted(std::string response, std::string tag) {}
 
+void GameLevelManager::onRateEditorSoundAdminCompleted(std::string response, std::string tag) {}
+
 void GameLevelManager::onRateLevelAdminCompleted(std::string response, std::string tag) {}
+
+void GameLevelManager::onRateLevelListAdminCompleted(std::string response, std::string tag) {}
 
 void GameLevelManager::parseRestoreData(std::string str) {}
 
@@ -505,6 +511,17 @@ bool GameLevelManager::hasDailyStateBeenLoaded(GJTimedLevelType type) {
     return false;
 }
 
+bool GameLevelManager::hasNewDaily(GJTimedLevelType type) {
+    if (type == GJTimedLevelType::Daily) return m_currentWeeklyID > m_lastSeenWeeklyID;
+    if (type == GJTimedLevelType::Weekly) return m_currentWeeklyID > m_lastSeenWeeklyID;
+    if (type == GJTimedLevelType::Event) return m_currentEventID > m_lastSeenEventID;
+    return false;
+}
+
+bool GameLevelManager::hasNewGauntlets() {
+    return m_lastSeenGauntletCount < m_currentGauntletCount;
+}
+
 void GameLevelManager::invalidateUserList(UserListType type, bool reload) {
     this->resetStoredUserList(type);
     if (reload && m_userListDelegate) m_userListDelegate->forceReloadList(type);
@@ -576,6 +593,10 @@ int GameLevelManager::likeFromLikeKey(char const* key) {
     return parts->count() > 4 ? atoi(static_cast<cocos2d::CCString*>(parts->objectAtIndex(3))->getCString()) : 0;
 }
 
+void GameLevelManager::markGauntletsSeen() {
+    m_lastSeenGauntletCount = m_currentGauntletCount;
+}
+
 void GameLevelManager::markLevelAsRatedDemon(int id) {
     if (m_ratedDemons->count() > 999) m_ratedDemons->removeObjectForKey(m_ratedDemons->getFirstKey());
     m_ratedDemons->setObject(m_trueString, cocos2d::CCString::createWithFormat("%i", id)->getCString());
@@ -610,9 +631,23 @@ void GameLevelManager::onDownloadLevelCompleted(std::string response, std::strin
     this->processOnDownloadLevelCompleted(response, tag, false);
 }
 
+void GameLevelManager::onGetSongUsageCompleted(std::string response, std::string tag) {
+    removeDLFromActive(tag.c_str());
+    int songID = getSplitIntFromKey(tag.c_str(), 1);
+    if (m_songUsageDelegate) {
+        if (response == "-1") {
+            m_songUsageDelegate->songUsageFailed(songID);
+        } else {
+            m_songUsageDelegate->songUsageFinished(songID, response);
+        }
+    }
+}
+
 void GameLevelManager::onReadFriendRequestCompleted(std::string response, std::string tag) {
     m_friendReqAndUserBlocks->removeObjectForKey(tag);
 }
+
+void GameLevelManager::onReportContentCompleted(std::string response, std::string tag) {}
 
 void GameLevelManager::onSetLevelFeaturedCompleted(std::string response, std::string tag) {}
 
@@ -620,6 +655,18 @@ void GameLevelManager::onSubmitUserInfoCompleted(std::string response, std::stri
 
 void GameLevelManager::onUpdateLevelCompleted(std::string response, std::string tag) {
     this->processOnDownloadLevelCompleted(response, tag, true);
+}
+
+void GameLevelManager::onUploadEditorSoundCompleted(std::string response, std::string tag) {
+    m_queuedLists.erase(tag);
+    int result = std::atoi(response.c_str());
+    if (m_editorSoundUploadDelegate) {
+        if (result < 1) {
+            m_editorSoundUploadDelegate->uploadEditorSoundFailed(result);
+        } else {
+            m_editorSoundUploadDelegate->uploadEditorSoundFinished(result);
+        }
+    }
 }
 
 void GameLevelManager::onUploadLevelListCompleted(std::string response, std::string tag) {

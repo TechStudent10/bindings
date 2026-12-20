@@ -871,7 +871,7 @@ class cocos2d::CCDirector : cocos2d::CCObject, cocos2d::TypeInfo {
     cocos2d::CCPoint convertToUI(cocos2d::CCPoint const&) = imac 0x478870, m1 0x3e3118, ios inline;
     void createStatsLabel() = imac 0x4780d0, m1 0x3e2aa0, ios 0x206fe4;
     void drawScene() = imac 0x477750, m1 0x3e21e0, ios 0x206b78;
-    void end() = imac 0x478dc0, m1 0x3e35e0;
+    void end() = imac 0x478dc0, m1 0x3e35e0, ios 0x2076e0;
     // float getActualDeltaTime() const;
     // double getAnimationInterval();
     // float getContentScaleFactor();
@@ -905,6 +905,7 @@ class cocos2d::CCDirector : cocos2d::CCObject, cocos2d::TypeInfo {
     // bool isPaused();
     // bool isSendCleanupToScene();
     int levelForSceneInStack(cocos2d::CCScene*) = imac 0x478fe0, m1 0x3e37d8, ios inline;
+    void noteInput() = imac 0x4794c0, m1 0x3e3c1c, ios 0x207c5c;
     void pause() = imac 0x4791d0, m1 0x3e3978, ios 0x207a08;
     void popScene() = imac 0x478d40, m1 0x3e3560, ios 0x207668;
     bool popSceneWithTransition(float, cocos2d::PopTransition) = imac 0x478dd0, m1 0x3e35ec, ios 0x2076ec;
@@ -1268,6 +1269,8 @@ class cocos2d::CCEGLView {
     virtual void setIMEKeyboardState(bool) = imac 0x502460, m1 0x45e2e0, ios 0x1541ec;
     [[missing(ios), since("6.0.0-alpha.2")]]
     virtual cocos2d::CCPoint getMousePosition() const = m1 0x45e268, imac 0x5023b0;
+    [[missing(win, android), since("6.1.0")]]
+    virtual double getPlatformTimestamp() = imac 0x502370, m1 0x45e24c, ios 0x154224;
     [[missing(android, mac, ios)]]
     virtual void setFrameSize(float, float);
     [[missing(win, android)]]
@@ -1809,6 +1812,11 @@ class cocos2d::CCJumpTo : cocos2d::CCActionInterval {
     virtual void startWithTarget(cocos2d::CCNode* pTarget) = imac 0x3a2b30, m1 0x32ac54, ios inline;
 }
 
+[[link(win, android)]]
+class cocos2d::CCKeyboardActionManager : cocos2d::CCObject {
+    virtual bool handleGlobalAction(int, bool) = mac inline, ios inline;
+}
+
 [[link(win, android, ios)]]
 class cocos2d::CCKeyboardDispatcher : cocos2d::CCObject {
     // bool getAltKeyPressed() const;
@@ -1823,11 +1831,11 @@ class cocos2d::CCKeyboardDispatcher : cocos2d::CCObject {
 
     static cocos2d::enumKeyCodes convertKeyCode(cocos2d::enumKeyCodes) = imac 0x1e6600, m1 0x199b48;
 
-    void addDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x1e5d00, m1 0x1993e4;
+    void addDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x1e5d00, m1 0x1993e4, ios 0x2d6608;
     bool dispatchKeyboardMSG(cocos2d::enumKeyCodes, bool, bool, double) = imac 0x1e5d80, m1 0x19947c;
-    void forceAddDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x1e5d50, m1 0x199440;
+    void forceAddDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x1e5d50, m1 0x199440, ios 0x2d6650;
     void forceRemoveDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x1e5c70, m1 0x199350, ios 0x2d6574;
-    char const* keyToString(cocos2d::enumKeyCodes) = imac 0x1e6ab0, m1 0x199fc4;
+    char const* keyToString(cocos2d::enumKeyCodes) = imac 0x1e6ab0, m1 0x199fc4, ios 0x2d668c;
     void removeDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x1e5bc0, m1 0x199288, ios 0x2d652c;
     void updateModifierKeys(bool, bool, bool, bool) = imac 0x1e6a70, m1 0x199fac;
 
@@ -1847,9 +1855,9 @@ class cocos2d::CCKeyboardDispatcher : cocos2d::CCObject {
 
 [[link(win, android, ios)]]
 class cocos2d::CCKeyboardHandler : cocos2d::CCObject {
-    virtual ~CCKeyboardHandler() = imac 0x42bb50, m1 0x3a2e10;
+    virtual ~CCKeyboardHandler() = imac 0x42bb50, m1 0x3a2e10, ios 0x2b3418;
 
-    static cocos2d::CCKeyboardHandler* handlerWithDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x42bcd0, m1 0x3a2f80;
+    static cocos2d::CCKeyboardHandler* handlerWithDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x42bcd0, m1 0x3a2f80, ios 0x2b34cc;
 
     virtual bool initWithDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x42bc80, m1 0x3a2f2c, ios 0x2b3484;
 
@@ -4318,7 +4326,7 @@ class cocos2d::CCSpriteFrame : cocos2d::CCObject {
 class cocos2d::CCSpriteFrameCache : cocos2d::CCObject {
     // CCSpriteFrameCache();
     // CCSpriteFrameCache(cocos2d::CCSpriteFrameCache const&);
-    virtual ~CCSpriteFrameCache() = imac 0x307460, m1 0x29aa20, ios 0x462ca8;
+    virtual ~CCSpriteFrameCache() = imac 0x307460, m1 0x29aa20, ios 0x462d10;
 
     static void purgeSharedSpriteFrameCache() = imac 0x307430, m1 0x29a9f4, ios 0x462c7c;
     static cocos2d::CCSpriteFrameCache* sharedSpriteFrameCache() = imac 0x3072d0, m1 0x29a888, ios 0x462b98;

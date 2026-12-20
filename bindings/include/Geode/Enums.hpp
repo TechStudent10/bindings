@@ -265,7 +265,9 @@ enum class CellAction {
     Up = 3,
     Down = 4,
     Swap = 5,
-    Edit = 6
+    Edit = 6,
+    UnlockRecall = 9,
+    ClaimRecall = 10,
 };
 enum class GJActionCommand {
     Stop = 0,
@@ -1168,6 +1170,18 @@ enum class LeaderboardStat {
     UserCoins = 3
 };
 
+// Geode addition
+enum class GJGamemode {
+    Cube = 0,
+    Ship = 1,
+    Ball = 2,
+    UFO = 3,
+    Wave = 4,
+    Robot = 5,
+    Spider = 6,
+    Swing = 7,
+};
+
 // Wylie Addition (https://github.com/Wyliemaster/GD-Decompiled/blob/main/GD/code/headers/Layers/LevelSettingsLayer.h)
 enum class Speed {
     Normal = 0,
@@ -1211,6 +1225,28 @@ enum class GameObjectClassType {
     Animated = 2,
     Enhanced = 4,
     Smart = 5,
+};
+
+// Geode addition
+enum class TweenAction {
+    CameraPosX = 1,
+    CameraPosY = 2,
+    LevelFlipProgress = 7,
+    PortalY = 9,
+    StaticCameraPosX = 10,
+    StaticCameraPosY = 11,
+    StaticExitOffsetX = 12,
+    StaticExitOffsetY = 13,
+    CameraZoom = 14,
+    CameraOffsetX = 15,
+    CameraOffsetY = 16,
+    CameraAngle = 17,
+    InternalCameraOffsetX = 18,
+    InternalCameraOffsetY = 19,
+    MiddleGroundOffsetY = 20,
+    StaticTransitionProgressX = 21,
+    StaticTransitionProgressY = 22,
+    DualGroundProgress = 25,
 };
 
 // 2.209 Additions
@@ -1650,7 +1686,9 @@ namespace GameVar {
     constexpr auto LinkControlsQuickToggle = "0180";
     constexpr auto StaticTraceArrows = "0181";
     constexpr auto KeyframeLines = "0182";
+    [[deprecated("Use DisableSpeedhackAudio instead")]]
     constexpr auto SpeedhackAudio = "0183";
+    constexpr auto DisableSpeedhackAudio = "0183";
     constexpr auto AutoSaveUnk0 = "0185";
     constexpr auto AutoSaveUnk1 = "0186";
     constexpr auto AutoSaveUnk2 = "0187";
